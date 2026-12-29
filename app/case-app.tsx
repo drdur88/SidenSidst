@@ -74,7 +74,7 @@ function CaseCard({ item, progress, beforeRevision, assets, viewBlocked, onOpen,
   </article>;
 }
 
-export default function CaseApp({ basePath, apiOrigin, onNewsFeed }: { basePath: string; apiOrigin: string; onNewsFeed: () => void }) {
+export default function CaseApp({ basePath, apiOrigin, onNewsFeed, embedded = false }: { embedded?: boolean; basePath: string; apiOrigin: string; onNewsFeed: () => void }) {
   const assets = basePath.endsWith("/") ? basePath : `${basePath}/`, api = apiOrigin.replace(/\/$/, "");
   const [reader, setReader] = useState<CaseReader>({ version: 1, cases: {} });
   const [ready, setReady] = useState(false), [storageBlocked, setStorageBlocked] = useState(false);
@@ -95,7 +95,7 @@ export default function CaseApp({ basePath, apiOrigin, onNewsFeed }: { basePath:
   useEffect(() => {
     try {
       const restored = normalizeCaseReader(JSON.parse(localStorage.getItem(CASE_READER_KEY) || "null"));
-      beforeVisit.current = restored.cases; setReader(restored); setView(Object.keys(restored.cases).length ? "updates" : "discover");
+      beforeVisit.current = restored.cases; setReader(restored); setView(embedded && location.hash === "#opdag" ? "discover" : Object.keys(restored.cases).length ? "updates" : "discover");
       const cachedString = localStorage.getItem(CASE_CACHE_KEY);
       const cached = cachedString && cachedString.length < 4_000_000 ? parseCasesResponse(JSON.parse(cachedString)) : null;
       if (cached) { setData(cached); setFromCache(true); }
@@ -189,7 +189,8 @@ export default function CaseApp({ basePath, apiOrigin, onNewsFeed }: { basePath:
   const detailChanges = detail ? caseNewUpdates(detail, detailProgress) : [];
   const newerDetail = detail ? cases.find(item => item.id === detail.id && latestCaseUpdate(item).revision > (detailLatest?.revision || 0)) : undefined;
   const hasFilters = !!query || scope !== "all" || topic !== "all" || status !== "all";
-  const currentOverview = data?.storage === "database" && !fromCache && !loading && !refreshing && !error;
+  const verified = active.every(item => item.lastCheck?.status === "checked" && Date.now() - Date.parse(item.lastCheck.checkedAt) < 86400000);
+  const currentOverview = (!embedded || verified) && data?.storage === "database" && !fromCache && !loading && !refreshing && !error;
   const caughtUp = view === "updates" && !hasFilters && currentOverview && active.length > 0 && attention.length === 0;
   const allPaused = view === "updates" && followed.length > 0 && active.length === 0;
   const emptyOverviewUnconfirmed = view === "updates" && followed.length > 0 && !currentOverview;
@@ -209,10 +210,10 @@ export default function CaseApp({ basePath, apiOrigin, onNewsFeed }: { basePath:
     : hasFilters ? "filters" : allPaused || caughtUp ? "mine" : "discover";
 
   return <div className="c-app"><a className="n-skip" href="#sager">Gå til dine sager</a><div className="c-utility"><div className="n-wrap"><span>NYHEDER MED HUKOMMELSE</span><button onClick={() => setModal("method")}>Sådan følger vi op <ArrowUpRight size={12}/></button></div></div>
-    <header className="c-header"><div className="n-wrap c-header-row"><button className="n-logo-button" aria-label="Siden sidst, forside" onClick={() => { setView(noFollowed ? "discover" : "updates"); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Wordmark/><span className="n-beta-tag">BETA</span></button><nav aria-label="Hovednavigation" className="c-nav">{([["updates", "Siden sidst"], ["mine", "Mine sager"], ["discover", "Opdag"]] as [CaseView,string][]).map(([key, label]) => <button key={key} aria-current={view === key ? "page" : undefined} className={view === key ? "active" : ""} onClick={() => navigate(key)}>{label}{key === "updates" && changed.length > 0 && <span>{changed.length}</span>}</button>)}</nav><div className="c-header-actions"><button className="n-icon-button" aria-label="Indstillinger og mine data" onClick={() => setModal("settings")}><Settings2 size={19}/></button><button className="c-news-link" onClick={onNewsFeed}>Nyhedsfeed <ArrowUpRight size={14}/></button></div></div></header>
+    <header className="c-header"><div className="n-wrap c-header-row"><button className="n-logo-button" aria-label={embedded ? "Sagsoversigt" : "Siden sidst, forside"} onClick={() => { setView(noFollowed ? "discover" : "updates"); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Wordmark/><span className="n-beta-tag">BETA</span></button><nav aria-label="Hovednavigation" className="c-nav">{([["updates", "Siden sidst"], ["mine", "Mine sager"], ["discover", "Opdag"]] as [CaseView,string][]).map(([key, label]) => <button key={key} aria-current={view === key ? "page" : undefined} className={view === key ? "active" : ""} onClick={() => navigate(key)}>{label}{key === "updates" && changed.length > 0 && <span>{changed.length}</span>}</button>)}</nav><div className="c-header-actions"><button className="n-icon-button" aria-label="Indstillinger og mine data" onClick={() => setModal("settings")}><Settings2 size={19}/></button><button className="c-news-link" onClick={onNewsFeed}>{embedded ? "Gemt" : "Nyhedsfeed"} <ArrowUpRight size={14}/></button></div></div></header>
 
     <main className="n-wrap c-main">
-      <section className={`c-hero ${noFollowed ? "" : "c-hero-returning"}`} aria-label="Nyheder med hukommelse">
+      {!embedded && <section className={`c-hero ${noFollowed ? "" : "c-hero-returning"}`} aria-label="Nyheder med hukommelse">
         <div className="c-hero-image">
           <img src={`${assets}media/nordic-mobility.webp`} alt="Emneillustration af et tog ved en nordisk station" fetchPriority="high"/>
           <div className="c-hero-copy">
@@ -242,7 +243,7 @@ export default function CaseApp({ basePath, apiOrigin, onNewsFeed }: { basePath:
           <p>Læs det væsentlige, markér dig ajour og gå videre med din dag. Vi husker, hvor du slap.</p>
           <button className="n-text-button" onClick={() => navigate("mine")}>Se alle mine sager <ArrowRight size={14}/></button>
         </>}</div>
-      </section>
+      </section>}
 
       <section id="sager" className="c-cases-section"><div className="c-section-heading"><div><span className="c-eyebrow">{view === "discover" ? "FRA DIN BY TIL RESTEN AF VERDEN" : view === "mine" ? "DET, DU HAR VALGT AT FØLGE" : "VI FORTSÆTTER, HVOR DU SLAP"}</span><h2>{view === "discover" ? "Hvilket spørgsmål vil du følge?" : view === "mine" ? "Mine sager." : "Dit overblik siden sidst."}</h2><p>{view === "discover" ? "Virkelige sager. Dokumenterede forløb. Vælg dem, du vil have fortsættelsen på." : view === "mine" ? "Prioritér, sæt på pause og find tilbage til hele forløbet." : "Nye udviklinger og sager, du endnu ikke har gennemgået."}</p></div><button className="c-refresh" onClick={() => void refresh()} disabled={refreshing}><RefreshCw size={14} className={refreshing ? "c-spinning" : ""}/>{refreshing ? "Henter…" : "Opdatér overblik"}</button></div>
 
@@ -270,7 +271,7 @@ export default function CaseApp({ basePath, apiOrigin, onNewsFeed }: { basePath:
       </section>
 
       <section className="c-footer-invite"><div><span className="c-eyebrow">BYGGET TIL AT GIVE DIG TID TILBAGE</span><h2>Din tid er værdifuld.<br/>Det bør nyheder også være.</h2><p>Vores mål er, at du forstår mere og behøver at lede mindre.</p></div>{!caughtUp && <button className="n-button n-outline" onClick={() => setModal("method")}>Derfor findes Siden sidst <ArrowRight size={16}/></button>}</section>
-      <footer className="c-footer"><div><Wordmark/><p>Hele historien. Fra A til Z. På din tid.</p></div><nav aria-label="Om Siden sidst"><button onClick={() => setModal("method")}>Vores løfte & metode</button><button onClick={() => setModal("settings")}>Dine data</button><button onClick={onNewsFeed}>Nyhedsfeed & gemte artikler</button><button onClick={() => setModal("signup")}>Projektets venteliste</button><button onClick={() => setModal("feedback")}>Feedback</button></nav><span>BETA 0.4</span></footer>
+      <footer className="c-footer"><div><Wordmark/><p>Hele historien. Fra A til Z. På din tid.</p></div><nav aria-label="Om Siden sidst"><button onClick={() => setModal("method")}>Vores løfte & metode</button><button onClick={() => setModal("settings")}>Dine data</button><button onClick={onNewsFeed}>{embedded ? "Gemte artikler" : "Nyhedsfeed & gemte artikler"}</button><button onClick={() => setModal("signup")}>Projektets venteliste</button><button onClick={() => setModal("feedback")}>Feedback</button></nav><span>BETA 0.4</span></footer>
     </main>
 
     <Dialog open={!!detail} title={detail?.question || "Sagens forløb"} close={closeCase} wide>{detail && detailLatest && <div className="c-case-detail"><div className="c-detail-labels"><span>{regionLabel(detail.region)}</span><span>{topicLabel(detail.topics[0])}</span><span className={`c-status-pill status-${detailLatest.snapshot.status}`}>{CASE_STATUS_LABELS[detailLatest.snapshot.status]}</span></div><h2>{detail.question}</h2><p className="c-detail-description">{detail.description}</p><div className="c-detail-actions"><button className={`n-button ${detailProgress ? "n-outline" : ""}`} onClick={() => toggleFollow(detail)}>{detailProgress ? <Check size={16}/> : <Plus size={17}/>} {detailProgress ? "Følger sagen" : "Følg sagen"}</button>{detailProgress && <><button className="c-detail-tool" aria-pressed={detailProgress.priority === "high"} onClick={() => prioritize(detail.id, detailProgress.priority !== "high")}><Star size={16} fill={detailProgress.priority === "high" ? "currentColor" : "none"}/>{detailProgress.priority === "high" ? "Prioriteret" : "Prioritér"}</button><button className="c-detail-tool" onClick={() => pause(detail.id, !detailProgress.paused)}>{detailProgress.paused ? <Play size={16}/> : <Pause size={16}/>} {detailProgress.paused ? "Genoptag" : "Sæt på pause"}</button></>}<button className="c-detail-tool c-copy-link" onClick={() => void copyCase(detail)}><Copy size={15}/> Del sag</button></div>

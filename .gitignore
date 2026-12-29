@@ -44,3 +44,13 @@ yarn-error.log*
 
 # OS metadata
 .DS_Store
+
+# Local Codex files except the reviewed roles
+!/.codex/
+/.codex/*
+!/.codex/agents/
+/.codex/agents/*
+!/.codex/agents/*.toml
+/public/atlas/
+__pycache__/
+*.pyc

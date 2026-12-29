@@ -20,14 +20,14 @@ export function publicArticle(article: NewsArticle): NewsArticle {
   return { id, title, description, url, sourceId, sourceName, publishedAt, topics: [...new Set(article.topics)], region, scope, imageKey, ...(typeof curated === "boolean" ? { curated } : {}) };
 }
 const uniqueStrings = (value: unknown, max = 500): string[] => Array.isArray(value) ? [...new Set(value.filter((s): s is string => nonEmpty(s, 200)))].slice(0, max) : [];
-export function normalizePreferences(value: unknown): FeedPreferences {
+export function normalizePreferences(value: unknown, hiddenSourceLimit = 40): FeedPreferences {
   const p = value && typeof value === "object" ? value as Record<string, unknown> : {};
   const topicValues = uniqueStrings(p.topics, Infinity).filter((t): t is TopicId => TOPICS.some((x) => x.id === t));
   const regionValues = uniqueStrings(p.regions, Infinity).filter((r): r is RegionId => REGIONS.some((x) => x.id === r));
   return {
     topics: Array.isArray(p.topics) ? topicValues : [...DEFAULT_PREFERENCES.topics],
     regions: Array.isArray(p.regions) ? regionValues : [...DEFAULT_PREFERENCES.regions],
-    hiddenSources: uniqueStrings(p.hiddenSources, 40),
+    hiddenSources: uniqueStrings(p.hiddenSources, hiddenSourceLimit),
     mutedWords: [...new Set(uniqueStrings(p.mutedWords, Infinity).map((word) => word.trim().toLocaleLowerCase("da")))].slice(0, 20),
     balance: p.balance === "local" || p.balance === "global" ? p.balance : "balanced",
     sort: p.sort === "recent" ? "recent" : "personal",
@@ -35,12 +35,12 @@ export function normalizePreferences(value: unknown): FeedPreferences {
     compact: p.compact === true,
   };
 }
-export function normalizeReader(value: unknown): NewsReader {
+export function normalizeReader(value: unknown, hiddenSourceLimit = 40): NewsReader {
   const r = value && typeof value === "object" ? value as Record<string, unknown> : {};
   const saved = Array.isArray(r.saved) ? r.saved.filter(isArticle).map(publicArticle) : [];
   return {
     version: 1,
-    preferences: normalizePreferences(r.preferences),
+    preferences: normalizePreferences(r.preferences, hiddenSourceLimit),
     saved: [...new Map(saved.map((article) => [article.id, article])).values()].slice(0, 100),
     read: uniqueStrings(r.read), hidden: uniqueStrings(r.hidden),
     lastVisit: typeof r.lastVisit === "string" && Number.isFinite(Date.parse(r.lastVisit)) ? r.lastVisit : DEFAULT_READER.lastVisit,

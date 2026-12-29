@@ -1,0 +1,277 @@
+// Offline checks against the actual Pages modules, with no external requests.
+// --snapshot additionally verifies a local run of scripts/atlas.py.
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { test } from 'node:test'
+
+const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const require = createRequire(path.join(project, 'package.json'))
+const { build } = require('esbuild')
+const compiled = await build({
+  stdin: {
+    contents: "export * from './web/edition.ts'; export * from './app/lib/feed.ts';",
+    resolveDir: project,
+    sourcefile: 'edition-test-entry.ts',
+    loader: 'ts',
+  },
+  define: { 'import.meta.env.BASE_URL': '"/SidenSidst/"' },
+  bundle: true,
+  platform: 'node',
+  target: 'node24',
+  format: 'esm',
+  write: false,
+  logLevel: 'silent',
+})
+const api = await import(
+  'data:text/javascript;base64,' + Buffer.from(compiled.outputFiles[0].text).toString('base64')
+)
+const file = (name) => JSON.parse(readFileSync(path.join(project, 'public', name), 'utf8'))
+const places = file('dk.json')
+const now = Date.parse('2026-12-29T12:00:00Z')
+const stamp = (minutes = 0) => new Date(now + minutes * 60000).toISOString()
+const source = (i) => {
+  const url = 'https://source-' + i + '.example/'
+  return {
+    id: 'source-' + i,
+    name: 'Avis ' + i,
+    publisher: 'Forlaget',
+    url,
+    type: i === 49 ? 'local' : 'national',
+    areas: i === 49 ? ['0185'] : [],
+    reason: 'Test',
+    evidence: url + 'terms',
+    checked: '2026-12-29',
+    feeds: [{ url: url + 'rss', rights: { display: true, links: true, machine: true, storageHours: 1 } }],
+  }
+}
+function link(i, n = 0) {
+  const m = source(i)
+  return {
+    sourceId: m.id,
+    feedUrl: m.feeds[0].url,
+    url: m.url + 'a/' + n,
+    title: 'Nyhed ' + n,
+    publishedAt: stamp(-30),
+    expiresAt: stamp(60),
+  }
+}
+function edition() {
+  const media = Array.from({ length: 50 }, (_, i) => source(i))
+  const stories = Array.from({ length: 260 }, (_, i) => {
+    const outlet = i === 230 ? 49 : i % 49
+    const l = link(outlet, i)
+    return {
+      id: String(i),
+      title: l.title,
+      links: [l],
+      publishedAt: l.publishedAt,
+      firstSeenAt: stamp(-20),
+      places: outlet === 49 ? ['0185'] : [],
+    }
+  })
+  const feeds = media.map((m) => ({
+    sourceId: m.id,
+    url: m.feeds[0].url,
+    status: 'ok',
+    checkedAt: stamp(),
+    lastSuccessAt: stamp(),
+    count: stories.filter((s) => s.links[0].sourceId === m.id).length,
+    reason: '',
+    expiresAt: stamp(60),
+  }))
+  const manifest = {
+    count: stories.length,
+    version: 'v1',
+    checkedAt: stamp(),
+    lastSuccessAt: stamp(),
+    startsAt: stamp(-30),
+    feeds,
+  }
+  return { manifest, stories, media }
+}
+function select(e, options = {}) {
+  return api.filterStories(e, {
+    days: 1,
+    since: null,
+    kind: '',
+    unread: false,
+    term: '',
+    now,
+    profile: api.normalizeReader(null),
+    topic: '',
+    source: '',
+    ...options,
+  })
+}
+async function load(e) {
+  const before = globalThis.fetch
+  globalThis.fetch = async (url, options) => {
+    const pathname = new URL(url, 'https://reader.example').pathname
+    assert.equal(options.credentials, 'omit')
+    assert.match(pathname, /^\/SidenSidst\/atlas\/(manifest|index|media)\.json$/)
+    return Response.json(
+      pathname.endsWith('manifest.json') ? e.manifest : pathname.endsWith('index.json') ? e.stories : e.media,
+    )
+  }
+  try {
+    return await api.getEdition(await api.getManifest())
+  } finally {
+    globalThis.fetch = before
+  }
+}
+
+test('98 municipalities, Danish spellings, postal codes and ambiguous town names', () => {
+  const ids = (query) => api.lookup(places, query).map((p) => p.id)
+  assert.equal(new Set(ids('')).size, 98)
+  for (const key of ['Kastrup', '2770', '2770 Kastrup', 'Kastrup, Tårnby', 'Tårnby Kommune', 'Taarnby'])
+    assert.equal(ids(key)[0], '0185', key)
+  assert.deepEqual(ids('2770 Hvidovre'), [])
+  assert.equal(ids('Hvidovre')[0], '0167')
+  assert.equal(ids('Aarhus')[0], '0751')
+  assert.equal(ids('Århus')[0], '0751')
+  assert.equal(ids('Rønne')[0], '0400')
+  assert.deepEqual(new Set(ids('Nykøbing')), new Set(['0306', '0376', '0773']))
+  assert.deepEqual(new Set(ids('Amager')), new Set(['0101', '0155', '0185']))
+  assert.deepEqual(api.toAreas(['0185', '0185', 185, 'x', '2770', '0167']), ['0185', '0167'])
+})
+test('50 titles and 260 stories retain a small paper after 230 national stories', async () => {
+  const e = await load(edition())
+  assert.equal(select(e).length, 260)
+  assert.equal(select(e, { kind: 'local' })[0].id, '230')
+  assert.equal(select(e, { source: 'source-49' }).length, 1)
+  assert.equal(api.counts(select(e))['0185'], 1)
+  const hiddenSources = e.media.slice(0, 49).map((m) => m.id)
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  const persisted = JSON.stringify({ version: 1, preferences: { hiddenSources }, lastVisit: stamp(-20) })
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: { getItem: (key) => (key === api.profileKey ? persisted : null) },
+  })
+  try {
+    const profile = api.getProfile()
+    assert.equal(profile.lastVisit, stamp(-20))
+    assert.deepEqual(
+      select(e, { profile }).map((s) => s.id),
+      ['230'],
+    )
+    profile.read = ['230']
+    assert.equal(select(e, { profile, unread: true }).length, 0)
+    profile.hidden = ['230']
+    assert.equal(select(e, { profile }).length, 0)
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  }
+})
+test('one story across sources and municipalities stays one in a combined marker', () => {
+  const e = edition()
+  const s = e.stories[0]
+  s.places = ['0185', '0167', '0185']
+  s.links.push({ ...link(1), title: 'Ny vinkling', publishedAt: stamp(-2) }, link(2))
+  e.stories = [s]
+  const profile = api.normalizeReader({ preferences: { hiddenSources: ['source-0'] } })
+  const stories = select(e, { profile })
+  assert.equal(stories.length, 1)
+  assert.equal(stories[0].links.length, 2)
+  assert.equal(stories[0].title, 'Ny vinkling')
+  assert.equal(stories[0].publishedAt, stamp(-2))
+  assert.equal(s.title, 'Nyhed 0')
+  assert.equal(select(e, { since: stamp(-20), days: 0 }).length, 0)
+  assert.equal(select(e, { since: stamp(-21), days: 0 }).length, 1)
+  assert.deepEqual(api.counts(stories), { '0185': 1, '0167': 1 })
+  assert.deepEqual(
+    api.aggregate(places, stories, 1).map((b) => b.items.size),
+    [1],
+  )
+  assert.equal(api.aggregate(places, stories, 15).length, 2)
+  assert.equal(api.aggregate(places, stories, 1, []).length, 0)
+})
+test('cached links can remain temporarily visible while active coverage stops', () => {
+  const e = edition()
+  const m = e.media[49],
+    feed = e.manifest.feeds[49]
+  const old = Date.now
+  try {
+    Date.now = () => now
+    assert.equal(api.activeMedia(m, e.manifest), true)
+    feed.status = 'cached'
+    assert.equal(api.activeMedia(m, e.manifest), false)
+    assert.equal(select(e, { kind: 'local' }).length, 1)
+    assert.equal(api.canDisplay(m, e.manifest, now + 3600000), false)
+    assert.equal(select(e, { kind: 'local', now: now + 3600000 }).length, 0)
+    feed.status = 'blocked'
+    assert.equal(select(e, { kind: 'local' }).length, 0)
+    feed.status = 'ok'
+    m.feeds[0].rights.links = false
+    assert.equal(api.activeMedia(m, e.manifest), false)
+    assert.equal(select(e, { kind: 'local' }).length, 0)
+    m.feeds.push({ url: m.url + 'rss2', rights: source(49).feeds[0].rights })
+    e.manifest.feeds.push({ ...feed, url: m.url + 'rss2' })
+    assert.equal(api.activeMedia(m, e.manifest), true)
+    assert.equal(select(e, { kind: 'local' }).length, 0, 'A second feed must not re-enable a blocked link')
+  } finally {
+    Date.now = old
+  }
+})
+test('delays, missing successes, bad dates and clock skew are visible', () => {
+  const m = edition().manifest
+  assert.equal(api.stale(m, now), false)
+  for (const changes of [
+    { checkedAt: stamp(-61) },
+    { lastSuccessAt: stamp(-91) },
+    { lastSuccessAt: null },
+    { lastSuccessAt: 'bad' },
+    { checkedAt: stamp(4) },
+  ]) {
+    assert.equal(api.stale({ ...m, ...changes }, now), true)
+  }
+  assert.equal(api.dktime('bad'), 'Ukendt tidspunkt')
+  assert.equal(api.dktime('2026-12-28T23:00:00Z', true), api.dktime('2026-12-29T12:00:00Z', true))
+})
+test('invalid or inconsistent editions fail before replacing data', async () => {
+  const bad = [
+    (e) => e.manifest.count++,
+    (e) => {
+      e.manifest.count = 0
+      e.stories = []
+    },
+    (e) => (e.manifest.regions = { '0185': 0 }),
+    (e) => (e.manifest.feeds[0].expiresAt = stamp(90)),
+    (e) => (e.manifest.lastSuccessAt = 'bad'),
+    (e) => (e.media[0].url = 'javascript:alert(1)'),
+    (e) => (e.media[0].id = e.media[1].id),
+    (e) => (e.stories[0].id = e.stories[1].id),
+    (e) => (e.stories[0].firstSeenAt = 'bad'),
+    (e) => (e.stories[0].links[0].url = 'https://external.example/other'),
+    (e) => (e.stories[0].links[0].publishedAt = '2026-02-31T12:00:00Z'),
+    (e) => (e.stories[0].links[0].title = {}),
+    (e) => delete e.stories[0].links[0].expiresAt,
+  ]
+  for (const damage of bad) {
+    const e = edition()
+    damage(e)
+    await assert.rejects(load(e), /Ugyldig|Inkonsekvent/)
+  }
+})
+if (process.argv.includes('--snapshot')) {
+  test('locally generated manifest, feed grants, national index and municipal files agree', async () => {
+    const e = await load({
+      manifest: file('atlas/manifest.json'),
+      media: file('atlas/media.json'),
+      stories: file('atlas/index.json'),
+    })
+    const visible = select(e, { days: 0, now: Date.parse(e.manifest.checkedAt) })
+    assert.equal(visible.length, e.stories.length)
+    const counts = api.counts(visible)
+    for (const { id } of places) {
+      assert.equal(counts[id] || 0, e.manifest.regions[id], id)
+      assert.deepEqual(
+        file('atlas/' + id + '.json'),
+        e.stories.filter((s) => s.places.includes(id)),
+      )
+    }
+  })
+}

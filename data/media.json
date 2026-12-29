@@ -1,0 +1,6491 @@
+[
+  {
+    "id": "beredskabsinfo",
+    "name": "BeredskabsInfo",
+    "publisher": "BeredskabsInfo",
+    "type": "special",
+    "url": "https://www.beredskabsinfo.dk/",
+    "areas": [],
+    "evidence": "https://www.beredskabsinfo.dk/rss-feeds/",
+    "checked": "2026-12-29",
+    "reason": "Tilladt RSS-visning på egne hjemmesider med tydelig kilde.",
+    "feeds": [
+      {
+        "url": "https://www.beredskabsinfo.dk/feed/",
+        "terms": "https://www.beredskabsinfo.dk/rss-feeds/",
+        "intervalMinutes": 30,
+        "rights": {
+          "display": true,
+          "links": true,
+          "storageHours": 1,
+          "machine": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "digitalt-tv",
+    "name": "DIGITALT.TV",
+    "publisher": "DIGITALT.TV",
+    "type": "special",
+    "url": "https://digitalt.tv/",
+    "areas": [],
+    "evidence": "https://digitalt.tv/rss-feeds/",
+    "checked": "2026-12-29",
+    "reason": "Udgiveren tillader visning af RSS-nyheder på egne hjemmesider.",
+    "feeds": [
+      {
+        "url": "https://digitalt.tv/feed/",
+        "terms": "https://digitalt.tv/rss-feeds/",
+        "intervalMinutes": 30,
+        "rights": {
+          "display": true,
+          "links": true,
+          "storageHours": 1,
+          "machine": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "news-oresund",
+    "name": "News Øresund Danmark",
+    "publisher": "Øresundsinstituttet",
+    "type": "regional",
+    "url": "https://newsoresund.dk/",
+    "areas": [
+      "0101",
+      "0147",
+      "0155",
+      "0157",
+      "0185",
+      "0210",
+      "0217",
+      "0223",
+      "0230",
+      "0253",
+      "0259",
+      "0269",
+      "0336"
+    ],
+    "evidence": "https://newsoresund.dk/om-news-oresund/",
+    "checked": "2026-12-29",
+    "reason": "Bureauet stiller sit materiale gratis til rådighed for danske og svenske medier.",
+    "feeds": [
+      {
+        "url": "https://newsoresund.dk/feed/",
+        "terms": "https://newsoresund.dk/om-news-oresund/",
+        "intervalMinutes": 30,
+        "rights": {
+          "display": true,
+          "links": true,
+          "storageHours": 1,
+          "machine": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "plandata",
+    "name": "Plandata.dk",
+    "publisher": "Plan- og Landdistriktsstyrelsen",
+    "type": "authority",
+    "url": "https://www.plandata.dk/",
+    "areas": [],
+    "evidence": "https://www.plandata.dk/webservices/introduktion-til-webservices/wfs",
+    "checked": "2026-12-29",
+    "reason": "Offentlige plandata. Forslag og vedtagne planer vises hver for sig.",
+    "feeds": [
+      {
+        "url": "https://geoserver.plandata.dk/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk:theme_pdk_lokalplan_vedtaget",
+        "terms": "https://www.plandata.dk/webservices/introduktion-til-webservices/wfs",
+        "intervalMinutes": 180,
+        "rights": {
+          "display": true,
+          "links": true,
+          "storageHours": 24,
+          "machine": true
+        }
+      },
+      {
+        "url": "https://geoserver.plandata.dk/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk:theme_pdk_lokalplan_forslag",
+        "terms": "https://www.plandata.dk/webservices/introduktion-til-webservices/wfs",
+        "intervalMinutes": 180,
+        "rights": {
+          "display": true,
+          "links": true,
+          "storageHours": 24,
+          "machine": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "2770-taarnby",
+    "name": "2770 Tårnby",
+    "publisher": "AVISEN 2770 ApS",
+    "type": "local",
+    "url": "https://avisen2770.dk/",
+    "areas": [
+      "0185"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Udgiverens avisarkiv ligger på forsiden. Fri offentlig genbrug er uafklaret."
+  },
+  {
+    "id": "albertslund-nyt",
+    "name": "Albertslund Nyt",
+    "publisher": "ODSGARD REKLAME/MARKETING A/S",
+    "type": "local",
+    "url": "https://albertslundnyt.dk/",
+    "areas": [
+      "0165"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "alleroednyt",
+    "name": "Allerødnyt",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Aller%C3%B8d%20Nyt",
+    "areas": [
+      "0201"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "amagerliv",
+    "name": "AmagerLIV",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://amagerliv.dk/",
+    "areas": [
+      "0101",
+      "0155",
+      "0185"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ballerup-bladet",
+    "name": "Ballerup Bladet",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Ballerup%20Bladet",
+    "areas": [
+      "0151"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "billundonline-dk",
+    "name": "BillundOnline.dk",
+    "publisher": "BillundOnline.dk",
+    "type": "local",
+    "url": "https://billundonline.dk/",
+    "areas": [
+      "0530"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "bjerringbro-avis",
+    "name": "Bjerringbro Avis",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0791"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "blokhus-avis-vestkysten-nordjylland",
+    "name": "Blokhus Avis / Vestkysten Nordjylland",
+    "publisher": "BLOKHUS MEDIER ApS",
+    "type": "local",
+    "url": "https://www.blokhus.dk/",
+    "areas": [
+      "0849"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "bornholmnyt-dk",
+    "name": "Bornholmnyt.dk",
+    "publisher": "Bornholmnyt.dk ApS",
+    "type": "local",
+    "url": "https://bornholmnyt.dk/",
+    "areas": [
+      "0400"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "bramming-posten",
+    "name": "Bramming Posten",
+    "publisher": "Vadehavets Mediecenter ApS",
+    "type": "local",
+    "url": "https://brammingposten.dk/",
+    "areas": [
+      "0561"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "brande-bladet",
+    "name": "Brande Bladet",
+    "publisher": "BRANDE BLADET ApS",
+    "type": "local",
+    "url": "https://brandebladet.dk/",
+    "areas": [
+      "0756"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "bryggebladet",
+    "name": "Bryggebladet",
+    "publisher": "Bryggebladet",
+    "type": "local",
+    "url": "https://bryggebladet.dk/",
+    "areas": [
+      "0101"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "braedstrup-avis",
+    "name": "Brædstrup Avis",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0615"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "byensnyt",
+    "name": "ByensNyt",
+    "publisher": "ByensNyt ApS",
+    "type": "local",
+    "url": "https://byensnyt.dk/",
+    "areas": [
+      "0710"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "den-lille-avis-sydfyn",
+    "name": "Den Lille Avis Sydfyn",
+    "publisher": "Ide & Marketing Michael Grube Andersen",
+    "type": "local",
+    "url": "https://denlilleavis.dk/",
+    "areas": [
+      "0479"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "det-groenne-omraade",
+    "name": "Det Grønne Område",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Det%20Gr%C3%B8nne%20Omr%C3%A5de",
+    "areas": [
+      "0173"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "det-rigtige-faaborg",
+    "name": "Det Rigtige Faaborg",
+    "publisher": "Det rigtige Faaborg ApS",
+    "type": "local",
+    "url": "https://www.detrigtigefaaborg.dk/",
+    "areas": [
+      "0430"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "din-avis-favrskov",
+    "name": "Din Avis Favrskov",
+    "publisher": "Jyllands-Postens Lokalaviser A/S",
+    "type": "local",
+    "url": "https://dinavis.dk/",
+    "areas": [
+      "0710"
+    ],
+    "evidence": "https://dinavis.dk/ophavsret/",
+    "checked": "2026-12-29",
+    "reason": "Din Avis kræver tilladelse til offentlige nyhedsoversigter."
+  },
+  {
+    "id": "din-avis-norddjurs",
+    "name": "Din Avis Norddjurs",
+    "publisher": "Jyllands-Postens Lokalaviser A/S",
+    "type": "local",
+    "url": "https://dinavis.dk/",
+    "areas": [
+      "0707"
+    ],
+    "evidence": "https://dinavis.dk/ophavsret/",
+    "checked": "2026-12-29",
+    "reason": "Din Avis kræver tilladelse til offentlige nyhedsoversigter."
+  },
+  {
+    "id": "din-avis-skanderborg",
+    "name": "Din Avis Skanderborg",
+    "publisher": "Jyllands-Postens Lokalaviser A/S",
+    "type": "local",
+    "url": "https://dinavis.dk/",
+    "areas": [
+      "0746"
+    ],
+    "evidence": "https://dinavis.dk/ophavsret/",
+    "checked": "2026-12-29",
+    "reason": "Din Avis kræver tilladelse til offentlige nyhedsoversigter."
+  },
+  {
+    "id": "din-avis-syddjurs",
+    "name": "Din Avis Syddjurs",
+    "publisher": "Jyllands-Postens Lokalaviser A/S",
+    "type": "local",
+    "url": "https://dinavis.dk/",
+    "areas": [
+      "0706"
+    ],
+    "evidence": "https://dinavis.dk/ophavsret/",
+    "checked": "2026-12-29",
+    "reason": "Din Avis kræver tilladelse til offentlige nyhedsoversigter."
+  },
+  {
+    "id": "din-avis-aarhus-onsdag",
+    "name": "Din Avis Aarhus Onsdag",
+    "publisher": "Jyllands-Postens Lokalaviser A/S",
+    "type": "local",
+    "url": "https://dinavis.dk/",
+    "areas": [
+      "0751"
+    ],
+    "evidence": "https://dinavis.dk/ophavsret/",
+    "checked": "2026-12-29",
+    "reason": "Din Avis kræver tilladelse til offentlige nyhedsoversigter."
+  },
+  {
+    "id": "dragoer-nyt",
+    "name": "Dragør Nyt",
+    "publisher": "Starco Grafisk v/Henrik Stark",
+    "type": "local",
+    "url": "https://dragornyt.dk/",
+    "areas": [
+      "0155"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ebeltoft-folketidende",
+    "name": "Ebeltoft Folketidende",
+    "publisher": "Jyllands-Postens Lokalaviser A/S",
+    "type": "local",
+    "url": "https://dinavis.dk/",
+    "areas": [
+      "0706"
+    ],
+    "evidence": "https://dinavis.dk/ophavsret/",
+    "checked": "2026-12-29",
+    "reason": "Din Avis kræver tilladelse til offentlige nyhedsoversigter."
+  },
+  {
+    "id": "elbobladet",
+    "name": "Elbobladet",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0607"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "esbjergliv-dk",
+    "name": "EsbjergLiv.dk",
+    "publisher": "Scantra.dk",
+    "type": "local",
+    "url": "https://esbjergliv.dk/",
+    "areas": [
+      "0561"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "fanoe-posten",
+    "name": "Fanø Posten",
+    "publisher": "Vadehavets Mediecenter ApS",
+    "type": "local",
+    "url": "https://fanoeposten.dk/",
+    "areas": [
+      "0563"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "fanoe-ugeblad",
+    "name": "Fanø Ugeblad",
+    "publisher": "FANØ BOGTRYKKERI ApS",
+    "type": "local",
+    "url": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere/",
+    "areas": [
+      "0563"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Trykt avis. Linket går til tilskudslisten. Der er ikke fundet en sikker digital forside."
+  },
+  {
+    "id": "farsoe-avis",
+    "name": "Farsø Avis",
+    "publisher": "RABØL ApS",
+    "type": "local",
+    "url": "https://farsoeavis.dk/",
+    "areas": [
+      "0820"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "galten-og-omegns-folkeblad",
+    "name": "Galten og Omegns Folkeblad",
+    "publisher": "GALTEN FOLKEBLAD ApS",
+    "type": "local",
+    "url": "https://www.galtenfolkeblad.dk/",
+    "areas": [
+      "0746"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "folkebladet-i-assens-kommune",
+    "name": "Folkebladet i Assens Kommune",
+    "publisher": "BJ TRYK AARUP ApS",
+    "type": "local",
+    "url": "https://folkebladet.net/",
+    "areas": [
+      "0420"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "folkebladet-rebild",
+    "name": "Folkebladet Rebild",
+    "publisher": "STØVRING BOGTRYK/OFFSET ApS",
+    "type": "local",
+    "url": "https://folkebladet.info/",
+    "areas": [
+      "0840"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "frederiksbergliv",
+    "name": "FrederiksbergLIV",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://frederiksbergliv.dk/",
+    "areas": [
+      "0147"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "furesoe-avis",
+    "name": "Furesø Avis",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Fures%C3%B8%20Avis",
+    "areas": [
+      "0190"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "graasten-avis",
+    "name": "Gråsten Avis",
+    "publisher": "Gråsten Avis",
+    "type": "local",
+    "url": "https://graastenavis.dk/",
+    "areas": [
+      "0540",
+      "0580"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "halsnaes-avis",
+    "name": "Halsnæs Avis",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Halsn%C3%A6s%20Avis",
+    "areas": [
+      "0260"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "haslev-faxe-posten",
+    "name": "Haslev-Faxe Posten",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Haslev-Faxe%20Posten",
+    "areas": [
+      "0320"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "hasserisavis-dk",
+    "name": "Hasserisavis.dk",
+    "publisher": "Hasseris Medier ApS",
+    "type": "local",
+    "url": "https://hasserisavis.dk/",
+    "areas": [
+      "0851"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "hedensted-toerring-juelsminde-avis",
+    "name": "Hedensted/Tørring/Juelsminde Avis",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0766"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "herlev-bladet",
+    "name": "Herlev Bladet",
+    "publisher": "FONDEN HERLEV BLADET",
+    "type": "local",
+    "url": "https://heleherlev.dk/",
+    "areas": [
+      "0163"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "hilleroedposten",
+    "name": "Hillerødposten",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Hiller%C3%B8d%20Posten",
+    "areas": [
+      "0219"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "hjerting-posten",
+    "name": "Hjerting Posten",
+    "publisher": "Vadehavets Mediecenter ApS",
+    "type": "local",
+    "url": "https://hjertingposten.dk/",
+    "areas": [
+      "0561"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "holstebro-onsdag",
+    "name": "Holstebro Onsdag",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0661"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "hornsherred-lokalavis",
+    "name": "Hornsherred Lokalavis",
+    "publisher": "Hornsherred Lokalavis ApS",
+    "type": "local",
+    "url": "https://hornsherredlokalavis.dk/",
+    "areas": [
+      "0250",
+      "0350"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "horsens-posten",
+    "name": "Horsens Posten",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0615"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "hvidovre-avis",
+    "name": "Hvidovre Avis",
+    "publisher": "HVIDOVRE AVIS A/S",
+    "type": "local",
+    "url": "https://hvidovreavis.dk/",
+    "areas": [
+      "0167"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "hvidovrenyt",
+    "name": "HvidovreNyt",
+    "publisher": "HvidovreNyt",
+    "type": "local",
+    "url": "https://hvidovrenyt.dk/",
+    "areas": [
+      "0167"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ikast-brande-avis",
+    "name": "Ikast-Brande Avis",
+    "publisher": "HERNING FOLKEBLAD (VESTJYLLAND) A/S",
+    "type": "local",
+    "url": "https://ditikast-brande.dk/",
+    "areas": [
+      "0756"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "jammerbugtposten-dk",
+    "name": "Jammerbugtposten.dk",
+    "publisher": "Klone v/Klaus Hansen",
+    "type": "local",
+    "url": "https://jammerbugtposten.dk/",
+    "areas": [
+      "0849"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "karup-frederiks-ugeavis",
+    "name": "Karup-Frederiks Ugeavis",
+    "publisher": "SILKEBORG AVIS A/S",
+    "type": "local",
+    "url": "https://www.ditkarup.dk/",
+    "areas": [
+      "0791"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "kerteminde-ugeavis",
+    "name": "Kerteminde Ugeavis",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0440"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "kjellerup-tidende",
+    "name": "Kjellerup Tidende",
+    "publisher": "SILKEBORG AVIS A/S",
+    "type": "local",
+    "url": "https://mhm.dk/advicer-medier/kjellerup-tidende/",
+    "areas": [
+      "0740"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "kjerteminde-avis",
+    "name": "Kjerteminde Avis",
+    "publisher": "Kjerteminde Avis ApS",
+    "type": "local",
+    "url": "https://kjavis.dk/",
+    "areas": [
+      "0440"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "kunmedierne",
+    "name": "KunMedierne",
+    "publisher": "KunMedierne",
+    "type": "local",
+    "url": "https://kunmedierne.dk/",
+    "areas": [
+      "0773",
+      "0787"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "koebenhavnliv",
+    "name": "KøbenhavnLIV",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://kobenhavnliv.dk/",
+    "areas": [
+      "0101"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "landbrugnet",
+    "name": "LandbrugNord, LandbrugSyd, LandbrugFyn og LandbrugØst",
+    "publisher": "L-Medier A/S",
+    "type": "special",
+    "url": "https://effektivtlandbrug.landbrugnet.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "lejremagasinet-mitlejre",
+    "name": "LejreMagasinet MitLejre",
+    "publisher": "Mediepol Publish ApS",
+    "type": "local",
+    "url": "https://www.mitlejre.dk/",
+    "areas": [
+      "0350"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ligeher-nu-broenderslev",
+    "name": "Ligeher.nu Brønderslev",
+    "publisher": "Det Nordjyske Mediehus A/S",
+    "type": "local",
+    "url": "https://ligeher.nu/",
+    "areas": [
+      "0810"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ligeher-nu-frederikshavn",
+    "name": "Ligeher.nu Frederikshavn",
+    "publisher": "Det Nordjyske Mediehus A/S",
+    "type": "local",
+    "url": "https://ligeher.nu/",
+    "areas": [
+      "0813"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ligeher-nu-hjoerring",
+    "name": "Ligeher.nu Hjørring",
+    "publisher": "Det Nordjyske Mediehus A/S",
+    "type": "local",
+    "url": "https://ligeher.nu/",
+    "areas": [
+      "0860"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ligeher-nu-jammerbugt",
+    "name": "Ligeher.nu Jammerbugt",
+    "publisher": "Det Nordjyske Mediehus A/S",
+    "type": "local",
+    "url": "https://ligeher.nu/",
+    "areas": [
+      "0849"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ligeher-nu-mariagerfjord",
+    "name": "Ligeher.nu Mariagerfjord",
+    "publisher": "Det Nordjyske Mediehus A/S",
+    "type": "local",
+    "url": "https://ligeher.nu/",
+    "areas": [
+      "0846"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ligeher-nu-thy-mors",
+    "name": "Ligeher.nu Thy-Mors",
+    "publisher": "Det Nordjyske Mediehus A/S",
+    "type": "local",
+    "url": "https://ligeher.nu/",
+    "areas": [
+      "0773",
+      "0787"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ligeher-nu-aalborg",
+    "name": "Ligeher.nu Aalborg",
+    "publisher": "Det Nordjyske Mediehus A/S",
+    "type": "local",
+    "url": "https://ligeher.nu/",
+    "areas": [
+      "0851"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "lokal-avisen",
+    "name": "Lokal-Avisen",
+    "publisher": "HERNING FOLKEBLAD (VESTJYLLAND) A/S",
+    "type": "local",
+    "url": "https://mhm.dk/advicer-medier/",
+    "areas": [
+      "0657"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "lokalavisen-assens",
+    "name": "Lokalavisen Assens",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0420"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "lokalavisen-egedal",
+    "name": "Lokalavisen Egedal",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Egedal%20Avis",
+    "areas": [
+      "0240"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "lokalavisen-frederikssund",
+    "name": "Lokalavisen Frederikssund",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Frederikssund%20Avis",
+    "areas": [
+      "0250"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "lokalavisen-lemvig",
+    "name": "Lokalavisen Lemvig",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0665"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "lokalavisen-nordsjaelland",
+    "name": "Lokalavisen Nordsjælland",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0217"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "lokalavisen-nyborg",
+    "name": "Lokalavisen Nyborg",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0450"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "lokalavisen-taastrup",
+    "name": "Lokalavisen Taastrup",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Lokalavisen%20Taastrup",
+    "areas": [
+      "0169"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "uge-nyt-fredensborg",
+    "name": "Uge-Nyt Fredensborg",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Uge-Nyt%20Fredensborg",
+    "areas": [
+      "0210"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "lokalavisen-vodskov-vestbjerg-og-vadum",
+    "name": "Lokalavisen Vodskov, Vestbjerg og Vadum",
+    "publisher": "Aars Avis & Centraltrykkeriet A/S",
+    "type": "local",
+    "url": "https://www.vodskovavis.dk/",
+    "areas": [
+      "0851"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "lokalbladet-ringsted",
+    "name": "Lokalbladet Ringsted",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Lokalbladet%20Ringsted",
+    "areas": [
+      "0329"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "magasinet-kbh",
+    "name": "Magasinet KBH",
+    "publisher": "MANIFESTA ApS",
+    "type": "local",
+    "url": "https://magasinetkbh.dk/",
+    "areas": [
+      "0101"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "mariagerfjordposten-dk",
+    "name": "Mariagerfjordposten.dk",
+    "publisher": "Klone v/Klaus Hansen",
+    "type": "local",
+    "url": "https://mariagerfjordposten.dk/",
+    "areas": [
+      "0846"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "melfar-posten",
+    "name": "Melfar Posten",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0410"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "midtvendsyssel-avis",
+    "name": "Midtvendsyssel Avis",
+    "publisher": "ØSTVENDSYSSEL FOLKEBLAD A/S",
+    "type": "local",
+    "url": "https://midtvendsysselavis.dk/",
+    "areas": [
+      "0810"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "migogesbjerg",
+    "name": "MigogEsbjerg",
+    "publisher": "MigogEsbjerg ApS",
+    "type": "local",
+    "url": "https://migogesbjerg.dk/",
+    "areas": [
+      "0561"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "migogkbh",
+    "name": "MigogKbh",
+    "publisher": "Min By Media A/S",
+    "type": "local",
+    "url": "https://migogkbh.dk/",
+    "areas": [
+      "0101",
+      "0147"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "migogodense",
+    "name": "MigogOdense",
+    "publisher": "Min By Media A/S",
+    "type": "local",
+    "url": "https://migogodense.dk/",
+    "areas": [
+      "0461"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "migogvejen",
+    "name": "Migogvejen",
+    "publisher": "migogvejen ApS",
+    "type": "local",
+    "url": "https://migogvejen.dk/",
+    "areas": [
+      "0575"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "migogaalborg",
+    "name": "MigogAalborg",
+    "publisher": "Min By Media A/S",
+    "type": "local",
+    "url": "https://migogaalborg.dk/",
+    "areas": [
+      "0851"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "migogaarhus",
+    "name": "MigogAarhus",
+    "publisher": "Min By Media A/S",
+    "type": "local",
+    "url": "https://migogaarhus.dk/",
+    "areas": [
+      "0751"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "netavisen-grindsted",
+    "name": "Netavisen Grindsted",
+    "publisher": "Netavisen Grindsted ApS",
+    "type": "local",
+    "url": "https://netavisengrindsted.dk/",
+    "areas": [
+      "0530"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "nibe-avis",
+    "name": "Nibe Avis",
+    "publisher": "STØVRING BOGTRYK/OFFSET ApS",
+    "type": "local",
+    "url": "https://nibeavis.dk/",
+    "areas": [
+      "0851"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "nordhavn-avis",
+    "name": "Nordhavn Avis",
+    "publisher": "Bydelsaviserne",
+    "type": "local",
+    "url": "https://nordhavn-avis.dk/",
+    "areas": [
+      "0101"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "odder-avis",
+    "name": "Odder Avis",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0727"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "randers-onsdag",
+    "name": "Randers Onsdag",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0730"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "randersugeavis-dk",
+    "name": "RandersUgeavis.dk",
+    "publisher": "RADIO ABC A/S",
+    "type": "local",
+    "url": "https://randersugeavis.dk/",
+    "areas": [
+      "0730"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "roskilde-avis",
+    "name": "Roskilde Avis",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Roskilde%20Avis",
+    "areas": [
+      "0265"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "rudersdal-avis",
+    "name": "Rudersdal Avis",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Rudersdal%20Avis",
+    "areas": [
+      "0230"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ry-ugeavis",
+    "name": "Ry Ugeavis",
+    "publisher": "SILKEBORG AVIS A/S",
+    "type": "local",
+    "url": "https://mhm.dk/advicer-medier/ry-ugeavis/",
+    "areas": [
+      "0746"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "salling-mors-avis",
+    "name": "Salling-Mors Avis",
+    "publisher": "Skive Folkeblad A/S",
+    "type": "local",
+    "url": "https://ditsalling.dk/",
+    "areas": [
+      "0773",
+      "0779"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "skjern-tarm-ugeblad",
+    "name": "Skjern-Tarm Ugeblad",
+    "publisher": "SKJERN-TARM UGEBLAD ApS",
+    "type": "local",
+    "url": "https://skjerntarm-ugeblad.dk/",
+    "areas": [
+      "0760"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "soroe-avis",
+    "name": "Sorø Avis",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Sor%C3%B8%20Avis",
+    "areas": [
+      "0340"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "stevnsbladet",
+    "name": "Stevnsbladet",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Stevnsbladet",
+    "areas": [
+      "0336"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "sydkysten",
+    "name": "Sydkysten",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Sydkysten",
+    "areas": [
+      "0253",
+      "0269"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "sydsjaellands-tidende",
+    "name": "Sydsjællands Tidende",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Ugeavisen%20Sydsj%C3%A6lland%20%26%20M%C3%B8n",
+    "areas": [
+      "0390"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "soeften-nyt",
+    "name": "Søften Nyt",
+    "publisher": "EA Medier ApS",
+    "type": "local",
+    "url": "https://www.softennyt.dk/",
+    "areas": [
+      "0710"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "tjekfredensborg",
+    "name": "TjekFredensborg",
+    "publisher": "Slots Medier",
+    "type": "local",
+    "url": "https://tjekfredensborg.dk/",
+    "areas": [
+      "0210"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ugeavisen-billund-grindsted",
+    "name": "Ugeavisen Billund-Grindsted",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0530"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-esbjerg",
+    "name": "Ugeavisen Esbjerg",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0561"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-faaborg",
+    "name": "Ugeavisen Faaborg",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0430"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-guldborgsund",
+    "name": "Ugeavisen Guldborgsund med Saxkjøbing Avis",
+    "publisher": "Lolland-Falsters Folketidende A/S",
+    "type": "local",
+    "url": "https://folketidende.dk/",
+    "areas": [
+      "0376"
+    ],
+    "evidence": "https://ftgruppen.dk/ophavsret/",
+    "checked": "2026-12-29",
+    "reason": "Folketidende Gruppen kræver aftale om viderebrug."
+  },
+  {
+    "id": "ugeavisen-haderslev",
+    "name": "Ugeavisen Haderslev",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0510"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-holbaek",
+    "name": "Ugeavisen Holbæk",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Ugeavisen%20Holb%C3%A6k",
+    "areas": [
+      "0316"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ugeavisen-kalundborg",
+    "name": "Ugeavisen Kalundborg",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Ugeavisen%20Kalundborg",
+    "areas": [
+      "0326"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ugeavisen-kolding",
+    "name": "Ugeavisen Kolding",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0621"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-koege",
+    "name": "Ugeavisen Køge",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Ugeavisen%20K%C3%B8ge",
+    "areas": [
+      "0259"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ugeavisen-lejre",
+    "name": "Ugeavisen Lejre",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Ugeavisen%20Lejre",
+    "areas": [
+      "0350"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ugeavisen-lolland",
+    "name": "Ugeavisen Lolland",
+    "publisher": "Lolland-Falsters Folketidende A/S",
+    "type": "local",
+    "url": "https://folketidende.dk/",
+    "areas": [
+      "0360"
+    ],
+    "evidence": "https://ftgruppen.dk/ophavsret/",
+    "checked": "2026-12-29",
+    "reason": "Folketidende Gruppen kræver aftale om viderebrug."
+  },
+  {
+    "id": "ugeavisen-nordfyn",
+    "name": "Ugeavisen Nordfyn",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0480"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-naestved",
+    "name": "Ugeavisen Næstved",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Ugeavisen%20N%C3%A6stved",
+    "areas": [
+      "0370"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ugeavisen-odense",
+    "name": "Ugeavisen Odense",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0461"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-odsherred",
+    "name": "Ugeavisen Odsherred",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Ugeavisen%20Odsherred",
+    "areas": [
+      "0306"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ugeavisen-ribe",
+    "name": "Ugeavisen Ribe",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0561"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-ringkoebing",
+    "name": "Ugeavisen Ringkøbing",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0760"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-slagelse",
+    "name": "Ugeavisen Slagelse",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Ugeavisen%20Slagelse",
+    "areas": [
+      "0330"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ugeavisen-struer",
+    "name": "Ugeavisen Struer",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0671"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-svendborg",
+    "name": "Ugeavisen Svendborg",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0479"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-soenderborg",
+    "name": "Ugeavisen Sønderborg",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0540"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-toender",
+    "name": "Ugeavisen Tønder",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0550"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-varde",
+    "name": "Ugeavisen Varde",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0573"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-vejen",
+    "name": "Ugeavisen Vejen",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0575"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-vejle",
+    "name": "Ugeavisen Vejle",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0630"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-oeboen",
+    "name": "Ugeavisen Øboen",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0482"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugeavisen-aabenraa",
+    "name": "Ugeavisen Aabenraa",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0580"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "ugebladet-hoersholm",
+    "name": "Ugebladet Hørsholm",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Ugebladet%20H%C3%B8rsholm",
+    "areas": [
+      "0210",
+      "0223",
+      "0230"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ugeposten-gribskov",
+    "name": "Ugeposten Gribskov",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Ugeposten%20Gribskov",
+    "areas": [
+      "0270"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ugeposten-skjern",
+    "name": "Ugeposten Skjern",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0760"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "vesthimmerlands-avis",
+    "name": "Vesthimmerlands Avis",
+    "publisher": "HIMMERLANDS TRYK A/S",
+    "type": "local",
+    "url": "https://vesthimmerlandsavis.dk/",
+    "areas": [
+      "0820"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "viborg-nyt",
+    "name": "Viborg Nyt",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://ugeavisen.dk/",
+    "areas": [
+      "0791"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "viborher-dk",
+    "name": "viborher.dk",
+    "publisher": "Arlo Medier",
+    "type": "local",
+    "url": "https://www.viborher.dk/",
+    "areas": [
+      "0269"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "videbaek-spjald-avis",
+    "name": "Videbæk-Spjald Avis",
+    "publisher": "HERNING FOLKEBLAD (VESTJYLLAND) A/S",
+    "type": "local",
+    "url": "https://videbaekspjaldavis.e-pages.pub/",
+    "areas": [
+      "0760"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "villabyerne",
+    "name": "Villabyerne",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "local",
+    "url": "https://salg.sjmedier.dk/print/ugeaviser#:~:text=Villabyerne",
+    "areas": [
+      "0157"
+    ],
+    "evidence": "https://salg.sjmedier.dk/print/ugeaviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "vinderup-spoettrup-nyt",
+    "name": "Vinderup-Spøttrup Nyt",
+    "publisher": "Skive Folkeblad A/S",
+    "type": "local",
+    "url": "https://ditvinderup.dk/",
+    "areas": [
+      "0661",
+      "0779"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "vores-brabrand",
+    "name": "Vores Brabrand",
+    "publisher": "Nærlokale Medier Aarhus ApS",
+    "type": "local",
+    "url": "https://voresbrabrand.dk/",
+    "areas": [
+      "0751"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "vores-lokalavis",
+    "name": "Vores LokalAvis",
+    "publisher": "Vores LokalAvis ApS",
+    "type": "local",
+    "url": "https://www.voreslokalavis.dk/",
+    "areas": [
+      "0630"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "oerestad-avis",
+    "name": "Ørestad Avis",
+    "publisher": "Bydelsaviserne",
+    "type": "local",
+    "url": "https://www.orestad-avis.dk/",
+    "areas": [
+      "0101"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "oestjysk-naeravis",
+    "name": "Østjysk Næravis",
+    "publisher": "Østjysk Næravis ApS",
+    "type": "local",
+    "url": "https://neravisen.dk/",
+    "areas": [
+      "0615"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "oestvendsyssel-folkeblad",
+    "name": "Østvendsyssel Folkeblad",
+    "publisher": "ØSTVENDSYSSEL FOLKEBLAD A/S",
+    "type": "local",
+    "url": "https://xn--stvendsysselfolkeblad-pfc.dk/",
+    "areas": [
+      "0813"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "aars-avis",
+    "name": "Aars Avis",
+    "publisher": "Aars Avis & Centraltrykkeriet A/S",
+    "type": "local",
+    "url": "https://aars.dk/",
+    "areas": [
+      "0820"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "minbybillund-dk",
+    "name": "MinByBillund.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbybillund.dk/",
+    "areas": [
+      "0530"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyesbjerg-dk",
+    "name": "MinByEsbjerg.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyesbjerg.dk/",
+    "areas": [
+      "0561"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyfaxe-dk",
+    "name": "MinByFaxe.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyfaxe.dk/",
+    "areas": [
+      "0320"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyfredensborg-dk",
+    "name": "MinByFredensborg.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyfredensborg.dk/",
+    "areas": [
+      "0210"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyfrederiksberg-dk",
+    "name": "MinByFrederiksberg.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyfrederiksberg.dk/",
+    "areas": [
+      "0147"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyfrederikshavn-dk",
+    "name": "MinByFrederikshavn.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyfrederikshavn.dk/",
+    "areas": [
+      "0813"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyfrederikssund-dk",
+    "name": "MinByFrederikssund.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyfrederikssund.dk/",
+    "areas": [
+      "0250"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyhaderslev-dk",
+    "name": "MinByHaderslev.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyhaderslev.dk/",
+    "areas": [
+      "0510"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyhelsingoer-dk",
+    "name": "MinByHelsingør.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyhelsingør.dk/",
+    "areas": [
+      "0217"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyhilleroed-dk",
+    "name": "MinByHillerød.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyhillerød.dk/",
+    "areas": [
+      "0219"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyholbaek-dk",
+    "name": "MinByHolbæk.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyholbæk.dk/",
+    "areas": [
+      "0316"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbykalundborg-dk",
+    "name": "MinByKalundborg.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbykalundborg.dk/",
+    "areas": [
+      "0326"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbykolding-dk",
+    "name": "MinByKolding.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbykolding.dk/",
+    "areas": [
+      "0621"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbykoebenhavn-dk",
+    "name": "MinByKøbenhavn.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbykøbenhavn.dk/",
+    "areas": [
+      "0101"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbykoege-dk",
+    "name": "MinByKøge.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbykøge.dk/",
+    "areas": [
+      "0259"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbymiddelfart-dk",
+    "name": "MinByMiddelfart.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbymiddelfart.dk/",
+    "areas": [
+      "0410"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbynyborg-dk",
+    "name": "MinByNyborg.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbynyborg.dk/",
+    "areas": [
+      "0450"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbynaestved-dk",
+    "name": "MinByNæstved.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbynæstved.dk/",
+    "areas": [
+      "0370"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyodense-dk",
+    "name": "MinByOdense.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyodense.dk/",
+    "areas": [
+      "0461"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyringkoebing-dk",
+    "name": "MinByRingkøbing.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyringkøbing.dk/",
+    "areas": [
+      "0760"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyringsted-dk",
+    "name": "MinByRingsted.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyringsted.dk/",
+    "areas": [
+      "0329"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyroskilde-dk",
+    "name": "MinByRoskilde.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyroskilde.dk/",
+    "areas": [
+      "0265"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyskanderborg-dk",
+    "name": "MinBySkanderborg.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyskanderborg.dk/",
+    "areas": [
+      "0746"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyskive-dk",
+    "name": "MinBySkive.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyskive.dk/",
+    "areas": [
+      "0779"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbysolroed-dk",
+    "name": "MinBySolrød.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbysolrød.dk/",
+    "areas": [
+      "0269"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbystruer-dk",
+    "name": "MinByStruer.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbystruer.dk/",
+    "areas": [
+      "0671"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbysoenderborg-dk",
+    "name": "MinBySønderborg.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbysønderborg.dk/",
+    "areas": [
+      "0540"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyvejle-dk",
+    "name": "MinByVejle.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyvejle.dk/",
+    "areas": [
+      "0630"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyviborg-dk",
+    "name": "MinByViborg.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyviborg.dk/",
+    "areas": [
+      "0791"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyaalborg-dk",
+    "name": "MinByAalborg.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyaalborg.dk/",
+    "areas": [
+      "0851"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbykastrup-dk",
+    "name": "MinByKastrup.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbykastrup.dk/",
+    "areas": [
+      "0185"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbytaarnby-dk",
+    "name": "MinByTårnby.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbytårnby.dk/",
+    "areas": [
+      "0185"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "minbyhvidovre-dk",
+    "name": "MinByHvidovre.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "url": "https://minbyhvidovre.dk/",
+    "areas": [
+      "0167"
+    ],
+    "evidence": "https://minbymedie.dk/alle-medier/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i MinBy. Ingen dokumenteret adgang til at viderebringe nyheder."
+  },
+  {
+    "id": "tv-2-kosmopol",
+    "name": "TV 2 Kosmopol",
+    "publisher": "TV 2 Kosmopol",
+    "type": "regional",
+    "url": "https://www.tv2kosmopol.dk/",
+    "areas": [
+      "0101",
+      "0147",
+      "0151",
+      "0153",
+      "0155",
+      "0157",
+      "0159",
+      "0161",
+      "0163",
+      "0165",
+      "0167",
+      "0169",
+      "0173",
+      "0175",
+      "0183",
+      "0185",
+      "0187",
+      "0190",
+      "0201",
+      "0210",
+      "0217",
+      "0219",
+      "0223",
+      "0230",
+      "0240",
+      "0250",
+      "0253",
+      "0259",
+      "0260",
+      "0265",
+      "0269",
+      "0270"
+    ],
+    "evidence": "https://tv2regionerne.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "tv-2-oest",
+    "name": "TV 2 ØST",
+    "publisher": "TV 2 ØST",
+    "type": "regional",
+    "url": "https://www.tv2east.dk/",
+    "areas": [
+      "0253",
+      "0259",
+      "0265",
+      "0269",
+      "0306",
+      "0316",
+      "0320",
+      "0326",
+      "0329",
+      "0330",
+      "0336",
+      "0340",
+      "0350",
+      "0360",
+      "0370",
+      "0376",
+      "0390"
+    ],
+    "evidence": "https://tv2regionerne.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "tv-2-bornholm",
+    "name": "TV 2 Bornholm",
+    "publisher": "TV 2 Bornholm",
+    "type": "regional",
+    "url": "https://www.tv2bornholm.dk/",
+    "areas": [
+      "0400"
+    ],
+    "evidence": "https://tv2regionerne.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "tv-2-fyn",
+    "name": "TV 2 Fyn",
+    "publisher": "TV 2 Fyn",
+    "type": "regional",
+    "url": "https://www.tv2fyn.dk/",
+    "areas": [
+      "0410",
+      "0420",
+      "0430",
+      "0440",
+      "0450",
+      "0461",
+      "0479",
+      "0480",
+      "0482",
+      "0492"
+    ],
+    "evidence": "https://tv2regionerne.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "tv-syd",
+    "name": "TV SYD",
+    "publisher": "TV SYD",
+    "type": "regional",
+    "url": "https://www.tvsyd.dk/",
+    "areas": [
+      "0510",
+      "0530",
+      "0540",
+      "0550",
+      "0561",
+      "0563",
+      "0573",
+      "0575",
+      "0580",
+      "0607",
+      "0621",
+      "0630"
+    ],
+    "evidence": "https://tv2regionerne.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "tv-midtvest",
+    "name": "TV MIDTVEST",
+    "publisher": "TV MIDTVEST",
+    "type": "regional",
+    "url": "https://www.tvmidtvest.dk/",
+    "areas": [
+      "0657",
+      "0661",
+      "0665",
+      "0671",
+      "0756",
+      "0760",
+      "0773",
+      "0779",
+      "0787",
+      "0791"
+    ],
+    "evidence": "https://tv2regionerne.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "tv-2-oestjylland",
+    "name": "TV 2 Østjylland",
+    "publisher": "TV 2 Østjylland",
+    "type": "regional",
+    "url": "https://www.tv2ostjylland.dk/",
+    "areas": [
+      "0615",
+      "0706",
+      "0707",
+      "0710",
+      "0727",
+      "0730",
+      "0740",
+      "0741",
+      "0746",
+      "0751",
+      "0766"
+    ],
+    "evidence": "https://tv2regionerne.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "tv-2-nord",
+    "name": "TV 2 Nord",
+    "publisher": "TV 2 Nord",
+    "type": "regional",
+    "url": "https://www.tv2nord.dk/",
+    "areas": [
+      "0810",
+      "0813",
+      "0820",
+      "0825",
+      "0840",
+      "0846",
+      "0849",
+      "0851",
+      "0860"
+    ],
+    "evidence": "https://tv2regionerne.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dr-p4-bornholm",
+    "name": "DR P4 Bornholm",
+    "publisher": "DR",
+    "type": "regional",
+    "url": "https://www.dr.dk/lyd/",
+    "areas": [
+      "0400"
+    ],
+    "evidence": "https://www.kb.dk/find-materiale/samlinger/radio-og-tv-samlingen/radiokanaler",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dr-p4-esbjerg",
+    "name": "DR P4 Esbjerg",
+    "publisher": "DR",
+    "type": "regional",
+    "url": "https://www.dr.dk/lyd/",
+    "areas": [
+      "0561",
+      "0563",
+      "0573"
+    ],
+    "evidence": "https://www.kb.dk/find-materiale/samlinger/radio-og-tv-samlingen/radiokanaler",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dr-p4-fyn",
+    "name": "DR P4 Fyn",
+    "publisher": "DR",
+    "type": "regional",
+    "url": "https://www.dr.dk/lyd/",
+    "areas": [
+      "0410",
+      "0420",
+      "0430",
+      "0440",
+      "0450",
+      "0461",
+      "0479",
+      "0480",
+      "0482",
+      "0492"
+    ],
+    "evidence": "https://www.kb.dk/find-materiale/samlinger/radio-og-tv-samlingen/radiokanaler",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dr-p4-koebenhavn",
+    "name": "DR P4 København",
+    "publisher": "DR",
+    "type": "regional",
+    "url": "https://www.dr.dk/lyd/",
+    "areas": [
+      "0101",
+      "0147",
+      "0151",
+      "0153",
+      "0155",
+      "0157",
+      "0159",
+      "0161",
+      "0163",
+      "0165",
+      "0167",
+      "0169",
+      "0173",
+      "0175",
+      "0183",
+      "0185",
+      "0187",
+      "0190",
+      "0201",
+      "0210",
+      "0217",
+      "0219",
+      "0223",
+      "0230",
+      "0240",
+      "0250",
+      "0260",
+      "0270"
+    ],
+    "evidence": "https://www.kb.dk/find-materiale/samlinger/radio-og-tv-samlingen/radiokanaler",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dr-p4-midt-vest",
+    "name": "DR P4 Midt & Vest",
+    "publisher": "DR",
+    "type": "regional",
+    "url": "https://www.dr.dk/lyd/",
+    "areas": [
+      "0657",
+      "0661",
+      "0665",
+      "0671",
+      "0756",
+      "0760",
+      "0773",
+      "0779",
+      "0787",
+      "0791"
+    ],
+    "evidence": "https://www.kb.dk/find-materiale/samlinger/radio-og-tv-samlingen/radiokanaler",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dr-p4-nordjylland",
+    "name": "DR P4 Nordjylland",
+    "publisher": "DR",
+    "type": "regional",
+    "url": "https://www.dr.dk/lyd/",
+    "areas": [
+      "0810",
+      "0813",
+      "0820",
+      "0825",
+      "0840",
+      "0846",
+      "0849",
+      "0851",
+      "0860"
+    ],
+    "evidence": "https://www.kb.dk/find-materiale/samlinger/radio-og-tv-samlingen/radiokanaler",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dr-p4-sjaelland",
+    "name": "DR P4 Sjælland",
+    "publisher": "DR",
+    "type": "regional",
+    "url": "https://www.dr.dk/lyd/",
+    "areas": [
+      "0253",
+      "0259",
+      "0265",
+      "0269",
+      "0306",
+      "0316",
+      "0320",
+      "0326",
+      "0329",
+      "0330",
+      "0336",
+      "0340",
+      "0350",
+      "0360",
+      "0370",
+      "0376",
+      "0390"
+    ],
+    "evidence": "https://www.kb.dk/find-materiale/samlinger/radio-og-tv-samlingen/radiokanaler",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dr-p4-syd",
+    "name": "DR P4 Syd",
+    "publisher": "DR",
+    "type": "regional",
+    "url": "https://www.dr.dk/lyd/",
+    "areas": [
+      "0510",
+      "0540",
+      "0550",
+      "0580"
+    ],
+    "evidence": "https://www.kb.dk/find-materiale/samlinger/radio-og-tv-samlingen/radiokanaler",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dr-p4-trekanten",
+    "name": "DR P4 Trekanten",
+    "publisher": "DR",
+    "type": "regional",
+    "url": "https://www.dr.dk/lyd/",
+    "areas": [
+      "0530",
+      "0575",
+      "0607",
+      "0621",
+      "0630"
+    ],
+    "evidence": "https://www.kb.dk/find-materiale/samlinger/radio-og-tv-samlingen/radiokanaler",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dr-p4-oestjylland",
+    "name": "DR P4 Østjylland",
+    "publisher": "DR",
+    "type": "regional",
+    "url": "https://www.dr.dk/lyd/",
+    "areas": [
+      "0615",
+      "0706",
+      "0707",
+      "0710",
+      "0727",
+      "0730",
+      "0740",
+      "0741",
+      "0746",
+      "0751",
+      "0766"
+    ],
+    "evidence": "https://www.kb.dk/find-materiale/samlinger/radio-og-tv-samlingen/radiokanaler",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dr-indland",
+    "name": "DR Nyheder",
+    "publisher": "DR",
+    "type": "national",
+    "url": "https://www.dr.dk/nyheder/",
+    "areas": [],
+    "evidence": "https://www.dr.dk/nyheder/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig genbrug af DR Indland er uafklaret."
+  },
+  {
+    "id": "tv-2-nyheder",
+    "name": "TV 2 Nyheder",
+    "publisher": "TV 2 Danmark A/S",
+    "type": "national",
+    "url": "https://nyheder.tv2.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ritzau",
+    "name": "Ritzau",
+    "publisher": "Ritzaus Bureau A/S",
+    "type": "national",
+    "url": "https://ritzau.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Ingen gratis aftale om bureauets nyhedstjeneste."
+  },
+  {
+    "id": "radio-iiii",
+    "name": "RADIO IIII",
+    "publisher": "Radio FM4 A/S",
+    "type": "national",
+    "url": "https://radio4.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "danmarks-dagblad",
+    "name": "Danmarks Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "national",
+    "url": "https://danmarksdagblad.dk/",
+    "areas": [],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "tjekdet",
+    "name": "TjekDet",
+    "publisher": "TjekDet",
+    "type": "national",
+    "url": "https://www.tjekdet.dk/",
+    "areas": [],
+    "evidence": "https://www.tjekdet.dk/artikel/her-er-tjekdets-rss-feeds",
+    "checked": "2026-12-29",
+    "reason": "RSS er forbeholdt privat brug."
+  },
+  {
+    "id": "kk",
+    "name": "Københavns Kommune",
+    "publisher": "Københavns Kommune",
+    "type": "authority",
+    "url": "https://www.kk.dk/",
+    "areas": [
+      "0101"
+    ],
+    "evidence": "https://www.kk.dk/nyheder",
+    "checked": "2026-12-29",
+    "reason": "Automatisk udtræk fra hjemmesiden er uafklaret."
+  },
+  {
+    "id": "odense",
+    "name": "Odense Kommune",
+    "publisher": "Odense Kommune",
+    "type": "authority",
+    "url": "https://www.odense.dk/",
+    "areas": [
+      "0461"
+    ],
+    "evidence": "https://www.odense.dk/presse/rss-feed",
+    "checked": "2026-12-29",
+    "reason": "Adgang til RSS dokumenterer ikke offentlig viderebrug."
+  },
+  {
+    "id": "taarnby-kommune",
+    "name": "Tårnby Kommune",
+    "publisher": "Tårnby Kommune",
+    "type": "authority",
+    "url": "https://www.taarnby.dk/",
+    "areas": [
+      "0185"
+    ],
+    "evidence": "https://www.taarnby.dk/",
+    "checked": "2026-12-29",
+    "reason": "Det annoncerede RSS-link gav fejl under gennemgangen."
+  },
+  {
+    "id": "bbc-news",
+    "name": "BBC News",
+    "publisher": "British Broadcasting Corporation",
+    "type": "international",
+    "url": "https://www.bbc.com/news/",
+    "areas": [],
+    "evidence": "https://www.bbc.co.uk/usingthebbc/terms-of-use/",
+    "checked": "2026-12-29",
+    "reason": "Seks RSS-kanaler er samlet her. Genbrug på denne tjeneste er uafklaret."
+  },
+  {
+    "id": "a4-medier",
+    "name": "A4 Medier",
+    "publisher": "a4medier ApS",
+    "type": "special",
+    "url": "https://a4medier.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "aktionaeren",
+    "name": "Aktionæren",
+    "publisher": "DANSK AKTIONÆRFORENING",
+    "type": "special",
+    "url": "https://www.shareholders.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "altinget",
+    "name": "Altinget",
+    "publisher": "Altinget ApS",
+    "type": "national",
+    "url": "https://www.altinget.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "arbejderen",
+    "name": "Arbejderen",
+    "publisher": "FORLAGET ARBEJDEREN",
+    "type": "national",
+    "url": "https://arbejderen.dk/",
+    "areas": [],
+    "evidence": "https://arbejderen.dk/regler-for-kopiering/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af RSS kræver særskilt aftale."
+  },
+  {
+    "id": "avisen-danmark",
+    "name": "Avisen Danmark",
+    "publisher": "JFM A/S",
+    "type": "national",
+    "url": "https://avisendanmark.dk/",
+    "areas": [],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "b-t",
+    "name": "B.T.",
+    "publisher": "BERLINGSKE MEDIA A/S",
+    "type": "national",
+    "url": "https://www.bt.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "berlingske",
+    "name": "Berlingske",
+    "publisher": "BERLINGSKE MEDIA A/S",
+    "type": "national",
+    "url": "https://www.berlingske.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "bornholms-tidende",
+    "name": "Bornholms Tidende",
+    "publisher": "AKTIESELSKABET BORNHOLMS TIDENDE",
+    "type": "regional",
+    "url": "https://tidende.dk/",
+    "areas": [
+      "0400"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "boerneavisen",
+    "name": "Børneavisen",
+    "publisher": "JP/POLITIKENS HUS A/S",
+    "type": "national",
+    "url": "https://borneavisen.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "computerworld",
+    "name": "Computerworld",
+    "publisher": "JOBINDEX MEDIA A/S",
+    "type": "special",
+    "url": "https://www.computerworld.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dagbladet",
+    "name": "Dagbladet",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "regional",
+    "url": "https://dagb.dk/",
+    "areas": [
+      "0259",
+      "0265",
+      "0329",
+      "0336",
+      "0350"
+    ],
+    "evidence": "https://salg.sjmedier.dk/dagblade/dagbladet",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "boersen",
+    "name": "Børsen",
+    "publisher": "DAGBLADET BØRSEN A/S",
+    "type": "national",
+    "url": "https://borsen.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dagbladet-holstebro-struer-lemvig",
+    "name": "Dagbladet Holstebro-Struer-Lemvig",
+    "publisher": "JFM A/S",
+    "type": "regional",
+    "url": "https://dagbladet-holstebro-struer.dk/",
+    "areas": [
+      "0661",
+      "0665",
+      "0671"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "dagbladet-information",
+    "name": "Dagbladet Information",
+    "publisher": "A/S INFORMATION",
+    "type": "national",
+    "url": "https://www.information.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dagbladet-ringkoebing-skjern",
+    "name": "Dagbladet Ringkøbing-Skjern",
+    "publisher": "JFM A/S",
+    "type": "regional",
+    "url": "https://dagbladetringskjern.dk/",
+    "areas": [
+      "0760"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "dagens-medicin",
+    "name": "Dagens Medicin",
+    "publisher": "Dagens Medicin A/S",
+    "type": "special",
+    "url": "https://dagensmedicin.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "danwatch",
+    "name": "Danwatch",
+    "publisher": "FONDEN DANWATCH",
+    "type": "national",
+    "url": "https://danwatch.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "der-nordschleswiger",
+    "name": "Der Nordschleswiger",
+    "publisher": "Deutscher Presseverein/ Der Nordschleswiger",
+    "type": "regional",
+    "url": "https://www.nordschleswiger.dk/",
+    "areas": [
+      "0510",
+      "0540",
+      "0550",
+      "0580"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "dk-nyt",
+    "name": "DK Nyt",
+    "publisher": "DK NYT ApS",
+    "type": "special",
+    "url": "https://www.dknyt.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ekstra-bladet",
+    "name": "Ekstra Bladet",
+    "publisher": "JP/POLITIKENS HUS A/S",
+    "type": "national",
+    "url": "https://ekstrabladet.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "euroinvestor",
+    "name": "Euroinvestor",
+    "publisher": "BERLINGSKE MEDIA A/S",
+    "type": "special",
+    "url": "https://www.euroinvestor.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "fagbladet-folkeskolen",
+    "name": "Fagbladet Folkeskolen",
+    "publisher": "Fagbladet Folkeskolen ApS",
+    "type": "special",
+    "url": "https://www.folkeskolen.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "filmmagasinet-ekko",
+    "name": "Filmmagasinet Ekko",
+    "publisher": "FONDEN FILMMAGASINET EKKO",
+    "type": "special",
+    "url": "https://www.ekkofilm.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "finans",
+    "name": "Finans",
+    "publisher": "JP/POLITIKENS HUS A/S",
+    "type": "national",
+    "url": "https://finans.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "flensborg-avis",
+    "name": "Flensborg Avis",
+    "publisher": "FLENSBORG AVIS AG",
+    "type": "special",
+    "url": "https://www.fla.de/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "folketidende",
+    "name": "Folketidende",
+    "publisher": "Lolland-Falsters Folketidende A/S",
+    "type": "regional",
+    "url": "https://folketidende.dk/",
+    "areas": [
+      "0360",
+      "0376"
+    ],
+    "evidence": "https://ftgruppen.dk/ophavsret/",
+    "checked": "2026-12-29",
+    "reason": "Folketidende Gruppen kræver aftale om viderebrug."
+  },
+  {
+    "id": "frederiksborg-amts-avis",
+    "name": "Frederiksborg Amts Avis",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "regional",
+    "url": "https://frederiksborgamtsavis.dk/",
+    "areas": [
+      "0190",
+      "0201",
+      "0210",
+      "0217",
+      "0219",
+      "0223",
+      "0230",
+      "0240",
+      "0250",
+      "0260",
+      "0270"
+    ],
+    "evidence": "https://salg.sjmedier.dk/dagblade/frederiksborg-amts-avis",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "fundats",
+    "name": "Fundats",
+    "publisher": "Danmarks Fonde ApS",
+    "type": "special",
+    "url": "https://fundats.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "fyens-stiftstidende",
+    "name": "Fyens Stiftstidende",
+    "publisher": "JFM A/S",
+    "type": "regional",
+    "url": "https://fyens.dk/",
+    "areas": [
+      "0410",
+      "0420",
+      "0430",
+      "0440",
+      "0450",
+      "0461",
+      "0479",
+      "0480",
+      "0482",
+      "0492"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "fyns-amts-avis",
+    "name": "Fyns Amts Avis",
+    "publisher": "JFM A/S",
+    "type": "regional",
+    "url": "https://faa.dk/",
+    "areas": [
+      "0430",
+      "0479",
+      "0482",
+      "0492"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "foeljeton",
+    "name": "Føljeton",
+    "publisher": "Føljeton ApS",
+    "type": "national",
+    "url": "https://foljeton.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "gaffa",
+    "name": "GAFFA",
+    "publisher": "Gaffa ApS",
+    "type": "special",
+    "url": "https://gaffa.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "globalnyt",
+    "name": "Globalnyt",
+    "publisher": "Foreningen Globalnyt",
+    "type": "special",
+    "url": "https://globalnyt.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "heartbeats",
+    "name": "Heartbeats",
+    "publisher": "HEARTBEATS ApS",
+    "type": "special",
+    "url": "https://heartbeats.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "helsingoer-dagblad",
+    "name": "Helsingør Dagblad",
+    "publisher": "JFM A/S",
+    "type": "regional",
+    "url": "https://helsingordagblad.dk/",
+    "areas": [
+      "0217"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "herning-folkeblad",
+    "name": "Herning Folkeblad",
+    "publisher": "HERNING FOLKEBLAD (VESTJYLLAND) A/S",
+    "type": "regional",
+    "url": "https://www.herningfolkeblad.dk/",
+    "areas": [
+      "0657",
+      "0756"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "hus-forbi",
+    "name": "Hus Forbi",
+    "publisher": "FORENINGEN HUS FORBI",
+    "type": "special",
+    "url": "https://husforbi.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ingenioeren",
+    "name": "Ingeniøren",
+    "publisher": "TEKNOLOGIENS MEDIEHUS A/S",
+    "type": "special",
+    "url": "https://ing.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "insidebusiness",
+    "name": "InsideBusiness",
+    "publisher": "Inside Media ApS",
+    "type": "special",
+    "url": "https://ib.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "jydskevestkysten",
+    "name": "JydskeVestkysten",
+    "publisher": "JFM A/S",
+    "type": "regional",
+    "url": "https://jv.dk/",
+    "areas": [
+      "0510",
+      "0530",
+      "0540",
+      "0550",
+      "0561",
+      "0563",
+      "0573",
+      "0575",
+      "0580",
+      "0621"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "jyllands-posten",
+    "name": "Jyllands-Posten",
+    "publisher": "JP/POLITIKENS HUS A/S",
+    "type": "national",
+    "url": "https://jyllands-posten.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "kommunen-dk",
+    "name": "kommunen.dk",
+    "publisher": "KOMMUNEN ApS",
+    "type": "special",
+    "url": "https://www.kommunen.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "kristeligt-dagblad",
+    "name": "Kristeligt Dagblad",
+    "publisher": "AKTIESELSKABET KRISTELIGT DAGBLAD",
+    "type": "national",
+    "url": "https://www.kristeligt-dagblad.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "last-week-in-denmark",
+    "name": "Last Week in Denmark",
+    "publisher": "Last Week in Denmark",
+    "type": "national",
+    "url": "https://lwid.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "licitationen",
+    "name": "Licitationen",
+    "publisher": "NORDISKE MEDIER A/S",
+    "type": "special",
+    "url": "https://www.licitationen.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "mandag-morgen",
+    "name": "Mandag Morgen",
+    "publisher": "Mandag Morgen ApS",
+    "type": "national",
+    "url": "https://www.mm.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "medicinske-tidsskrifter",
+    "name": "Medicinske Tidsskrifter",
+    "publisher": "Medicinske Tidsskrifter ApS",
+    "type": "special",
+    "url": "https://medicinsketidsskrifter.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "midtjyllands-avis",
+    "name": "Midtjyllands Avis",
+    "publisher": "SILKEBORG AVIS A/S",
+    "type": "regional",
+    "url": "https://www.midtjyllandsavis.dk/",
+    "areas": [
+      "0740"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "monitormedier",
+    "name": "Monitormedier",
+    "publisher": "Monitormedier A/S",
+    "type": "special",
+    "url": "https://monitormedier.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "nb-kommune",
+    "name": "NB-Kommune",
+    "publisher": "NB-Medier ApS",
+    "type": "special",
+    "url": "https://www.nb-kommune.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "netavisen-pio",
+    "name": "Netavisen Pio",
+    "publisher": "Foreningen Pio",
+    "type": "national",
+    "url": "https://piopio.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "nordjyske",
+    "name": "Nordjyske",
+    "publisher": "Det Nordjyske Mediehus A/S",
+    "type": "regional",
+    "url": "https://nordjyske.dk/",
+    "areas": [
+      "0773",
+      "0787",
+      "0810",
+      "0813",
+      "0820",
+      "0825",
+      "0840",
+      "0846",
+      "0849",
+      "0851",
+      "0860"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "nordvestnyt",
+    "name": "Nordvestnyt",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "regional",
+    "url": "https://nordvestnyt.dk/",
+    "areas": [
+      "0306",
+      "0316",
+      "0326"
+    ],
+    "evidence": "https://salg.sjmedier.dk/dagblade/nordvestnyt",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "nyheder-dk",
+    "name": "Nyheder.dk",
+    "publisher": "NEWSBREAK.DK ApS",
+    "type": "national",
+    "url": "https://nyheder.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "politiken",
+    "name": "Politiken",
+    "publisher": "JP/POLITIKENS HUS A/S",
+    "type": "national",
+    "url": "https://politiken.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "pov-international",
+    "name": "POV International",
+    "publisher": "POV International",
+    "type": "national",
+    "url": "https://pov.international/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "presse-fotos-dk",
+    "name": "Presse-fotos.dk",
+    "publisher": "Presse-fotos.dk ApS",
+    "type": "national",
+    "url": "https://presse-fotos.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "randers-amtsavis",
+    "name": "Randers Amtsavis",
+    "publisher": "JFM A/S",
+    "type": "regional",
+    "url": "https://amtsavisen.dk/",
+    "areas": [
+      "0707",
+      "0710",
+      "0730"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "samsoe-posten",
+    "name": "Samsø Posten",
+    "publisher": "SAMSØ POSTEN ApS",
+    "type": "local",
+    "url": "https://www.samsoposten.dk/",
+    "areas": [
+      "0741"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "science-report",
+    "name": "Science Report",
+    "publisher": "Rakkerpak Media ApS",
+    "type": "special",
+    "url": "https://sciencereport.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "seismo",
+    "name": "Seismo",
+    "publisher": "Seismo Media ApS",
+    "type": "special",
+    "url": "https://seismo.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "sjaellandske",
+    "name": "Sjællandske",
+    "publisher": "Sjællandske Medier A/S",
+    "type": "regional",
+    "url": "https://sjaellandske.dk/",
+    "areas": [
+      "0320",
+      "0330",
+      "0340",
+      "0370",
+      "0390"
+    ],
+    "evidence": "https://salg.sjmedier.dk/dagblade/sjaellandske",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "skive-folkeblad",
+    "name": "Skive Folkeblad",
+    "publisher": "Skive Folkeblad A/S",
+    "type": "regional",
+    "url": "https://www.skivefolkeblad.dk/",
+    "areas": [
+      "0779"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "solidaritet",
+    "name": "Solidaritet",
+    "publisher": "Solidaritet",
+    "type": "national",
+    "url": "https://solidaritet.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "techsavvy-media",
+    "name": "TechSavvy Media",
+    "publisher": "TechSavvy Media ApS",
+    "type": "special",
+    "url": "https://techsavvy.media/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "the-copenhagen-post",
+    "name": "The Copenhagen Post",
+    "publisher": "The Post ApS",
+    "type": "national",
+    "url": "https://cphpost.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "tv-kalundborg-dk",
+    "name": "TV-Kalundborg.dk",
+    "publisher": "TV-KALUNDBORG.DK ApS",
+    "type": "local",
+    "url": "https://tv-kalundborg.dk/",
+    "areas": [
+      "0326"
+    ],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "udfordringen",
+    "name": "Udfordringen",
+    "publisher": "FONDEN DEN SELVEJENDE INSTITUTION UDFORDRINGEN",
+    "type": "special",
+    "url": "https://udfordringen.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "vejle-amts-folkeblad",
+    "name": "Vejle Amts Folkeblad",
+    "publisher": "JFM A/S",
+    "type": "regional",
+    "url": "https://vafo.dk/",
+    "areas": [
+      "0630"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "fredericia-dagblad",
+    "name": "Fredericia Dagblad",
+    "publisher": "JFM A/S",
+    "type": "regional",
+    "url": "https://frdb.dk/",
+    "areas": [
+      "0607"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "horsens-folkeblad",
+    "name": "Horsens Folkeblad",
+    "publisher": "JFM A/S",
+    "type": "regional",
+    "url": "https://hsfo.dk/",
+    "areas": [
+      "0615",
+      "0766"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "viborg-stifts-folkeblad",
+    "name": "Viborg Stifts Folkeblad",
+    "publisher": "JFM A/S",
+    "type": "regional",
+    "url": "https://viborg-folkeblad.dk/",
+    "areas": [
+      "0791"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "watch-medier",
+    "name": "Watch Medier",
+    "publisher": "WATCH MEDIER A/S",
+    "type": "special",
+    "url": "https://watchmedier.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "weekendavisen",
+    "name": "Weekendavisen",
+    "publisher": "BERLINGSKE MEDIA A/S",
+    "type": "national",
+    "url": "https://www.weekendavisen.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "zetland",
+    "name": "Zetland",
+    "publisher": "ZETLAND ApS",
+    "type": "national",
+    "url": "https://www.zetland.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "oekonomisk-ugebrev",
+    "name": "Økonomisk Ugebrev",
+    "publisher": "ØKONOMISK UGEBREV A/S",
+    "type": "special",
+    "url": "https://ugebrev.dk/",
+    "areas": [],
+    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "aarhus-stiftstidende",
+    "name": "Århus Stiftstidende",
+    "publisher": "JFM A/S",
+    "type": "regional",
+    "url": "https://stiften.dk/",
+    "areas": [
+      "0706",
+      "0710",
+      "0727",
+      "0746",
+      "0751"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "dd-0165",
+    "name": "Albertslund Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://albertslunddagblad.dk/",
+    "areas": [
+      "0165"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0201",
+    "name": "Allerød Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://alleroddagblad.dk/",
+    "areas": [
+      "0201"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0151",
+    "name": "Ballerup Avis",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://ballerupavis.dk/",
+    "areas": [
+      "0151"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0400",
+    "name": "Bornholm Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://bornholmdagblad.dk/",
+    "areas": [
+      "0400"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0153",
+    "name": "Brøndby Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://brondbydagblad.dk/",
+    "areas": [
+      "0153"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0155",
+    "name": "Dragør Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://dragordagblad.dk/",
+    "areas": [
+      "0155"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0240",
+    "name": "Egedal Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://egedaldagblad.dk/",
+    "areas": [
+      "0240"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0320",
+    "name": "Faxe Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://faxedagblad.dk/",
+    "areas": [
+      "0320"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0210",
+    "name": "Fredensborg Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://fredensborgdagblad.dk/",
+    "areas": [
+      "0210"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0147",
+    "name": "Frederiksberg Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://frederiksbergdagblad.dk/",
+    "areas": [
+      "0147"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0250",
+    "name": "Frederikssund Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://frederikssunddagblad.dk/",
+    "areas": [
+      "0250"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0190",
+    "name": "Furesø Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://furesodagblad.dk/",
+    "areas": [
+      "0190"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0157",
+    "name": "Gentofte Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://gentoftedagblad.dk/",
+    "areas": [
+      "0157"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0159",
+    "name": "Gladsaxe Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://gladsaxedagblad.dk/",
+    "areas": [
+      "0159"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0161",
+    "name": "Glostrup Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://glostrupdagblad.dk/",
+    "areas": [
+      "0161"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0253",
+    "name": "Dagbladet Greve",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://dagbladetgreve.dk/",
+    "areas": [
+      "0253"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0270",
+    "name": "Gribskov Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://gribskovdagblad.dk/",
+    "areas": [
+      "0270"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0376",
+    "name": "Guldborgsund Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://guldborgsunddagblad.dk/",
+    "areas": [
+      "0376"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0260",
+    "name": "Halsnæs Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://halsnaesdagblad.dk/",
+    "areas": [
+      "0260"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0217",
+    "name": "Helsingør Avis",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://helsingoravis.dk/",
+    "areas": [
+      "0217"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0163",
+    "name": "Herlev Avis",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://herlevavis.dk/",
+    "areas": [
+      "0163"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0219",
+    "name": "Hillerød Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://hilleroddagblad.dk/",
+    "areas": [
+      "0219"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0316",
+    "name": "Holbæk Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://holbaekdagblad.dk/",
+    "areas": [
+      "0316"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0167",
+    "name": "Hvidovre Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://hvidovredagblad.dk/",
+    "areas": [
+      "0167"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0169",
+    "name": "Høje-Taastrup Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://hoje-taastrupdagblad.dk/",
+    "areas": [
+      "0169"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0223",
+    "name": "Hørsholm Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://horsholmdagblad.dk/",
+    "areas": [
+      "0223"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0183",
+    "name": "Ishøj Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://ishojdagblad.dk/",
+    "areas": [
+      "0183"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0326",
+    "name": "Kalundborg Avis",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://kalundborgavis.dk/",
+    "areas": [
+      "0326"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0101",
+    "name": "Københavns Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://kobenhavnsdagblad.dk/",
+    "areas": [
+      "0101"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0259",
+    "name": "Køge Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://koegedagblad.dk/",
+    "areas": [
+      "0259"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0350",
+    "name": "Lejre Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://lejredagblad.dk/",
+    "areas": [
+      "0350"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0360",
+    "name": "Lolland Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://lollanddagblad.dk/",
+    "areas": [
+      "0360"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0173",
+    "name": "Lyngby-Taarbæk Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://lyngby-taarbaekdagblad.dk/",
+    "areas": [
+      "0173"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0370",
+    "name": "Næstved Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://naestveddagblad.dk/",
+    "areas": [
+      "0370"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0306",
+    "name": "Odsherred Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://odsherreddagblad.dk/",
+    "areas": [
+      "0306"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0329",
+    "name": "Ringsted Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://ringsteddagblad.dk/",
+    "areas": [
+      "0329"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0265",
+    "name": "Dagbladet Roskilde",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://dagbladetroskilde.dk/",
+    "areas": [
+      "0265"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0230",
+    "name": "Rudersdal Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://rudersdaldagblad.dk/",
+    "areas": [
+      "0230"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0175",
+    "name": "Rødovre Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://rodovredagblad.dk/",
+    "areas": [
+      "0175"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0330",
+    "name": "Slagelse Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://slagelsedagblad.dk/",
+    "areas": [
+      "0330"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0269",
+    "name": "Solrød Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://solroddagblad.dk/",
+    "areas": [
+      "0269"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0340",
+    "name": "Sorø Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://sorodagblad.dk/",
+    "areas": [
+      "0340"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0336",
+    "name": "Stevns Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://stevnsdagblad.dk/",
+    "areas": [
+      "0336"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0185",
+    "name": "Tårnby Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://taarnbydagblad.dk/",
+    "areas": [
+      "0185"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0187",
+    "name": "Vallensbæk Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://vallensbaekdagblad.dk/",
+    "areas": [
+      "0187"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0390",
+    "name": "Vordingborg Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://vordingborgdagblad.dk/",
+    "areas": [
+      "0390"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0580",
+    "name": "Aabenraa Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://aabenraadagblad.dk/",
+    "areas": [
+      "0580"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0530",
+    "name": "Billund Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://billunddagblad.dk/",
+    "areas": [
+      "0530"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0561",
+    "name": "Dagbladet Esbjerg",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://dagbladetesbjerg.dk/",
+    "areas": [
+      "0561"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0563",
+    "name": "Fanø Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://fanodagblad.dk/",
+    "areas": [
+      "0563"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0607",
+    "name": "Fredericia Tidende",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://fredericiatidende.dk/",
+    "areas": [
+      "0607"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0510",
+    "name": "Haderslev Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://haderslevdagblad.dk/",
+    "areas": [
+      "0510"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0621",
+    "name": "Dagbladet Kolding",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://dagbladetkolding.dk/",
+    "areas": [
+      "0621"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0540",
+    "name": "Sønderborg Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://sonderborgdagblad.dk/",
+    "areas": [
+      "0540"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0550",
+    "name": "Tønder Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://tonderdagblad.dk/",
+    "areas": [
+      "0550"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0573",
+    "name": "Varde Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://vardedagblad.dk/",
+    "areas": [
+      "0573"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0575",
+    "name": "Vejen Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://vejendagblad.dk/",
+    "areas": [
+      "0575"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0630",
+    "name": "Vejle Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://vejledagblad.dk/",
+    "areas": [
+      "0630"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0751",
+    "name": "Aarhus Avis",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://aarhusavis.dk/",
+    "areas": [
+      "0751"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0710",
+    "name": "Favrskov Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://favrskovdagblad.dk/",
+    "areas": [
+      "0710"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0766",
+    "name": "Hedensted Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://hedensteddagblad.dk/",
+    "areas": [
+      "0766"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0657",
+    "name": "Herning Avis",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://herningavis.dk/",
+    "areas": [
+      "0657"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0661",
+    "name": "Holstebro Avis",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://holstebroavis.dk/",
+    "areas": [
+      "0661"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0615",
+    "name": "Horsens Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://horsens-dagblad.dk/",
+    "areas": [
+      "0615"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0756",
+    "name": "Ikast-Brande Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://ikast-brandedagblad.dk/",
+    "areas": [
+      "0756"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0665",
+    "name": "Lemvig Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://lemvigdagblad.dk/",
+    "areas": [
+      "0665"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0707",
+    "name": "Norddjurs Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://norddjursdagblad.dk/",
+    "areas": [
+      "0707"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0727",
+    "name": "Odder Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://odderdagblad.dk/",
+    "areas": [
+      "0727"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0730",
+    "name": "Dagbladet Randers",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://dagbladetranders.dk/",
+    "areas": [
+      "0730"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0760",
+    "name": "Ringkøbing-Skjern Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://ringkobing-skjerndagblad.dk/",
+    "areas": [
+      "0760"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0741",
+    "name": "Samsø Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://samsodagblad.dk/",
+    "areas": [
+      "0741"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0740",
+    "name": "Silkeborg Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://silkeborgdagblad.dk/",
+    "areas": [
+      "0740"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0746",
+    "name": "Skanderborg Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://skanderborgdagblad.dk/",
+    "areas": [
+      "0746"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0779",
+    "name": "Skive Avis",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://skiveavis.dk/",
+    "areas": [
+      "0779"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0671",
+    "name": "Struer Avis",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://strueravis.dk/",
+    "areas": [
+      "0671"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0706",
+    "name": "Syddjurs Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://syddjursdagblad.dk/",
+    "areas": [
+      "0706"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0791",
+    "name": "Viborg Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://viborgdagblad.dk/",
+    "areas": [
+      "0791"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0851",
+    "name": "Aalborg Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://aalborgdagblad.dk/",
+    "areas": [
+      "0851"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0810",
+    "name": "Brønderslev Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://bronderslevdagblad.dk/",
+    "areas": [
+      "0810"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0813",
+    "name": "Frederikshavn Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://frederikshavndagblad.dk/",
+    "areas": [
+      "0813"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0860",
+    "name": "Hjørring Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://hjorringdagblad.dk/",
+    "areas": [
+      "0860"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0849",
+    "name": "Jammerbugt Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://jammerbugtdagblad.dk/",
+    "areas": [
+      "0849"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0825",
+    "name": "Læsø Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://laesodagblad.dk/",
+    "areas": [
+      "0825"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0846",
+    "name": "Mariagerfjord Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://mariagerfjorddagblad.dk/",
+    "areas": [
+      "0846"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0773",
+    "name": "Morsø Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://morsodagblad.dk/",
+    "areas": [
+      "0773"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0840",
+    "name": "Rebild Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://rebilddagblad.dk/",
+    "areas": [
+      "0840"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0787",
+    "name": "Dagbladet Thisted",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://dagbladetthisted.dk/",
+    "areas": [
+      "0787"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0820",
+    "name": "Vesthimmerlands Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://vesthimmerlandsdagblad.dk/",
+    "areas": [
+      "0820"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0420",
+    "name": "Assens Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://assensdagblad.dk/",
+    "areas": [
+      "0420"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0430",
+    "name": "Faaborg Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://faaborgdagblad.dk/",
+    "areas": [
+      "0430"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0440",
+    "name": "Kerteminde Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://kertemindedagblad.dk/",
+    "areas": [
+      "0440"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0482",
+    "name": "Dagbladet Langeland",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://dagbladetlangeland.dk/",
+    "areas": [
+      "0482"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0410",
+    "name": "Middelfart Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://middelfartdagblad.dk/",
+    "areas": [
+      "0410"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0480",
+    "name": "Nordfyns Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://nordfynsdagblad.dk/",
+    "areas": [
+      "0480"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0450",
+    "name": "Nyborg Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://nyborgdagblad.dk/",
+    "areas": [
+      "0450"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0461",
+    "name": "Odense Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://odensedagblad.dk/",
+    "areas": [
+      "0461"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0479",
+    "name": "Svendborg Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://svendborgdagblad.dk/",
+    "areas": [
+      "0479"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "dd-0492",
+    "name": "Ærø Dagblad",
+    "publisher": "Danmarks Dagblad",
+    "type": "local",
+    "url": "https://aeroedagblad.dk/",
+    "areas": [
+      "0492"
+    ],
+    "evidence": "https://danmarksdagblad.dk/",
+    "checked": "2026-12-29",
+    "reason": "Lokaludgave i et fælles netværk. Offentlig visning af nyheder er uafklaret."
+  },
+  {
+    "id": "midtfynsposten",
+    "name": "MidtfynsPosten",
+    "publisher": "JFM A/S",
+    "type": "local",
+    "url": "https://www.midtfynsposten.dk/",
+    "areas": [
+      "0430"
+    ],
+    "evidence": "https://www.midtfynsposten.dk/vis/info/ophavsret",
+    "checked": "2026-12-29",
+    "reason": "JFM kræver en aftale om RSS og automatiske artikellinks."
+  },
+  {
+    "id": "laesoe-posten",
+    "name": "Læsø Posten",
+    "publisher": "Det Nordjyske Mediehus A/S",
+    "type": "local",
+    "url": "https://ligeher.nu/",
+    "areas": [
+      "0825"
+    ],
+    "evidence": "https://www.laesoe.dk/kommunen/presserum",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "aeroe-ugeavis",
+    "name": "Ærø Ugeavis",
+    "publisher": "Ærø Ugeavis & Bogtrykkeri",
+    "type": "local",
+    "url": "https://xn--rugeavis-i0a5p.dk/",
+    "areas": [
+      "0492"
+    ],
+    "evidence": "https://xn--rugeavis-i0a5p.dk/kontakt/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "faellesavisen",
+    "name": "Fællesavisen",
+    "publisher": "Fællesavisen",
+    "type": "local",
+    "url": "https://faellesavisen.dk/",
+    "areas": [
+      "0621"
+    ],
+    "evidence": "https://www.danske-lokalaviser.dk/aviser",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "torsdags-avisen-ulfborg-vemb",
+    "name": "Torsdags-Avisen Ulfborg-Vemb",
+    "publisher": "Gullanders Bogtrykkeri",
+    "type": "local",
+    "url": "https://gullanderskjern.dk/",
+    "areas": [
+      "0661"
+    ],
+    "evidence": "https://www.danske-lokalaviser.dk/aviser",
+    "checked": "2026-12-29",
+    "reason": "Trykt avis. Linket går til udgiveren i Danske Lokalavisers register."
+  },
+  {
+    "id": "vores-vestegn",
+    "name": "Vores Vestegn",
+    "publisher": "Kickoff Media",
+    "type": "local",
+    "url": "https://voresvestegn.dk/",
+    "areas": [
+      "0153",
+      "0161",
+      "0165",
+      "0175",
+      "0183",
+      "0187"
+    ],
+    "evidence": "https://voresvestegn.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "amagernyt",
+    "name": "AmagerNyt",
+    "publisher": "AmagerNyt.dk ApS",
+    "type": "local",
+    "url": "https://amagernyt.dk/",
+    "areas": [
+      "0101",
+      "0155",
+      "0185"
+    ],
+    "evidence": "https://amagernyt.dk/holdet/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "gladsaxenetnyt",
+    "name": "GladsaxeNetNyt",
+    "publisher": "GladsaxeNetNyt",
+    "type": "local",
+    "url": "https://gladsaxenetnyt.dk/",
+    "areas": [
+      "0159"
+    ],
+    "evidence": "https://gladsaxenetnyt.dk/om",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "skraeppebladet",
+    "name": "Skræppebladet",
+    "publisher": "Brabrand Boligforening",
+    "type": "local",
+    "url": "https://skraeppebladet.dk/",
+    "areas": [
+      "0751"
+    ],
+    "evidence": "https://skraeppebladet.dk/redaktionen/copyright-og-forbehold/",
+    "checked": "2026-12-29",
+    "reason": "Beboerblad med begrænset genbrug for samarbejdspartnere."
+  },
+  {
+    "id": "bornholm-nu",
+    "name": "Bornholm.nu",
+    "publisher": "Bornholm.nu",
+    "type": "local",
+    "url": "https://bornholm.nu/",
+    "areas": [
+      "0400"
+    ],
+    "evidence": "https://bornholm.nu/info/om-os-kontakt",
+    "checked": "2026-12-29",
+    "reason": "Offentlige RSS-oversigter kræver tilladelse."
+  },
+  {
+    "id": "fjordavisen-nu",
+    "name": "Fjordavisen.nu",
+    "publisher": "Fjordavisen.nu",
+    "type": "local",
+    "url": "https://fjordavisen.nu/",
+    "areas": [
+      "0846"
+    ],
+    "evidence": "https://fjordavisen.nu/om-os/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "kanal-frederikshavn",
+    "name": "Kanal Frederikshavn",
+    "publisher": "Kanal Frederikshavn ApS",
+    "type": "local",
+    "url": "https://www.kanalfrederikshavn.dk/",
+    "areas": [
+      "0813"
+    ],
+    "evidence": "https://www.kanalfrederikshavn.dk/om-kanal-frederikshavn",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "skagen-nyt",
+    "name": "Skagen Nyt",
+    "publisher": "Skagen Nyt",
+    "type": "local",
+    "url": "https://skagennyt.dk/",
+    "areas": [
+      "0813"
+    ],
+    "evidence": "https://skagennyt.dk/kontakt/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "skagensavis-dk",
+    "name": "SkagensAvis.dk",
+    "publisher": "SkagensAvis.dk",
+    "type": "local",
+    "url": "https://www.skagensavis.dk/",
+    "areas": [
+      "0813"
+    ],
+    "evidence": "https://www.skagensavis.dk/om/kontakt-os",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "nordsoeposten",
+    "name": "NordsøPosten",
+    "publisher": "Skipper & Skipper",
+    "type": "local",
+    "url": "https://nordsoeposten.dk/",
+    "areas": [
+      "0860"
+    ],
+    "evidence": "https://hirtshals.dk/nordsoeposten/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "netavisen-nu",
+    "name": "Netavisen.nu",
+    "publisher": "Netavisen.nu",
+    "type": "local",
+    "url": "https://www.netavisen.nu/",
+    "areas": [
+      "0217",
+      "0260",
+      "0270"
+    ],
+    "evidence": "https://www.netavisen.nu/kontakt-os/",
+    "checked": "2026-12-29",
+    "reason": "Mediet har taget forbehold for tekst- og datamining."
+  },
+  {
+    "id": "soenderborgnyt",
+    "name": "SønderborgNYT",
+    "publisher": "SønderborgNYT",
+    "type": "local",
+    "url": "https://sonderborgnyt.dk/",
+    "areas": [
+      "0540"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "djurslandsportalen",
+    "name": "Djurslandsportalen",
+    "publisher": "Djurslands.net",
+    "type": "local",
+    "url": "https://djurslandsportalen.dk/",
+    "areas": [
+      "0706",
+      "0707"
+    ],
+    "evidence": "https://djurslandsportalen.dk/?del=syddjurs&kat=egnsnet&vis=vis_menu",
+    "checked": "2026-12-29",
+    "reason": "Udgiveren tilbyder visning. Det annoncerede feed svarede med HTTP 404."
+  },
+  {
+    "id": "radio-sydhavsoeerne",
+    "name": "Radio SydhavsØerne",
+    "publisher": "Folketidende Gruppen",
+    "type": "regional",
+    "url": "https://sydhavsradio.dk/",
+    "areas": [
+      "0360",
+      "0376"
+    ],
+    "evidence": "https://ftgruppen.dk/ophavsret/",
+    "checked": "2026-12-29",
+    "reason": "Folketidende Gruppen kræver aftale om viderebrug."
+  },
+  {
+    "id": "radio-abc",
+    "name": "Radio ABC",
+    "publisher": "Radio ABC A/S",
+    "type": "regional",
+    "url": "https://radioabc.dk/",
+    "areas": [
+      "0707",
+      "0730",
+      "0751"
+    ],
+    "evidence": "https://radioabc.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "radio-viborg",
+    "name": "Radio Viborg",
+    "publisher": "Radio Viborg",
+    "type": "regional",
+    "url": "https://radioviborg.dk/",
+    "areas": [
+      "0791"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "netavisen-sjaelland",
+    "name": "Netavisen Sjælland",
+    "publisher": "Netavisen Sjælland",
+    "type": "regional",
+    "url": "https://netavisen-sjaelland.dk/",
+    "areas": [
+      "0253",
+      "0259",
+      "0265",
+      "0269",
+      "0306",
+      "0316",
+      "0320",
+      "0326",
+      "0329",
+      "0330",
+      "0336",
+      "0340",
+      "0350",
+      "0360",
+      "0370",
+      "0376",
+      "0390"
+    ],
+    "evidence": "https://netavisen-sjaelland.dk/ophavsret-paa-netavisen-sjaelland/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig visning af RSS er ikke tilladt."
+  },
+  {
+    "id": "netavisen",
+    "name": "NetAvisen",
+    "publisher": "Roskilde Universitet",
+    "type": "regional",
+    "url": "https://navisen.dk/",
+    "areas": [
+      "0101",
+      "0147",
+      "0167",
+      "0175",
+      "0185",
+      "0265"
+    ],
+    "evidence": "https://navisen.dk/om-netavisen/",
+    "checked": "2026-12-29",
+    "reason": "CC BY 4.0 med krav om byline og kilde. Feedet var utilgængeligt ved test."
+  },
+  {
+    "id": "verdens-bedste-nyheder",
+    "name": "Verdens Bedste Nyheder",
+    "publisher": "Verdens Bedste Nyheder",
+    "type": "national",
+    "url": "https://verdensbedstenyheder.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "mediawatch",
+    "name": "MediaWatch",
+    "publisher": "Watch Medier A/S",
+    "type": "special",
+    "url": "https://mediawatch.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "finanswatch",
+    "name": "FinansWatch",
+    "publisher": "Watch Medier A/S",
+    "type": "special",
+    "url": "https://finanswatch.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "medwatch",
+    "name": "MedWatch",
+    "publisher": "Watch Medier A/S",
+    "type": "special",
+    "url": "https://medwatch.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "energiwatch",
+    "name": "EnergiWatch",
+    "publisher": "Watch Medier A/S",
+    "type": "special",
+    "url": "https://energiwatch.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "advokatwatch",
+    "name": "AdvokatWatch",
+    "publisher": "Watch Medier A/S",
+    "type": "special",
+    "url": "https://advokatwatch.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "itwatch",
+    "name": "ITWatch",
+    "publisher": "Watch Medier A/S",
+    "type": "special",
+    "url": "https://itwatch.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "detailwatch",
+    "name": "DetailWatch",
+    "publisher": "Watch Medier A/S",
+    "type": "special",
+    "url": "https://detailwatch.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "shippingwatch",
+    "name": "ShippingWatch",
+    "publisher": "Watch Medier A/S",
+    "type": "special",
+    "url": "https://shippingwatch.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "ejendomswatch",
+    "name": "EjendomsWatch",
+    "publisher": "Watch Medier A/S",
+    "type": "special",
+    "url": "https://ejendomswatch.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "foedevarewatch",
+    "name": "FødevareWatch",
+    "publisher": "Watch Medier A/S",
+    "type": "special",
+    "url": "https://fodevarewatch.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "journalisten",
+    "name": "Journalisten",
+    "publisher": "Dansk Journalistforbund",
+    "type": "special",
+    "url": "https://journalisten.dk/",
+    "areas": [],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "check-in-dk",
+    "name": "Check-in.dk",
+    "publisher": "Travelmedia Nordic",
+    "type": "special",
+    "url": "https://check-in.dk/",
+    "areas": [],
+    "evidence": "https://check-in.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "standby-dk",
+    "name": "Standby.dk",
+    "publisher": "Travelmedia Nordic",
+    "type": "special",
+    "url": "https://standby.dk/",
+    "areas": [],
+    "evidence": "https://standby.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "3avisen-dk",
+    "name": "3avisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "regional",
+    "url": "https://3avisen.dk/",
+    "areas": [
+      "0410",
+      "0607",
+      "0621",
+      "0630"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "aabenraaavisen-dk",
+    "name": "Aabenraaavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://aabenraaavisen.dk/",
+    "areas": [
+      "0580"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "billundavisen-dk",
+    "name": "Billundavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://billundavisen.dk/",
+    "areas": [
+      "0530"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "danmarkavisen-dk",
+    "name": "Danmarkavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "national",
+    "url": "https://danmarkavisen.dk/",
+    "areas": [],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "esbjergavisen-com",
+    "name": "Esbjergavisen.com",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://esbjergavisen.com/",
+    "areas": [
+      "0561"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "fredericiaavisen-dk",
+    "name": "Fredericiaavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://fredericiaavisen.dk/",
+    "areas": [
+      "0607"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "haderslevavisen-dk",
+    "name": "Haderslevavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://haderslevavisen.dk/",
+    "areas": [
+      "0510"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "kertemindeavisen-dk",
+    "name": "Kertemindeavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://kertemindeavisen.dk/",
+    "areas": [
+      "0440"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "koldingavisen-dk",
+    "name": "Koldingavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://koldingavisen.dk/",
+    "areas": [
+      "0621"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "langelandavisen-dk",
+    "name": "Langelandavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://langelandavisen.dk/",
+    "areas": [
+      "0482"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "middelfartavisen-dk",
+    "name": "Middelfartavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://middelfartavisen.dk/",
+    "areas": [
+      "0410"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "nordfynsavisen-dk",
+    "name": "Nordfynsavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://nordfynsavisen.dk/",
+    "areas": [
+      "0480"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "nyborgavisen-dk",
+    "name": "Nyborgavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://nyborgavisen.dk/",
+    "areas": [
+      "0450"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "odenseavisen-dk",
+    "name": "Odenseavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://odenseavisen.dk/",
+    "areas": [
+      "0461"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "svendborgavisen-dk",
+    "name": "Svendborgavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://svendborgavisen.dk/",
+    "areas": [
+      "0479"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "sydavisen-dk",
+    "name": "Sydavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "regional",
+    "url": "https://sydavisen.dk/",
+    "areas": [
+      "0410",
+      "0420",
+      "0430",
+      "0440",
+      "0450",
+      "0461",
+      "0479",
+      "0480",
+      "0482",
+      "0492",
+      "0510",
+      "0530",
+      "0540",
+      "0550",
+      "0561",
+      "0563",
+      "0573",
+      "0575",
+      "0580",
+      "0607",
+      "0621",
+      "0630"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "soenderborgavisen-dk",
+    "name": "Sønderborgavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://sønderborgavisen.dk/",
+    "areas": [
+      "0540"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "toenderavisen-dk",
+    "name": "Tønderavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://tønderavisen.dk/",
+    "areas": [
+      "0550"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "vejenavisen-dk",
+    "name": "Vejenavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://vejenavisen.dk/",
+    "areas": [
+      "0575"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "vejleavisen-dk",
+    "name": "Vejleavisen.dk",
+    "publisher": "Danske Digitale Medier A/S",
+    "type": "local",
+    "url": "https://vejleavisen.dk/",
+    "areas": [
+      "0630"
+    ],
+    "evidence": "https://fredericiaavisen.dk/",
+    "checked": "2026-12-29",
+    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+  },
+  {
+    "id": "lokalnyt-odense",
+    "name": "LokalNyt Odense",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytodense.dk/",
+    "areas": [
+      "0461"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-aalborg",
+    "name": "LokalNyt Aalborg",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytaalborg.dk/",
+    "areas": [
+      "0851"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-aarhus",
+    "name": "LokalNyt Aarhus",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytaarhus.dk/",
+    "areas": [
+      "0751"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-assens",
+    "name": "LokalNyt Assens",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytassens.dk/",
+    "areas": [
+      "0420"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-fredericia",
+    "name": "LokalNyt Fredericia",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytfredericia.dk/",
+    "areas": [
+      "0607"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-hjoerring",
+    "name": "LokalNyt Hjørring",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnythjoerring.dk/",
+    "areas": [
+      "0860"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-kerteminde",
+    "name": "LokalNyt Kerteminde",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytkerteminde.dk/",
+    "areas": [
+      "0440"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-koebenhavn",
+    "name": "LokalNyt København",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytkoebenhavn.dk/",
+    "areas": [
+      "0101"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-kolding",
+    "name": "LokalNyt Kolding",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytkolding.dk/",
+    "areas": [
+      "0621"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-middelfart",
+    "name": "LokalNyt Middelfart",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytmiddelfart.dk/",
+    "areas": [
+      "0410"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-nyborg",
+    "name": "LokalNyt Nyborg",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytnyborg.dk/",
+    "areas": [
+      "0450"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-svendborg",
+    "name": "LokalNyt Svendborg",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytsvendborg.dk/",
+    "areas": [
+      "0479"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-vejle",
+    "name": "LokalNyt Vejle",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytvejle.dk/",
+    "areas": [
+      "0630"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-esbjerg",
+    "name": "LokalNyt Esbjerg",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytesbjerg.dk/",
+    "areas": [
+      "0561"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-frederikshavn",
+    "name": "LokalNyt Frederikshavn",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytfrederikshavn.dk/",
+    "areas": [
+      "0813"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-grenaa",
+    "name": "LokalNyt Grenaa",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytgrenaa.dk/",
+    "areas": [
+      "0707"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-haderslev",
+    "name": "LokalNyt Haderslev",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnythaderslev.dk/",
+    "areas": [
+      "0510"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-herning",
+    "name": "LokalNyt Herning",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytherning.dk/",
+    "areas": [
+      "0657"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-horsens",
+    "name": "LokalNyt Horsens",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnythorsens.dk/",
+    "areas": [
+      "0615"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-randers",
+    "name": "LokalNyt Randers",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytranders.dk/",
+    "areas": [
+      "0730"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-soenderborg",
+    "name": "LokalNyt Sønderborg",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytsoenderborg.dk/",
+    "areas": [
+      "0540"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-silkeborg",
+    "name": "LokalNyt Silkeborg",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytsilkeborg.dk/",
+    "areas": [
+      "0740"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-toender",
+    "name": "LokalNyt Tønder",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnyttoender.dk/",
+    "areas": [
+      "0550"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-ballerup",
+    "name": "LokalNyt Ballerup",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytballerup.dk/",
+    "areas": [
+      "0151"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-frederiksberg",
+    "name": "LokalNyt Frederiksberg",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytfrederiksberg.dk/",
+    "areas": [
+      "0147"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-frederikssund",
+    "name": "LokalNyt Frederikssund",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytfrederikssund.dk/",
+    "areas": [
+      "0250"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-frederiksvaerk",
+    "name": "LokalNyt Frederiksværk",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytfrederiksvaerk.dk/",
+    "areas": [
+      "0260"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-helsingoer",
+    "name": "LokalNyt Helsingør",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnythelsingoer.dk/",
+    "areas": [
+      "0217"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-hilleroed",
+    "name": "LokalNyt Hillerød",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnythilleroed.dk/",
+    "areas": [
+      "0219"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-holbaek",
+    "name": "LokalNyt Holbæk",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytholbaek.dk/",
+    "areas": [
+      "0316"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-hvidovre",
+    "name": "LokalNyt Hvidovre",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnythvidovre.dk/",
+    "areas": [
+      "0167"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-kalundborg",
+    "name": "LokalNyt Kalundborg",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytkalundborg.dk/",
+    "areas": [
+      "0326"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-koege",
+    "name": "LokalNyt Køge",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytkoege.dk/",
+    "areas": [
+      "0259"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-lolland",
+    "name": "LokalNyt Lolland",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytlolland.dk/",
+    "areas": [
+      "0360"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-naestved",
+    "name": "LokalNyt Næstved",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytnaestved.dk/",
+    "areas": [
+      "0370"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-ringsted",
+    "name": "LokalNyt Ringsted",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytringsted.dk/",
+    "areas": [
+      "0329"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-roskilde",
+    "name": "LokalNyt Roskilde",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytroskilde.dk/",
+    "areas": [
+      "0265"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-slagelse",
+    "name": "LokalNyt Slagelse",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytslagelse.dk/",
+    "areas": [
+      "0330"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-soroe",
+    "name": "LokalNyt Sorø",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytsoroe.dk/",
+    "areas": [
+      "0340"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "lokalnyt-valby",
+    "name": "LokalNyt Valby",
+    "publisher": "LokalGruppen",
+    "type": "local",
+    "url": "https://lokalnytvalby.dk/",
+    "areas": [
+      "0101"
+    ],
+    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "checked": "2026-12-29",
+    "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  }
+]

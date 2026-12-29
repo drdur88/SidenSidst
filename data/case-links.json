@@ -1,0 +1,41 @@
+{
+  "bornholm-elnet": [
+    "https://www.kefm.dk/aktuelt/nyheder/2026/feb/bred-politisk-aftale-om-energioe-bornholm",
+    "https://api.via.ritzau.dk/pressemeddelelse/15246574/bornholm-et-skridt-taettere-pa-strom-fra-energio-bornholm?publisherId=10304728"
+  ],
+  "cop31-resultater": [
+    "https://unfccc.int/cop31",
+    "https://unfccc.int/fr/node/662425"
+  ],
+  "elt-foerste-lys": [
+    "https://www.eso.org/public/announcements/",
+    "https://elt.eso.org/about/timeline/"
+  ],
+  "eu-faelles-oplader": [
+    "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en"
+  ],
+  "euclid-data": [
+    "https://euclid.caltech.edu/page/data-release-timeline",
+    "https://www.esa.int/Science_Exploration/Space_Science/Euclid"
+  ],
+  "femern-specialelement": [
+    "https://femern.com/da/presse/nyheder/",
+    "https://femern.com/da/presse/nyheder/nedsaenkning4/"
+  ],
+  "hera-dimorphos": [
+    "https://www.esa.int/Space_Safety/Hera",
+    "https://www.esa.int/media/about-us/directorates/operations/10-asteroid-mysteries-that-hera-will-explore"
+  ],
+  "lynetteholm-kyst": [
+    "https://byoghavn.dk/lynetteholm/anlaegsarbejdet/",
+    "https://byoghavn.dk/lynetteholm/"
+  ],
+  "metro-m5": [
+    "https://www.ft.dk/samling/20261/lovforslag/l20/index.htm",
+    "https://metroselskabet.dk/da/projekter-og-udvikling/igangvaerende-projekter/m5/"
+  ],
+  "plasttraktat": [
+    "https://www.unep.org/en/inc-plastic-pollution",
+    "https://www.unep.org/en/inc-plastic-pollution/inc-media"
+  ]
+}

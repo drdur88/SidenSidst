@@ -1,6 +1,14 @@
-# Siden sidst — beta 0.4
+# Siden sidst
 
-Siden sidst is Danish news that remembers and follows up. Readers follow concrete questions, retain their own position in each case, and return to documented developments instead of an endless sequence of disconnected headlines. The same Scandinavian React interface runs on GitHub Pages and the original Site. A Sites-hosted Cloudflare Worker stores the shared case history, source evidence, review records, email waitlist and feedback in D1.
+[Danmarkskort og nyheder](https://drdur88.github.io/SidenSidst/) · [Drift, tests og gendannelse](docs/operations.md) · [Kilder og tilladelser](docs/sources.md) · [Kort](docs/map.md) · [Data og model](docs/pipeline.md) · [Hold](AGENTS.md)
+
+På GitHub Pages kan du søge efter en kommune, følge den og finde nye historier siden dit seneste besøg. Kortet viser stedfæstede oplysninger. Kataloget skelner mellem lokale forsidelinks, fungerende journalistiske feeds og oplysninger fra myndigheder. Sagsarkivet følger fortsat dokumenterede ændringer. Pages læser nyheder fra statiske filer under `/SidenSidst/atlas/`. Ingen redaktionelle ændringer eller brugerdata skrives af opdateringsjobbet.
+
+**Start med [driftsvejledningen](docs/operations.md)** for den nuværende Pages-udgave. Den tidligere beta nedenfor beskriver den oprindelige Site, dens nyhedsfeed, datalager og formularer. Beskrivelser af togbilledet, det tidligere kildeudvalg og den tidligere forside gælder kun denne version.
+
+## Original Site · beta 0.4
+
+Siden sidst is Danish news that remembers and follows up. Readers follow concrete questions, retain their own position in each case, and return to documented developments instead of an endless sequence of disconnected headlines. Pages shares the original case interface and uses a separate map frontend. A Sites-hosted Cloudflare Worker stores the shared case history, source evidence, review records, email waitlist and feedback in D1.
 
 ## Product promise: give attention back
 
@@ -98,6 +106,8 @@ npm run test:api
 npm run test:feed
 npm run test:news
 npm run test:cases
+python3 scripts/atlas.py
+python3 scripts/check-cases.py
 npm run build:pages
 ```
 
