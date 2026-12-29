@@ -206,6 +206,8 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
       (m) => localMedia(m) && activeMedia(m, edition.manifest) && canDisplay(m, edition.manifest, now),
     ) || []
   const localSources = selected ? active.filter((m) => m.areas.includes(selected.id)) : active
+  const localCount = localSources.filter((m) => m.type === 'local').length
+  const regionalCount = localSources.length - localCount
   const localTitles = selected
     ? (edition?.media.filter((m) => m.type === 'local' && m.areas.includes(selected.id)) ?? [])
     : []
@@ -660,7 +662,9 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                     </span>
                     {!selected && (
                       <button onClick={() => open('about')}>
-                        {planOnly ? mapCount + ' lokalplaner på kortet' : mapCount + ' på kortet'}{' '}
+                        {planOnly
+                          ? mapCount + (mapCount === 1 ? ' lokalplan på kortet' : ' lokalplaner på kortet')
+                          : mapCount + ' på kortet'}{' '}
                         <CircleHelp size={13} />
                       </button>
                     )}
@@ -683,7 +687,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                       Del
                     </button>
                     <button onClick={() => open('sources')}>
-                      {localSources.length} aktive lokal- og regionalmedier
+                      Aktive medier · Lokale ({localCount}) · Regionale ({regionalCount})
                     </button>
                   </div>
                 )}

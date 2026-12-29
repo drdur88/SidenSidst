@@ -248,6 +248,9 @@ body {
   overflow: visible;
   touch-action: pan-y;
 }
+.geography.zoomed .sea-txt {
+  display: none;
+}
 .geography.zoomed {
   cursor: grab;
 }

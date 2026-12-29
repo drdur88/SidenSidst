@@ -6,6 +6,32 @@
     <meta name="theme-color" content="#0e423d" />
     <meta name="description" content="Følg de sager, der betyder noget for dig. Siden sidst samler historien, følger udviklingen og viser, hvad der har ændret sig siden sidst." />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="preload" href="../public/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../public/fonts/open-sans-regular.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="../public/fonts/open-sans-semibold.woff" as="font" type="font/woff" crossorigin />
+    <script>
+      // Start same-origin data requests alongside the application bundle. Only
+      // the release builder can supply the suffix for the two versioned files.
+      ;(() => {
+        const suffix = '__EDITION_SUFFIX__'
+        const names = ['dk.json', 'atlas/manifest.json']
+        if (suffix.startsWith('?v=')) names.push('atlas/index.json' + suffix, 'atlas/media.json' + suffix)
+        const controller = new AbortController()
+        const pending = new Map()
+        window.sidenSidstStart = pending
+        for (const name of names) {
+          const request = fetch(name, { credentials: 'omit', cache: 'no-cache', mode: 'same-origin', signal: controller.signal })
+            .then((response) => response.ok ? response.json() : null)
+            .catch(() => null)
+          pending.set(name, request)
+        }
+        // Remove unused hints after a mixed CDN release or interrupted load.
+        setTimeout(() => {
+          controller.abort()
+          pending.clear()
+        }, 15000)
+      })()
+    </script>
     <title>Siden sidst · Nyheder på Danmarkskortet</title>
   </head>
   <body>

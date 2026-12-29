@@ -136,6 +136,18 @@ export function lookup(places: Place[], query: string) {
 }
 
 export async function jsonFile<T>(name: string, signal?: AbortSignal): Promise<T> {
+  // The initial batch uses the same validation below as a manual refresh.
+  // Never reuse a previous manifest for a subsequent status check.
+  if (typeof window !== 'undefined') {
+    const start = (window as Window & { sidenSidstStart?: Map<string, Promise<unknown>> }).sidenSidstStart
+    const pending = start?.get(name)
+    if (pending) {
+      start!.delete(name)
+      const value = await pending
+      signal?.throwIfAborted()
+      if (value !== null) return value as T
+    }
+  }
   const res = await fetch(import.meta.env.BASE_URL + name, { signal, credentials: 'omit', cache: 'no-cache' })
   if (!res.ok) throw Error('Mangler data')
   return res.json()

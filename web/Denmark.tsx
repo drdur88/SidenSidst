@@ -114,7 +114,7 @@ export default function Denmark({
   const planLayer =
     items.some((s) => s.places.length) &&
     items.every((s) => !s.places.length || s.links.every((l) => l.sourceId === 'plandata'))
-  const title = mediaLayer ? 'Aktive medier' : 'Historier'
+  const title = mediaLayer ? 'Aktive medier' : planLayer ? 'Lokalplaner' : 'Historier'
   function change(next: Camera) {
     const k = Math.max(1, Math.min(15, next.k))
     setCamera(
@@ -358,6 +358,13 @@ export default function Denmark({
                     ? 638
                     : p.y + (dy > 0 ? Math.max(dy, space + size * k + 4) : Math.min(dy, -space - 6)) / k
               const xx = p.id === '0101' && k === 1 ? 555 : p.x + dx / k
+              // Avoid partial labels at the edge of a zoomed viewport.
+              if (
+                !active &&
+                k > 1 &&
+                (Math.abs(xx - x) * k + p.name.length * size * k * 0.31 > 324 || Math.abs(yy - y) * k > 312)
+              )
+                return null
               if (
                 !active &&
                 p.id !== '0101' &&
@@ -404,7 +411,14 @@ export default function Denmark({
                   }}
                 >
                   <title>
-                    {b.ids.map((id) => byId.get(id)?.name).join(', ')} · {n} {title.toLowerCase()}
+                    {b.ids.map((id) => byId.get(id)?.name).join(', ')} · {n}{' '}
+                    {n !== 1
+                      ? title.toLowerCase()
+                      : mediaLayer
+                        ? 'aktivt medie'
+                        : planLayer
+                          ? 'lokalplan'
+                          : 'historie'}
                   </title>
                   <circle r={r + 4} className="halo" />
                   <circle r={r} className="core" />
