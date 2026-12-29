@@ -190,5 +190,44 @@ class Tests(unittest.TestCase):
                 safe_host(feed["url"], FEED_HOSTS)
 
 
+    def test_09_retry_only_unavailable_terms(self):
+        def limited(url):
+            if url == FEED["terms"]:
+                raise RetryLater(429, 7200)
+            return "ok"
+
+        week = review(MEDIA, {}, NOW, limited)
+        def early(url):
+            self.fail("checked too early or checked the wrong site")
+        self.assertEqual(week, review(MEDIA, {"weekly":week}, NOW+timedelta(hours=1), early))
+        called = []
+        def available(url):
+            called.append(url)
+            return "ok"
+        fresh = review(MEDIA, {"weekly":week}, NOW+timedelta(hours=2), available)
+        self.assertEqual(called, [FEED["terms"]])
+        self.assertTrue(all(r["status"] == "ok" for r in fresh["reviews"]))
+        self.assertEqual(fresh, review(MEDIA, {"weekly":fresh}, NOW+timedelta(hours=3), early))
+        legacy = dict(week=week["week"], checkedAt=iso(NOW),
+                      reviews=[dict(sourceId=OUTLET["id"], url=FEED["terms"], status="unreachable")])
+        restored = review([OUTLET], {"weekly":legacy}, NOW+timedelta(minutes=6), available)
+        self.assertEqual(restored["reviews"][0]["status"], "ok")
+
+
+    def test_10_no_automatic_clearance_or_early_retry_on_week_change(self):
+        def forbidden(url):
+            self.fail("attempted to bypass a hold")
+        def limited(url):
+            raise RetryLater(429, 10 * 86400)
+
+        for check, expected in ((limited, "unreachable"), (lambda url: "review", "review")):
+            before = review([OUTLET], {}, NOW, check)
+            after = review([OUTLET], {"weekly": before}, NOW + timedelta(days=9), forbidden)
+            self.assertEqual(after["reviews"][0]["status"], expected)
+            if expected == "review":
+                with self.assertRaises(RuntimeError):
+                    assemble([OUTLET], MUNICIPALITIES, {}, NOW, valid, after)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

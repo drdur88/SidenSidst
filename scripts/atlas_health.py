@@ -4,7 +4,9 @@ import re
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from atlas_io import COPENHAGEN, fetch, iso
+from datetime import timedelta
+
+from atlas_io import COPENHAGEN, RetryLater, fetch, iso, parse_date
 
 # Narrow indicators for changes to already reviewed sources. Matching is not a new rights grant.
 MARKERS = {
@@ -25,6 +27,8 @@ def check_terms(url):
                 r"(kun til privat brug|må ikke (?:indgå|vises|anvendes|gengives)|alene til privat)", words):
             return "ok"
         return "review"
+    except RetryLater:
+        raise
     except Exception:
         return "unreachable"
 
@@ -33,17 +37,48 @@ def review(media, previous, now, check=check_terms):
     week = now.astimezone(COPENHAGEN).strftime("%G-W%V")
     old = previous.get("weekly", {})
     targets = sorted({(m["id"], f["terms"]) for m in media for f in m.get("feeds", [])})
-    if (isinstance(old, dict) and old.get("week") == week and isinstance(old.get("reviews"), list)
-            and all(isinstance(r, dict) and r.get("status") in ("ok", "review", "unreachable")
-                    and set(r) == {"sourceId", "url", "status"} for r in old["reviews"])
-            and [(r["sourceId"], r["url"]) for r in old["reviews"]] == targets
-            and isinstance(old.get("checkedAt"), str) and len(old["checkedAt"]) == 20):
-        return dict(week=week, checkedAt=old["checkedAt"], reviews=old["reviews"])
+    if not isinstance(old, dict) or not isinstance(old.get("reviews"), list):
+        old = {}
+    saved = {(r.get("sourceId"), r.get("url")): r for r in old.get("reviews", [])
+             if isinstance(r, dict) and isinstance(r.get("sourceId"), str) and isinstance(r.get("url"), str)}
+
+    def one(target):
+        # Trust only the version-controlled URL. A transient network failure should
+        # not leave the weekly check unresolved until the next calendar week.
+        sid, url = target
+        prior = saved.get(target, {})
+        failures = 0
+        try:
+            last = parse_date(prior.get("checkedAt", old.get("checkedAt")))
+            if last <= now:
+                if (prior.get("status") == "review" or
+                        (prior.get("status") == "ok" and old.get("week") == week and
+                         last.astimezone(COPENHAGEN).strftime("%G-W%V") == week)):
+                    return dict(sourceId=sid, url=url, status=prior["status"], checkedAt=iso(last))
+                if prior.get("status") == "unreachable":
+                    failures = min(10, max(1, int(prior.get("failures", 1))))
+                    date = prior.get("nextAt")
+                    due = parse_date(date) if date else last + timedelta(minutes=5)
+                    if now < due:
+                        return dict(sourceId=sid, url=url, status="unreachable", checkedAt=iso(last),
+                                    nextAt=iso(due), failures=failures)
+        except (ValueError, TypeError, OverflowError):
+            failures = 0
+
+        delay = 0
+        try:
+            result = check(url)
+        except RetryLater as error:
+            result, delay = "unreachable", error.delay
+        row = dict(sourceId=sid, url=url, status=result, checkedAt=iso(now))
+        if result == "unreachable":
+            pause = (300, 3600, 21600, 86400)[min(3, failures)]
+            row.update(failures=min(10, failures + 1), nextAt=iso(now + timedelta(seconds=max(delay, pause))))
+        return row
+
     with ThreadPoolExecutor(max_workers=3) as pool:
-        results = list(pool.map(check, [u for _, u in targets]))
-    return dict(week=week, checkedAt=iso(now),
-                reviews=[dict(sourceId=sid, url=url, status=result)
-                         for (sid, url), result in zip(targets, results)])
+        reviews = list(pool.map(one, targets))
+    return dict(week=week, checkedAt=max((r["checkedAt"] for r in reviews), default=iso(now)), reviews=reviews)
 
 
 def health(state, manifest, now):
