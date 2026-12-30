@@ -56,7 +56,7 @@ const layers = {
   count: ['Historier', 'Antal unikke historier. Zoom ind for at dele en gruppe.'],
   heat: ['Fordeling', 'Antal pr. kommune i dit udvalg. Flere kilder kan give flere historier.'],
   following: ['Mine kommuner', 'Kun de kommuner, du følger, er fremhævet.'],
-  media: ['Mediedækning', 'Aktive lokale og regionale nyhedskilder. Links alene tæller ikke.'],
+  media: ['Mediedækning', 'Lokale og regionale medier med aktuelle artikellinks eller overskrifter. Forsidelinks tæller ikke.'],
 }
 type Layer = keyof typeof layers
 const levels = ['1', '2–4', '5–9', '10+']

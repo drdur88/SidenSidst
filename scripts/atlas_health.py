@@ -10,6 +10,9 @@ from atlas_io import COPENHAGEN, RetryLater, fetch, iso, parse_date
 
 # Narrow indicators for changes to already reviewed sources. Matching is not a new rights grant.
 MARKERS = {
+    "https://y.dk/vilkaar": "hente og vise overskrifter, resuméer og links til y",
+    "https://solidaritet.dk/copyleft/": "frit for at dele og bruge alt indhold på solidaritet",
+    "https://kjavis.dk/ophavsret-ejer-vilkaar/": "gengivelse med angivelse af kilde er tilladt",
     "https://www.beredskabsinfo.dk/rss-feeds/": "velkommen til at bruge vores rss-feeds på din hjemmeside",
     "https://digitalt.tv/rss-feeds/": "nyheder fra digitalt.tv på din egen hjemmeside",
     "https://newsoresund.dk/om-news-oresund/": "uden omkostninger til medier i danmark og sverige",

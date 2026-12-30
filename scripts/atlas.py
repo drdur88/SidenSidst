@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from atlas_health import health, review
+import atlas_links
 from atlas_analysis import Places, group, volume_alarm
 from atlas_io import (COPENHAGEN, FEED_HOSTS, MAX_SNAPSHOT, SITE, RetryLater, fetch, iso,
                       parse_date, parse_plans, parse_rss, plain, request_url, safe_host, source_link)
@@ -148,6 +149,10 @@ def check_one(sid, feed, old, places, now, download):
                 fetched = (parse_plans(body, url, now) if sid == "plandata"
                            else parse_rss(body, host, now))
                 rows = clean_rows(fetched, host, now, places)
+                if sid in {"y-dk", "kjerteminde-avis", "solidaritet"}:
+                    # Small, non-archival headline selection from the publisher's most recent feed.
+                    rows = sorted(rows, key=lambda row: row["publishedAt"], reverse=True)[:10]
+                    fetched = fetched[:10]
                 if not rows or len(rows) < len(fetched) / 2:
                     raise ValueError("metadata")
             seen = {r.get("planKey", r["url"]): r["firstSeenAt"] for r in current["items"]}
@@ -266,6 +271,11 @@ def main():
     previous = load_previous(now)
     weekly = review(media, previous, now)
     state, manifest, stories, local = assemble(media, municipalities, previous, now, weekly=weekly)
+    atlas_links.collect(media, state, manifest, previous, now)
+    # Link updates also need a new CDN version, even if licensed headlines did not change.
+    version = digest([manifest['version'], [(m["id"], m["linkFeed"], m["recent"]) for m in media if "linkFeed" in m],
+                      [(r["sourceId"], r["status"]) for r in manifest["feeds"] if r.get("mode") == "links"]])
+    state['version'] = manifest['version'] = version
     files = outputs(state, manifest, stories, local, media)
     # Publish only whole editions; the manifest is written last in staging.
     OUT.mkdir(exist_ok=True, parents=True)

@@ -63,6 +63,7 @@ import {
   urlFor,
   localMedia,
   activeMedia,
+  pressIndex,
   type Edition,
   type Place,
   type Story,
@@ -70,6 +71,7 @@ import {
 import Denmark, { home, type Camera } from './Denmark'
 import Directory, { Credit, Out } from './Directory'
 
+import Press from './Press'
 import './atlas.css'
 
 const secondary = () => import('./Secondary')
@@ -244,7 +246,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
   const [cam, setCam] = useState<Camera>(() => history.state?.cam || home),
     [full, setFull] = useState(false),
     [drawer, setDrawer] = useState(false),
-    [layer, setLayer] = useState<boolean>(!!history.state?.layer)
+    [layer, setLayer] = useState<boolean>(() => history.state?.layer ?? new URLSearchParams(location.search).get('vis') === 'medier')
   const [modal, open] = useState<Dialog>(),
     [article, setArticle] = useState<Story>(),
     [page, setPage] = useState<number>(history.state?.page || 0),
@@ -269,10 +271,15 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
   const active = useMemo(
     () =>
       edition?.media.filter(
-        (m) => localMedia(m) && activeMedia(m, edition.manifest) && canDisplay(m, edition.manifest, now),
+        (m) => localMedia(m) && activeMedia(m, edition.manifest, now),
       ) || [],
     [edition, now],
   )
+  const press = layer && !saved && nav.screen === 'home'
+  const groups = useMemo(() => edition
+    ? pressIndex(edition, now, profile.preferences.hiddenSources).filter(({m}) =>
+        selected ? m.areas.includes(selected.id) : !personal || m.areas.some(id => areas.includes(id)))
+    : [], [edition, now, selected, personal, areas, profile.preferences.hiddenSources])
   const localSources = selected ? active.filter((m) => m.areas.includes(selected.id)) : active
   const localCount = localSources.filter((m) => m.type === 'local').length
   const regionalCount = localSources.length - localCount
@@ -353,9 +360,9 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
   )
 
   const old = !!edition && stale(edition.manifest, now)
-  const hearings = !saved && filters.days === 'hearings'
+  const hearings = !saved && !press && filters.days === 'hearings'
   const followedOnly = personal && !areas.length && !Object.keys(tracking).length
-  const title = saved ? 'Gemt' : selected ? selected.name : personal ? 'Mit Danmark' : hearings ? 'Åbne høringer' : 'Seneste nyt'
+  const title = saved ? 'Gemt' : selected ? selected.name : press ? 'Fra medierne' : personal ? 'Mit Danmark' : hearings ? 'Åbne høringer' : 'Seneste nyt'
   const details = (s: Story) => {
     setHighlight(s.places)
     setArticle(s)
@@ -383,7 +390,10 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
     const next = screen === 'home' ? p : selected
     const url = urlFor(screen === 'cases' ? '' : next?.id || '')
     if (mine) url.searchParams.set('mit', '1')
-    if (screen === 'home' && filters.days === 'hearings') url.searchParams.set('vis', 'hoeringer')
+    const nextLayer = screen === 'home' && !mine && layer
+    setLayer(nextLayer)
+    if (nextLayer) url.searchParams.set('vis', 'medier')
+    else if (screen === 'home' && filters.days === 'hearings') url.searchParams.set('vis', 'hoeringer')
     if (screen === 'cases') url.searchParams.set('sager', '1')
     if (screen === 'saved') url.searchParams.set('gemt', '1')
     if (discover) url.hash = 'opdag'
@@ -394,7 +404,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
       else prevMap.current = cam
       newCam = next ? (last.current?.id === next.id ? last.current.cam : frame(next)) : prevMap.current
     }
-    history.pushState({ cam: newCam, filters, layer, page: 0 }, '', url)
+    history.pushState({ cam: newCam, filters, layer: nextLayer, page: 0 }, '', url)
     setNav({ ...route(), area: next?.id || '' })
     setCam(newCam)
     open(undefined)
@@ -403,6 +413,13 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
     if (!full || screen !== 'home') window.scrollTo({ top: 0, behavior: 'instant' })
     if (screen !== 'home') setFull(false)
     if (full && screen === 'home') setDrawer(true)
+  }
+  function switchPress(next: boolean) {
+    if (saved && next) go('home', selected)
+    setLayer(next)
+    setHighlight([])
+    scrollBox.current?.scrollTo(0, 0)
+    if (next && sheet === 'low') setSheet('mid')
   }
   function bookmark(s: Story) {
     const has = profile.saved.some((b) => b.id === s.id)
@@ -426,7 +443,8 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
   }
   function publicViewLink() {
     const link = urlFor(nav.area)
-    if (hearings) link.searchParams.set('vis', 'hoeringer')
+    if (press) link.searchParams.set('vis', 'medier')
+    else if (hearings) link.searchParams.set('vis', 'hoeringer')
     return link.href
   }
   function share() {
@@ -524,9 +542,9 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
             return
           }
           const removed = edition.manifest.feeds.some(
-            (f) => !m.feeds.some((n) => n.url === f.url && n.status !== 'blocked' && n.status !== 'error'),
+            (f) => (f.status === 'ok' || f.status === 'cached') && !m.feeds.some((n) => n.url === f.url && n.status !== 'blocked' && n.status !== 'error'),
           )
-          if (m.version !== edition.manifest.version && !removed) {
+          if (m.version !== edition.manifest.version && !removed && !press) {
             setPending(true)
             return
           }
@@ -545,7 +563,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
       clearInterval(tick)
       document.removeEventListener('visibilitychange', check)
     }
-  }, [edition])
+  }, [edition, press])
   useEffect(() => {
     if (nav.screen === 'cases') return
     const c = getStored(CASE_READER_KEY, normalizeCaseReader, { version: 1, cases: {} })
@@ -613,10 +631,11 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
   useEffect(() => {
     if (!places.length) return
     const url = new URL(location.href)
-    if (nav.screen === 'home' && hearings) url.searchParams.set('vis', 'hoeringer')
+    if (press) url.searchParams.set('vis', 'medier')
+    else if (nav.screen === 'home' && hearings) url.searchParams.set('vis', 'hoeringer')
     else url.searchParams.delete('vis')
     history.replaceState({ ...history.state, cam, filters, page, layer }, '', url)
-  }, [cam, filters, page, layer, places, nav.screen, hearings])
+  }, [cam, filters, page, layer, places, nav.screen, hearings, press])
   useEffect(() => {
     if (!full) return
     const esc = (e: KeyboardEvent) => {
@@ -687,7 +706,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
   const changed = (s: Story) => !!tracking[s.id] && s.links.some((l) => !tracking[s.id].includes(l.url))
   const newCount = all.filter((s) => (!profile.read.includes(s.id) && newForReader(s)) || changed(s)).length
   const hasReadAll = all.length > 0 && all.every((s) => profile.read.includes(s.id) && !changed(s))
-  const pressFeeds = edition?.manifest.feeds.filter((f) => media.get(f.sourceId)?.type !== 'authority') ?? []
+  const pressFeeds = edition?.manifest.feeds.filter((f) => f.mode !== 'links' && media.get(f.sourceId)?.type !== 'authority') ?? []
   const noCurrentPress = pressFeeds.length > 0 && !pressFeeds.some((f) =>
     (f.status === 'ok' || f.status === 'cached') && f.expiresAt && Date.parse(f.expiresAt) > now
   )
@@ -695,7 +714,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
   const errorLine =
     issue ||
     (blocked && 'Browseren tillader ikke lokal lagring.') ||
-    (noCurrentPress && 'Forsinket opdatering. Vi venter på friske nyheder fra medierne. Du kan stadig besøge aviserne i kildelisten.') ||
+    (noCurrentPress && !press && 'Forsinket opdatering. Vi venter på nye overskrifter fra medierne. Du kan stadig besøge aviserne i kildelisten.') ||
     (old && 'Forsinket opdatering. Nogle kilder kan være udløbet.') ||
     (cachedPlans && 'Plandata er forsinket. Vi viser de senest hentede lokalplaner.')
   return (
@@ -784,8 +803,8 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
               setFull={setFull}
               drawer={drawer}
               setDrawer={setDrawer}
-              mediaLayer={layer}
-              setMediaLayer={setLayer}
+              mediaLayer={press}
+              setMediaLayer={switchPress}
             />
             <Resizer />
             <section ref={scrollBox} tabIndex={-1} className="stories" id="nyheder" aria-label="Nyheder">
@@ -859,7 +878,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                 )}
                 <div className="headline">
                   <h1>{title}</h1>
-                  {!saved && (
+                  {!saved && !press && (
                     <button
                       aria-label="Udforsk tidslinje"
                       aria-pressed={timeline}
@@ -873,15 +892,20 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                       <CalendarDays size={18} />
                     </button>
                   )}
-                  {!saved && (
+                  {!saved && !press && (
                     <button className={'filters' + (filtered ? ' on' : '')} onClick={() => open('filters')}>
                       <SlidersHorizontal size={16} />
                       Filtre{filtered ? ' •' : ''}
                     </button>
                   )}
+                  {press && (
+                    <button className="filters" onClick={() => switchPress(false)}>
+                      <ArrowLeft size={15} /> Nyheder
+                    </button>
+                  )}
                   {saved && <Bookmark size={23} />}
                 </div>
-                {!saved && (
+                {!saved && !press && (
                   <div className="period">
                     {timeOptions.map(([v, n]) => (
                       <button
@@ -927,7 +951,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                     Tjek det præcise tidspunkt hos kommunen.
                   </p>
                 )}
-                {timeline && !saved && (
+                {timeline && !press && !saved && (
                   <Timeline
                     items={selected ? baseView.filter((s) => s.places.includes(selected.id)) : baseView}
                     value={filters.date}
@@ -935,7 +959,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                     change={(date) => setF({ date })}
                   />
                 )}
-                {personal && (
+                {personal && !press && (
                   <div className="personal-intro">
                     <p>
                       {areas.length || Object.keys(tracking).length
@@ -947,10 +971,10 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                     </button>
                   </div>
                 )}
-                {!saved && !edition && busy && (
+                {!saved && !press && !edition && busy && (
                   <div className="breakdown loading-count">Henter dagens overblik…</div>
                 )}
-                {!saved && edition && (
+                {!saved && !press && edition && (
                   <div className="breakdown" aria-live="polite">
                     <span>
                       {all.length} {hearings ? (all.length === 1 ? 'høring' : 'høringer') : (all.length === 1 ? 'historie' : 'historier')}
@@ -993,7 +1017,13 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                     </button>
                   </div>
                 )}
-                {selected && !saved && !!nearby.length && (
+                {!saved && !press && !hearings && edition && (
+                  <button className="press-open" onClick={() => switchPress(true)}>
+                    <Newspaper size={17} /> Fra medierne
+                    <span>{groups.length} {groups.length === 1 ? 'medie' : 'medier'}</span><ArrowRight size={16} />
+                  </button>
+                )}
+                {selected && !press && !saved && !!nearby.length && (
                   <details className="neighbors">
                     <summary>Nabokommuner · {nearby.length}</summary>
                     <div className="followed">
@@ -1034,7 +1064,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                     Ny udgave klar · Vis nu <ArrowRight size={16} />
                   </button>
                 )}
-                {filtered && !saved && (
+                {filtered && !saved && !press && (
                   <button
                     className="back"
                     onClick={() => {
@@ -1056,6 +1086,10 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                   </p>
                 )}
               </div>
+              {press ? (
+                edition ? <Press groups={groups} places={places} selected={selected}
+                  key={selected?.id || 'dk'} highlight={setHighlight} /> : busy && <p>Henter medier…</p>
+              ) : <>
               {!!filters.specific && (
                 <div className="layer-info">
                   <Layers size={15} />
@@ -1239,6 +1273,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                   </button>
                 </div>
               )}
+              </>}
               {selected && !saved && localTitles.length > 0 && (
                 <section className="area-news">
                   <h2>Læs lokalt i {selected.name}</h2>
@@ -1305,7 +1340,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
               <p>
                 En cirkel tæller forskellige historier i én eller flere kommuner i perioden. Zoom for at dele
                 en gruppe. En historie i flere kommuner tæller én gang i landslisten. Historier uden sikkert
-                sted vises kun i listen. På medielaget tæller vi aktive lokale og regionale titler.
+                sted vises kun i listen. På medielaget viser vi lokale og regionale udgaver med aktuelle artikellinks. Et dækningsområde angiver ikke stedet for en bestemt begivenhed.
               </p>
               <p>
                 Brug kortets signaturforklaring til at skelne mellem manglende mediedækning og ingen
@@ -1319,7 +1354,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                 og rettelser. At åbne en sag er ikke det samme som at markere den som læst.
               </p>
               <p>
-                Vi planlægger en kontrol hvert kvarter. Nyhedsfeeds hentes normalt hver halve time og
+                Vi planlægger en kontrol hvert kvarter. Overskrifter hentes normalt hver halve time, artikellinks hver eller hver anden time og
                 lokalplaner hver tredje time. Forsinkelser forekommer. Dine valg og gemte artikler ligger i
                 denne browsers profil.
               </p>
@@ -1450,7 +1485,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                 </label>
               ))}
               {edition?.media
-                .filter((m) => m.feeds?.length)
+                .filter((m) => m.linkFeed || m.feeds?.length)
                 .map((m) => (
                   <label key={m.id}>
                     <input

@@ -4,6 +4,8 @@
 
 På GitHub Pages kan du søge efter en kommune, følge den og finde nye historier siden dit seneste besøg. Kortet viser stedfæstede oplysninger. Kataloget skelner mellem lokale forsidelinks, fungerende journalistiske feeds og oplysninger fra myndigheder. Sagsarkivet følger fortsat dokumenterede ændringer. Pages læser nyheder fra statiske filer under `/SidenSidst/atlas/`. Ingen redaktionelle ændringer eller brugerdata skrives af opdateringsjobbet.
 
+[Fra medierne](https://drdur88.github.io/SidenSidst/?vis=medier) samler nylige udgivelser fra lokale, regionale og landsdækkende medier. Søg efter en avis eller vælg en kommune på kortet. Vælg et tidspunkt eller en overskrift for at læse artiklen hos udgiveren. Se også [medier i Tårnby](https://drdur88.github.io/SidenSidst/?kommune=0185&vis=medier).
+
 **Start med [driftsvejledningen](docs/operations.md)** for den nuværende Pages-udgave. Den tidligere beta nedenfor beskriver den oprindelige Site, dens nyhedsfeed, datalager og formularer. Beskrivelser af togbilledet, det tidligere kildeudvalg og den tidligere forside gælder kun denne version.
 
 [Åbne høringer](https://drdur88.github.io/SidenSidst/?vis=hoeringer) sorteres efter nærmeste frist i dansk tid. Del en bestemt kommune med fx [Tårnby](https://drdur88.github.io/SidenSidst/?kommune=0185&vis=hoeringer). Ved forsinket opdatering kan udløbne medier være skjult, selv om lokalplaner stadig er tilgængelige.

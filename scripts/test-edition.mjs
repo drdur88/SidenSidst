@@ -295,6 +295,50 @@ test('invalid or inconsistent editions fail before replacing data', async () => 
     await assert.rejects(load(e), /Ugyldig|Inkonsekvent/)
   }
 })
+function publisherEdition() {
+  const e = edition()
+  const url = 'https://reader.example/'
+  const m = { ...source(52), id: 'publisher', url, linkFeed: url + 'feed',
+    recent: [{ url: url + 'one', publishedAt: stamp(-10) }] }
+  delete m.feeds
+  e.media.push(m)
+  e.manifest.feeds.push({ sourceId: m.id, url: m.linkFeed, mode: 'links', status: 'ok',
+    checkedAt: stamp(), lastSuccessAt: stamp(), expiresAt: stamp(360), count: 1, reason: '' })
+  return e
+}
+
+test('link-only publishers are searchable separately and never turn into attributed headlines', async () => {
+  const e = await load(publisherEdition())
+  const m = e.media.at(-1), f = e.manifest.feeds.at(-1)
+  assert.equal(api.activeMedia(m, e.manifest, now), true)
+  assert.equal(api.canDisplay(m, e.manifest, now), false)
+  assert.equal(api.pressIndex(e, now)[0].m.id, m.id)
+  assert.equal(api.pressIndex(e, now)[0].items[0].title, undefined)
+  assert.ok(!api.pressIndex(e, now, [m.id]).some(g => g.m.id === m.id))
+  assert.ok(!select(e).some(s => s.links.some(l => l.sourceId === m.id)))
+  f.status = 'cached'
+  assert.equal(api.activeMedia(m, e.manifest, now), false)
+  assert.equal(api.datedLinks(m, e.manifest, now).length, 1)
+  assert.equal(api.datedLinks(m, e.manifest, now+360*60000).length, 0)
+  f.status = 'blocked'
+  assert.deepEqual(api.datedLinks(m, e.manifest, now), [])
+})
+
+test('links must match the source, format, clock and report in the same edition', async () => {
+  for (const bad of [
+    (m) => m.recent[0].url = 'https://offsite.example/post',
+    (m) => m.recent[0].title = 'Not a licensed headline',
+    (m) => m.recent[0].publishedAt = stamp(40),
+    (m) => m.recent = [],
+    (m) => m.recent[0].url += '?key=value',
+    (m) => m.linkFeed = 'https://different.example/feed',
+  ]) {
+    const e = publisherEdition()
+    bad(e.media.at(-1))
+    await assert.rejects(load(e), /Ugyldig|Inkonsekvent/)
+  }
+})
+
 if (process.argv.includes('--snapshot')) {
   test('locally generated manifest, feed grants, national index and municipal files agree', async () => {
     const e = await load({
@@ -304,6 +348,14 @@ if (process.argv.includes('--snapshot')) {
     })
     const visible = select(e, { days: 0, now: Date.parse(e.manifest.checkedAt) })
     assert.equal(visible.length, e.stories.length)
+    const groups = api.pressIndex(e, Date.parse(e.manifest.checkedAt))
+    for (const {m,items} of groups) {
+      assert(items.length > 0 && items.length <= 3)
+      if (m.linkFeed) {
+        assert(items.every(row => Object.keys(row).sort().join() === 'publishedAt,url'))
+        assert(items.every(row => new URL(row.url).origin === new URL(m.url).origin))
+      }
+    }
     const counts = api.counts(visible)
     for (const { id } of places) {
       assert.equal(counts[id] || 0, e.manifest.regions[id], id)

@@ -336,6 +336,43 @@ def failures(p):
     print('PASS simulated outage, retained edition, stale warning, recovery',flush=True)
 
 
+def press_view(p):
+    p.locator('.press-open').click()
+    expect(p.locator('.headline h1')).to_have_text('Fra medierne')
+    expect(p.locator('.press-count')).to_be_visible()
+    assert parse_qs(urlsplit(p.url).query) == {'vis': ['medier']}
+    assert p.locator('.press-entry').count() > 0
+    check_axe(p, 'medier')
+    if p.locator('.press-index .primary').count():
+        p.locator('.press-index .primary').click()
+        assert p.locator('.press-entry').count() > 12
+    kind = p.get_by_label('Vælg medietype')
+    kind.select_option('national')
+    assert all(t.startswith('Landsmedie') for t in p.locator('.press-type').all_inner_texts())
+    kind.select_option('')
+    search = p.get_by_label('Find avis eller kommune')
+    search.fill('ingenresultaterqxn')
+    expect(p.locator('.press-entry')).to_have_count(0)
+    search.fill('')
+    assert p.locator('.press-entry a').evaluate_all("""a => a.length > 0 &&
+        a.every(e => e.href.startsWith('https://') && e.rel.includes('noreferrer'))""")
+    box = p.get_by_role('combobox', name='Søg efter by eller kommune')
+    box.fill('Tårnby')
+    box.press('Enter')
+    expect(p.locator('.headline h1')).to_have_text('Tårnby')
+    assert parse_qs(urlsplit(p.url).query) == {'kommune':['0185'], 'vis':['medier']}
+    p.reload(wait_until='domcontentloaded')
+    expect(p.locator('.press-count')).to_be_visible()
+    expect(p.locator('.headline h1')).to_have_text('Tårnby')
+    check_axe(p, 'lokalmedier')
+    button(p, 'Hele Danmark').click()
+    expect(p.locator('.headline h1')).to_have_text('Fra medierne')
+    button(p,'Nyheder').click()
+    expect(p.locator('.news-row').first).to_be_visible()
+    assert 'vis' not in parse_qs(urlsplit(p.url).query)
+    print('PASS publisher view, search, local link, reload, return to news', flush=True)
+
+
 def atlas_controls(p):
     p.locator('.layer-switch').click()
     p.get_by_role('button', name=re.compile('^Fordeling')).click()
@@ -397,6 +434,7 @@ def run():
                 cases(p)
                 failures(p)
                 atlas_controls(p)
+                press_view(p)
             if width in (320,390):
                 mobile(p)
             p.close()

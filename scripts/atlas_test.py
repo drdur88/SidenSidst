@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
+import atlas_links as links
 from atlas import ROOT, assemble, outputs, check_one, load_previous
 from atlas_analysis import Places, group, volume_alarm
 from atlas_health import health, review, check_terms
@@ -269,6 +270,204 @@ class Tests(unittest.TestCase):
         self.assertEqual(check(limited, 220, good)[1]["status"], "ok")
         _, rss_report, _ = check_one(OUTLET["id"], FEED, {}, PLACES, NOW, timeout)
         self.assertEqual(rss_report["nextAt"], iso(NOW + timedelta(minutes=FEED["intervalMinutes"])))
+
+
+class LinkIndexTests(unittest.TestCase):
+    """Anonymous, synthetic publisher responses. No calls to real publishers."""
+    home = "https://avis.dk/"
+    feed = home + "feed/"
+    robots = home + "robots.txt"
+    outlet = dict(id="avis", type="local", url=home)
+
+    def test_formats_and_no_publisher_copy(self):
+        atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry>
+          <title>Private headline</title><link rel="self" href="https://avis.dk/api"/>
+          <link rel="alternate" href="https://avis.dk/story?utm_source=feed#x"/>
+          <published>2026-12-29T11:00:00+01:00</published><updated>2026-12-29T10:59Z</updated>
+          <author><name>Private byline</name></author></entry></feed>"""
+        news = b"""<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+            xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+          <url><loc>https://avis.dk/story</loc><news:news>
+          <news:title>Private headline</news:title>
+          <news:publication_date>2026-12-29T10:00:00Z</news:publication_date></news:news></url>
+          <url><loc>https://avis.dk/other</loc><lastmod>2026-12-29T10:00:00Z</lastmod></url></urlset>"""
+        xml = rss(host="avis.dk").replace(b"skole-0/", b"story")
+        expected = [dict(url=self.home + "story", publishedAt="2026-12-29T10:00:00Z")]
+        for stream in (atom, news, xml):
+            self.assertEqual(links.read_links(stream, self.feed, NOW), expected)
+
+    def test_deduplicate_order_limit_and_dates(self):
+        rows = [("one", -3), ("two", -2), ("two", -1), ("one", -5), ("later", 1),
+                ("expired", -800), ("three", 0), ("four", -7), ("five", -13)]
+        xml = "".join(f"<item><link>{self.home}{name}</link><pubDate>{iso(NOW + timedelta(hours=h))}"
+                      f"</pubDate></item>" for name, h in rows)
+        result = links.read_links(f"<rss><channel>{xml}</channel></rss>".encode(), self.feed, NOW)
+        self.assertEqual([r["url"] for r in result], [self.home + n for n in ("three", "two", "one")][:links.LIMIT])
+        self.assertEqual(result[1]["publishedAt"], iso(NOW - timedelta(hours=1)))
+        self.assertEqual(links.read_links(rss(host="avis.dk"), self.feed, NOW + links.MAX_AGE), [])
+
+    def test_tracking_is_removed_without_retaining_private_parameters(self):
+        for suffix in ('?ref=rss', '?pk_campaign=feed&pk_kwd=headline', '?utm_source=social'):
+            self.assertEqual(links.article(self.home + "article" + suffix, "avis.dk"), self.home + "article")
+        with self.assertRaises(ValueError):
+            links.article(self.home + "article?ref=rss&session=private", "avis.dk")
+
+    def test_xml_and_link_boundaries(self):
+        stream = rss(host="avis.dk")
+        for bad in (b"<!DOCTYPE rss>" + stream, b"<!ENTITY test 'A'>" + stream, b"\x00" + stream,
+                    b"x" * (MAX_BODY + 1), b"<html/>", b"<sitemapindex/>",
+                    rss(host="other.dk"), stream.replace(b"GMT", b""), stream.replace(b"2026", b"2027")):
+            with self.assertRaises(ValueError):
+                links.read_links(bad, self.feed, NOW)
+        for bad in ("http://avis.dk/test", "https://other.dk/story", "https://avis.dk@other.dk/story",
+                    self.home, self.home + "login/", self.home + "redirect/go",
+                    self.home + "story?session=hidden", "javascript:alert(0)"):
+            with self.assertRaises(ValueError):
+                links.article(bad, "avis.dk")
+        with self.assertRaises(ValueError):
+            fetch(self.home + "story", index_urls={self.feed, self.robots})
+
+    def test_robots_and_announced_news_sitemap(self):
+        def rules(text):
+            return lambda url, headers: (text.encode(), {})
+        news = self.home + "sitemap.php?type=news"
+        self.assertTrue(links.robots_allowed(self.feed, rules("User-agent: *\nAllow: /")))
+        self.assertFalse(links.robots_allowed(self.feed, rules("User-agent: *\nDisallow: /feed/")))
+        self.assertFalse(links.robots_allowed(news, rules("Sitemap: " + self.home + "sitemap.xml")))
+        self.assertFalse(links.robots_allowed(news, rules("Sitemap: " + news.replace("avis.dk", "other.dk"))))
+        self.assertTrue(links.robots_allowed(news, rules("Sitemap: " + news)))
+
+        def absent(url, headers):
+            raise RetryLater(404)
+        self.assertFalse(links.robots_allowed(news, absent))
+        self.assertTrue(links.robots_allowed(self.feed, absent))
+        with patch.object(links.time, "sleep") as pause:
+            self.assertTrue(links.robots_allowed(self.feed, rules("User-agent: *\nCrawl-delay: 10")))
+            pause.assert_called_once_with(10)
+            self.assertFalse(links.robots_allowed(self.feed, rules("User-agent: *\nCrawl-delay: 120")))
+
+    def test_robots_wildcards_agent_groups_and_html(self):
+        def allowed(body, path="feed/"):
+            return links.robots_allowed(self.home + path, lambda u, h: (body.encode(), {}))
+
+        self.assertFalse(allowed("User-agent: *\nDisallow: /*feed*"))
+        self.assertFalse(allowed("User-agent: *\nDisallow: /*feed/$"))
+        self.assertTrue(allowed("User-agent: *\nDisallow: /*feed/$", "feed/archive"))
+        self.assertFalse(allowed("User-agent: *\nDisallow: /*?p=*$", "news?p=42"))
+        self.assertTrue(allowed("User-agent: *\nDisallow: /*feed*\nAllow: /feed/$"))
+        self.assertFalse(allowed("User-agent: *\nAllow: /\nDisallow: /*feed*"))
+        self.assertTrue(allowed("User-agent: *\nDisallow: /*feed*\nAllow: /*feed*"))
+        self.assertTrue(allowed("User-agent: OtherBot\nDisallow: /*feed*\nUser-agent: *\nAllow: /"))
+        self.assertTrue(allowed("User-agent: *\nDisallow: /*feed*\nUser-agent: SIDENSIDST\nAllow: /"))
+        self.assertFalse(allowed("User-agent: OtherBot\nUser-agent: SidenSidst\nDisallow: /*feed*"))
+        self.assertFalse(allowed("User-agent: SidenSidst\nAllow: /\nUser-agent: OtherBot\nAllow: /feed/"
+                                 "\nUser-agent: SidenSidst\nDisallow: /*feed*"))
+        self.assertTrue(allowed("# <html> denied\nUser-agent: *\nAllow: / # <body>"))
+        for error in ("<!DOCTYPE html><html>", "<HTML lang='da'>", "# notice\n<title>Forbidden</title>"):
+            self.assertFalse(allowed(error))
+
+    def check(self, old, hours, download):
+        sid, saved, report = links.update(self.outlet, self.feed, old, NOW + timedelta(hours=hours),
+                                          download, float("inf"))
+        self.assertEqual((sid, report["mode"], report["count"]), ("avis", "links", len(saved["items"])))
+        return saved, report
+
+    def first(self):
+        calls = []
+        def publisher(url, headers):
+            calls.append(url)
+            if url == self.robots:
+                return b"User-agent: *\nAllow: /", {}
+            return valid(url, headers)
+        saved, report = self.check({}, 0, publisher)
+        self.assertEqual(calls, [self.robots, self.feed])
+        self.assertEqual(report["status"], "ok")
+        self.assertEqual(set(saved["items"][0]), {"url", "publishedAt"})
+        self.assertNotIn("Ny skole", json.dumps(saved))
+        return saved
+
+    def test_cache_conditional_request_and_expiry(self):
+        saved = self.first()
+        def unexpected(*args):
+            self.fail("Publisher contacted before nextAt")
+        self.assertEqual(self.check(saved, 0, unexpected)[0], saved)
+        def unchanged(url, headers):
+            self.assertEqual((url, headers), (self.feed, {"ETag": '"source-1"'}))
+            return None, headers
+        refreshed, report = self.check(saved, 2, unchanged)
+        self.assertEqual(report["lastSuccessAt"], iso(NOW + timedelta(hours=2)))
+        self.assertEqual(refreshed["items"], saved["items"])
+        cached, report = self.check(refreshed, 4, fail)
+        self.assertEqual((report["status"], cached["items"]), ("cached", saved["items"]))
+        self.assertGreaterEqual(cached["nextAt"], iso(NOW + timedelta(hours=4, seconds=2400)))
+        expired, report = self.check(cached, 2 + links.CACHE.total_seconds() / 3600, fail)
+        self.assertEqual((report["status"], expired["items"], expired["validators"]), ("error", [], {}))
+
+    def test_revocation_and_error_isolation(self):
+        saved = self.first()
+        def deny(url, headers):
+            raise RetryLater(403)
+        denied, report = self.check(saved, 2, deny)
+        self.assertEqual((report["status"], denied["items"], denied["validators"]), ("blocked", [], {}))
+        calls = []
+        def disallow(url, headers):
+            calls.append(url)
+            return b"User-agent: *\nDisallow: /", {}
+        blocked, report = self.check(saved, 24, disallow)
+        self.assertEqual((calls, report["status"], blocked["items"]), ([self.robots], "blocked", []))
+        recovered, report = self.check(blocked, 48, lambda u, h: (b"User-agent: *\nAllow: /", {})
+                                       if u == self.robots else valid(u, h))
+        self.assertEqual((report["status"], recovered["failures"]), ("ok", 0))
+
+    def test_cache_is_untrusted(self):
+        saved = self.first()
+        saved["items"][0]["title"] = "Discarded"
+        saved["validators"]["Cookie"] = "Discarded"
+        self.assertNotIn("Discarded", json.dumps(links.previous(saved, self.feed, NOW)))
+        for bad in (None, {}, dict(saved, endpoint=self.home + "obsolete"),
+                    dict(saved, checkedAt=iso(NOW + timedelta(days=1))),
+                    dict(saved, lastSuccessAt=iso(NOW - timedelta(hours=2))),
+                    dict(saved, items=[dict(url=self.feed, publishedAt=iso(NOW))]),
+                    dict(saved, items=[dict(url="https://other.dk/story", publishedAt=iso(NOW))])):
+            self.assertEqual(links.previous(bad, self.feed, NOW)["items"], [])
+
+    def test_registry_and_exhausted_run_budget(self):
+        # Catch stale catalog references and redirected or conflicting sources before live collection.
+        links.validate(MEDIA)
+        state, manifest = {}, {"feeds": []}
+        with patch.object(links, "SOURCES", {"avis": self.feed}), patch.object(links, "fetch") as network:
+            links.collect([dict(self.outlet)], state, manifest, {}, NOW, budget=0)
+            network.assert_not_called()
+            self.assertFalse(state["linkIndex"]["avis"]["items"])
+            self.assertIsNone(manifest["feeds"][0]["lastSuccessAt"])
+
+    def test_index_is_separate_and_idempotent(self):
+        media = [dict(self.outlet), dict(id="other", type="national", url="https://other.dk/")]
+        mapping = {"avis": self.feed, "other": "https://other.dk/rss"}
+        def mock(url, headers):
+            if url.endswith("/robots.txt"):
+                return b"User-agent: *\nAllow: /", {}
+            if url == self.feed:
+                return valid(url, headers)
+            raise TimeoutError()
+        def index(old):
+            state, manifest = {}, {"feeds": [], "count": 0}
+            data = deepcopy(media)
+            links.collect(data, state, manifest, old, NOW, download=mock)
+            self.assertEqual(manifest["count"], 0)
+            self.assertEqual([r["status"] for r in manifest["feeds"]], ["ok", "error"])
+            self.assertTrue(data[0]["recent"])
+            self.assertEqual(data[1]["recent"], [])
+            self.assertNotIn("Ny skole", json.dumps([state, manifest, data]))
+            self.assertNotIn("feeds", data[0])
+            return state
+        with patch.object(links, "SOURCES", mapping):
+            first = index({})
+            self.assertEqual(first, index(first))
+            with self.assertRaises(ValueError):
+                links.validate([dict(media[0], url="https://different.dk/"), media[1]])
+            with self.assertRaises(ValueError):
+                links.validate([dict(media[0], feeds=[FEED]), media[1]])
 
 
 if __name__ == "__main__":

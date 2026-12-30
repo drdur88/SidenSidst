@@ -17,7 +17,7 @@ COPENHAGEN = ZoneInfo("Europe/Copenhagen")
 SITE = "https://drdur88.github.io/SidenSidst/"
 # Changes to the registry alone cannot enable fetches from a new host.
 FEED_HOSTS = frozenset({"www.beredskabsinfo.dk", "digitalt.tv", "newsoresund.dk",
-                        "geoserver.plandata.dk"})
+                        "geoserver.plandata.dk", "kjavis.dk", "y.dk", "solidaritet.dk"})
 MAX_BODY = 2 * 1024 * 1024
 MAX_SNAPSHOT = 3 * 1024 * 1024
 
@@ -83,8 +83,11 @@ def retry_seconds(value, now):
     return 0
 
 
-def fetch(url, validators=None, previous=False, terms=False):
-    if previous:
+def fetch(url, validators=None, previous=False, terms=False, index_urls=None):
+    if index_urls is not None:
+        if url not in index_urls or previous or terms:
+            raise ValueError("unapproved index URL")
+    elif previous:
         if url != SITE + "atlas/state.json":
             raise ValueError("state path")
     else:
@@ -100,7 +103,7 @@ def fetch(url, validators=None, previous=False, terms=False):
     plan_service = urlsplit(url).netloc == "geoserver.plandata.dk"
     started = time.monotonic()
     try:
-        with opener.open(urllib.request.Request(url, headers=headers), timeout=25 if plan_service else 12) as res:
+        with opener.open(urllib.request.Request(url, headers=headers), timeout=25 if plan_service else 6 if index_urls else 12) as res:
             if res.status != 200 or int(res.getheader("Content-Length", "0")) > limit:
                 raise ValueError("size or status")
             body = bytearray()
@@ -108,10 +111,13 @@ def fetch(url, validators=None, previous=False, terms=False):
                 chunk = res.read1(65536)
                 if not chunk:
                     break
-                if time.monotonic() - started > (35 if plan_service else 20):
+                if time.monotonic() - started > (35 if plan_service else 9 if index_urls else 20):
                     raise TimeoutError("feed deadline")
                 body.extend(chunk)
-            if not body or len(body) > limit:
+            # A 200 text/plain robots.txt with no directives is valid. An empty feed is not.
+            empty_rules = (index_urls is not None and urlsplit(url).path == '/robots.txt' and
+                           res.getheader('Content-Type', '').split(';', 1)[0].strip().lower() == 'text/plain')
+            if (not body and not empty_rules) or len(body) > limit:
                 raise ValueError("body")
             fields = {}
             for key in ["ETag", "Last-Modified"]:

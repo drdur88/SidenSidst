@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, ChevronRight } from 'lucide-react'
 import { safeUrl } from '../app/lib/feed'
-import { activeMedia, canDisplay, dktime, types, norm, type Edition, type Place, type Media } from './edition'
+import { activeMedia, dktime, types, norm, type Edition, type Place, type Media } from './edition'
 
 export function Out({ href, children }: { href: string; children: React.ReactNode }) {
   return safeUrl(href) ? (
@@ -59,8 +59,8 @@ export default function Directory({
     [area, setArea] = useState(selected?.id || ''),
     [state, setState] = useState(''),
     [limit, setLimit] = useState(25)
-  const integrated = media.filter((m) => m.feeds?.some((f) => f.rights.display && f.rights.links))
-  const good = (m: Media) => activeMedia(m, manifest) && canDisplay(m, manifest, Date.now())
+  const integrated = media.filter((m) => m.linkFeed || m.feeds?.some((f) => f.rights.display && f.rights.links))
+  const good = (m: Media) => activeMedia(m, manifest)
   const issues = (m: Media) =>
     manifest.feeds.some((f) => f.sourceId === m.id && f.status !== 'ok') ||
     (integrated.includes(m) && !good(m))
@@ -84,7 +84,7 @@ export default function Directory({
           [integrated.length, 'Tilsluttet'],
           [live.length, 'I drift'],
           [media.filter(issues).length, 'Med fejl'],
-          [covered.size + '/98', 'Lokalredaktion'],
+          [covered.size + '/98', 'Lokaludgaver'],
         ].map(([n, label]) => (
           <div key={label}>
             <b>{n}</b>
@@ -93,8 +93,9 @@ export default function Directory({
         ))}
       </div>
       <p>
-        En titel tæller én gang. Kun et fungerende feed fra en lokalredaktion giver lokal dækning i
-        optællingen. Et medie kan både levere artikler og have fejl i et andet feed.
+        {live.filter(m => m.type === 'local').length} lokale titler eller udgaver leverer aktuelle data.
+        Flere udgaver kan have samme redaktion. Et automatisk opdateret artikellink tæller med her.
+        Et fast link til en forside tæller kun i kataloget.
       </p>
       <p>
         Seneste datakørsel {dktime(manifest.checkedAt)}.
@@ -187,7 +188,7 @@ export default function Directory({
             .filter((f) => f.sourceId === m.id)
             .map((f, i) => (
               <p key={i}>
-                Feed {i + 1} · {f.count} indlæg ·{' '}
+                {f.mode === 'links' ? 'Artikelindeks' : 'Feed ' + (i + 1)} · {f.count} {f.mode === 'links' ? 'links' : 'indlæg'} ·{' '}
                 {f.status === 'ok' ? 'Kontrolleret' : f.status === 'cached' ? 'Gemt kopi' : 'Utilgængeligt'}{' '}
                 {f.checkedAt && dktime(f.checkedAt)} {f.reason}{' '}
                 {f.lastSuccessAt && ' · Senest hentet ' + dktime(f.lastSuccessAt)}

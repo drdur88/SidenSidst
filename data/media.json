@@ -218,7 +218,7 @@
     "name": "Blokhus Avis / Vestkysten Nordjylland",
     "publisher": "BLOKHUS MEDIER ApS",
     "type": "local",
-    "url": "https://www.blokhus.dk/",
+    "url": "https://blokhus.dk/",
     "areas": [
       "0849"
     ],
@@ -687,7 +687,7 @@
     "name": "Hornsherred Lokalavis",
     "publisher": "Hornsherred Lokalavis ApS",
     "type": "local",
-    "url": "https://hornsherredlokalavis.dk/",
+    "url": "https://www.hornsherredlokalavis.dk/",
     "areas": [
       "0250",
       "0350"
@@ -809,23 +809,35 @@
     "areas": [
       "0440"
     ],
-    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
-    "checked": "2026-12-29",
-    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+    "evidence": "https://kjavis.dk/ophavsret-ejer-vilkaar/",
+    "checked": "2026-12-30",
+    "reason": "Gengivelse med kildeangivelse. Enkelte artikler kan kræve abonnement.",
+    "feeds": [
+      {
+        "url": "https://kjavis.dk/feed/",
+        "terms": "https://kjavis.dk/ophavsret-ejer-vilkaar/",
+        "intervalMinutes": 30,
+        "rights": {
+          "display": true,
+          "links": true,
+          "storageHours": 2,
+          "machine": false
+        }
+      }
+    ]
   },
   {
     "id": "kunmedierne",
-    "name": "KunMedierne",
+    "name": "KunMors",
     "publisher": "KunMedierne",
     "type": "local",
-    "url": "https://kunmedierne.dk/",
+    "url": "https://kunmedierne.dk/mors/",
     "areas": [
-      "0773",
-      "0787"
+      "0773"
     ],
-    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
-    "checked": "2026-12-29",
-    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+    "evidence": "https://kunmedierne.dk/mors/om-os/",
+    "checked": "2026-12-30",
+    "reason": "Artikellinks med kildeangivelse. Adgang kan kræve abonnement."
   },
   {
     "id": "koebenhavnliv",
@@ -842,8 +854,8 @@
   },
   {
     "id": "landbrugnet",
-    "name": "LandbrugNord, LandbrugSyd, LandbrugFyn og LandbrugØst",
-    "publisher": "L-Medier A/S",
+    "name": "Effektivt Landbrug",
+    "publisher": "L-Mediehus A/S",
     "type": "special",
     "url": "https://effektivtlandbrug.landbrugnet.dk/",
     "areas": [],
@@ -1235,11 +1247,11 @@
     "name": "Netavisen Grindsted",
     "publisher": "Netavisen Grindsted ApS",
     "type": "local",
-    "url": "https://netavisengrindsted.dk/",
+    "url": "https://www.netavisengrindsted.dk/",
     "areas": [
       "0530"
     ],
-    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "evidence": "https://www.netavisengrindsted.dk/ophavsret/",
     "checked": "2026-12-29",
     "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
   },
@@ -1261,7 +1273,7 @@
     "name": "Nordhavn Avis",
     "publisher": "Bydelsaviserne",
     "type": "local",
-    "url": "https://nordhavn-avis.dk/",
+    "url": "https://www.nordhavn-avis.dk/",
     "areas": [
       "0101"
     ],
@@ -1449,7 +1461,7 @@
     "areas": [
       "0210"
     ],
-    "evidence": "https://slks.dk/omraader/medier/tilskud-til-medier/stoette-til-ugeaviser-ugeavispuljen/tilskudsmodtagere-og-ansoegere",
+    "evidence": "https://tjekfredensborg.dk/handelsbetingelser/",
     "checked": "2026-12-29",
     "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
   },
@@ -3635,7 +3647,7 @@
     "name": "Nyheder.dk",
     "publisher": "NEWSBREAK.DK ApS",
     "type": "national",
-    "url": "https://nyheder.dk/",
+    "url": "https://www.nyheder.dk/",
     "areas": [],
     "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
     "checked": "2026-12-29",
@@ -3756,14 +3768,27 @@
   },
   {
     "id": "solidaritet",
-    "name": "Solidaritet",
+    "name": "Solidaritet.dk",
     "publisher": "Solidaritet",
     "type": "national",
     "url": "https://solidaritet.dk/",
     "areas": [],
-    "evidence": "https://slks.dk/omraader/medier/skrevne-medier-trykteweb/redaktionel-produktionsstoette/tilskudsmodtagere/",
-    "checked": "2026-12-29",
-    "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
+    "evidence": "https://solidaritet.dk/copyleft/",
+    "checked": "2026-12-30",
+    "reason": "Ikke-kommerciel gengivelse med kildeangivelse og link til Solidaritet.dk.",
+    "feeds": [
+      {
+        "url": "https://solidaritet.dk/feed/",
+        "terms": "https://solidaritet.dk/copyleft/",
+        "intervalMinutes": 30,
+        "rights": {
+          "display": true,
+          "links": true,
+          "storageHours": 2,
+          "machine": false
+        }
+      }
+    ]
   },
   {
     "id": "techsavvy-media",
@@ -5421,11 +5446,11 @@
     "name": "SønderborgNYT",
     "publisher": "SønderborgNYT",
     "type": "local",
-    "url": "https://sonderborgnyt.dk/",
+    "url": "https://www.sonderborgnyt.dk/",
     "areas": [
       "0540"
     ],
-    "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
+    "evidence": "https://www.sonderborgnyt.dk/om-soenderborgnyt/ophavsret/",
     "checked": "2026-12-29",
     "reason": "Offentlig brug af nyhedsdata er ikke dokumenteret."
   },
@@ -6487,5 +6512,154 @@
     "evidence": "https://www.pressenaevnet.dk/hvem-kan-man-klage-over/",
     "checked": "2026-12-29",
     "reason": "Byside med e-avis og lokale tilbud. Ingen dokumenteret adgang til viderebrug."
+  },
+  {
+    "id": "y-dk",
+    "name": "Y",
+    "publisher": "Projekt Y ApS",
+    "type": "national",
+    "areas": [],
+    "url": "https://y.dk/",
+    "reason": "Overskrifter med direkte link og Y som kilde. Ingen spejling af arkiv eller analyse af bureaustof.",
+    "evidence": "https://y.dk/data",
+    "checked": "2026-12-30",
+    "feeds": [
+      {
+        "url": "https://y.dk/rss",
+        "terms": "https://y.dk/vilkaar",
+        "intervalMinutes": 30,
+        "rights": {
+          "display": true,
+          "links": true,
+          "storageHours": 2,
+          "machine": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "dagens-dk",
+    "name": "Dagens.dk",
+    "type": "national",
+    "publisher": "Media Group Denmark ApS",
+    "evidence": "https://www.dagens.dk/",
+    "areas": [],
+    "url": "https://www.dagens.dk/",
+    "checked": "2026-12-30",
+    "reason": "Artikellinks fra udgiverens offentlige RSS-feed."
+  },
+  {
+    "id": "den-offentlige",
+    "name": "DenOffentlige.dk",
+    "type": "special",
+    "publisher": "Media Group Denmark ApS",
+    "evidence": "https://www.denoffentlige.dk/",
+    "areas": [],
+    "url": "https://www.denoffentlige.dk/",
+    "checked": "2026-12-30",
+    "reason": "Artikellinks fra udgiverens offentlige RSS-feed."
+  },
+  {
+    "id": "nyheder24",
+    "name": "Nyheder24.dk",
+    "type": "national",
+    "publisher": "Media Group Denmark ApS",
+    "evidence": "https://nyheder24.dk/",
+    "areas": [],
+    "url": "https://nyheder24.dk/",
+    "checked": "2026-12-30",
+    "reason": "Artikellinks fra udgiverens offentlige RSS-feed."
+  },
+  {
+    "id": "mobilsiden",
+    "name": "Mobilsiden.dk",
+    "type": "special",
+    "publisher": "NewsOnline Group ApS",
+    "evidence": "https://mobilsiden.dk/",
+    "areas": [],
+    "url": "https://mobilsiden.dk/",
+    "checked": "2026-12-30",
+    "reason": "Artikellinks fra udgiverens offentlige RSS-feed."
+  },
+  {
+    "id": "senest-dk",
+    "name": "Senest.dk",
+    "type": "national",
+    "publisher": "Media Group Denmark ApS",
+    "evidence": "https://senest.dk/",
+    "areas": [],
+    "url": "https://senest.dk/",
+    "checked": "2026-12-30",
+    "reason": "Artikellinks fra udgiverens offentlige RSS-feed."
+  },
+  {
+    "id": "pensionist-dk",
+    "name": "Pensionist.dk",
+    "type": "special",
+    "publisher": "Media Group Denmark ApS",
+    "evidence": "https://pensionist.dk/",
+    "areas": [],
+    "url": "https://pensionist.dk/",
+    "checked": "2026-12-30",
+    "reason": "Artikellinks fra udgiverens offentlige RSS-feed."
+  },
+  {
+    "id": "filmz",
+    "name": "Filmz",
+    "type": "special",
+    "publisher": "Media Group Denmark ApS",
+    "evidence": "https://filmz.dk/",
+    "areas": [],
+    "url": "https://filmz.dk/",
+    "checked": "2026-12-30",
+    "reason": "Artikellinks fra udgiverens offentlige RSS-feed."
+  },
+  {
+    "id": "alt-om-kendte",
+    "name": "Alt om kendte",
+    "type": "special",
+    "publisher": "Media Group Denmark ApS",
+    "evidence": "https://altomkendte.dk/",
+    "areas": [],
+    "url": "https://altomkendte.dk/",
+    "checked": "2026-12-30",
+    "reason": "Artikellinks fra udgiverens offentlige RSS-feed."
+  },
+  {
+    "id": "trend-dk",
+    "name": "Trend.dk",
+    "type": "special",
+    "publisher": "Media Group Denmark ApS",
+    "evidence": "https://trend.dk/",
+    "areas": [],
+    "url": "https://trend.dk/",
+    "checked": "2026-12-30",
+    "reason": "Artikellinks fra udgiverens offentlige RSS-feed."
+  },
+  {
+    "id": "minbysyddjurs-dk",
+    "name": "MinBySyddjurs.dk",
+    "publisher": "MBDK Holding ApS",
+    "type": "local",
+    "areas": [
+      "0706"
+    ],
+    "url": "https://minbysyddjurs.dk/",
+    "checked": "2026-12-30",
+    "evidence": "https://minbysyddjurs.dk/robots.txt",
+    "reason": "Daterede artikellinks fra udgiverens offentlige nyhedsindeks."
+  },
+  {
+    "id": "kunthy",
+    "publisher": "KunMedierne",
+    "name": "KunThy",
+    "type": "local",
+    "areas": [
+      "0787"
+    ],
+    "url": "https://kunmedierne.dk/thy/",
+    "evidence": "https://kunmedierne.dk/thy/om-os/",
+    "checked": "2026-12-30",
+    "reason": "Artikellinks med kildeangivelse. Adgang kan kræve abonnement."
   }
 ]

@@ -6,7 +6,10 @@ type SourceFeed = {
   url: string
   rights: { display: boolean; links: boolean; storageHours: number; machine: boolean }
 }
+export type DatedLink = { url: string; publishedAt: string; title?: string; author?: string }
 export type Media = {
+  linkFeed?: string
+  recent?: DatedLink[]
   id: string
   name: string
   type: string
@@ -39,6 +42,7 @@ export type Story = {
   until?: string
 }
 export type Feed = {
+  mode?: 'links'
   sourceId: string
   url: string
   status: 'ok' | 'cached' | 'error' | 'blocked'
@@ -214,6 +218,14 @@ function validMedia(m: Media) {
     safeUrl(m.url) &&
     safeUrl(m.evidence) &&
     validCodes(m.areas) &&
+    (m.linkFeed === undefined
+      ? m.recent === undefined
+      : !m.feeds && safeUrl(m.linkFeed) && new URL(m.linkFeed).origin === new URL(m.url).origin &&
+        Array.isArray(m.recent) && m.recent.length <= 3 &&
+        m.recent.every((item) => item && validDate(item.publishedAt) && safeUrl(item.url) &&
+          new URL(item.url).origin === new URL(m.url).origin && new URL(item.url).pathname.length > 1 &&
+          !new URL(item.url).search && !new URL(item.url).hash && item.url !== m.linkFeed &&
+          Object.keys(item).every(k => k === 'url' || k === 'publishedAt'))) &&
     (m.feeds === undefined ||
       (Array.isArray(m.feeds) &&
         m.feeds.every(
@@ -266,6 +278,13 @@ export async function getEdition(manifest: Manifest, signal?: AbortSignal): Prom
     throw Error('Inkonsekvent udgave')
   const byId = new Map(media.map((m) => [m.id, m]))
   const reports = new Map(manifest.feeds.map((feed) => [feed.url, feed]))
+  for (const m of media) {
+    if (!m.linkFeed) continue
+    const f = reports.get(m.linkFeed)
+    if (!f || f.sourceId !== m.id || f.mode !== 'links' || f.count !== m.recent?.length ||
+        m.recent.some(link => !f.lastSuccessAt || Date.parse(link.publishedAt) > Date.parse(f.lastSuccessAt)))
+      throw Error('Inkonsekvent medieindeks')
+  }
   const validLink = (link: Link) => {
     const m = link && byId.get(link.sourceId)
     const source = m && matchingFeed(m, link)
@@ -340,8 +359,40 @@ function usableFeed(m: Media, source: SourceFeed, manifest: Manifest, now: numbe
 export function canDisplay(m: Media, manifest: Manifest, now: number) {
   return !!m.feeds?.some((feed) => usableFeed(m, feed, manifest, now))
 }
-export function activeMedia(m: Media, manifest: Manifest) {
-  const now = Date.now()
+export function datedLinks(m: Media, manifest: Manifest, now: number, onlyHealthy = false) {
+  if (!m.linkFeed || !m.recent?.length) return []
+  const f = manifest.feeds.find(row => row.mode === 'links' && row.sourceId === m.id && row.url === m.linkFeed)
+  if (!f || (f.status !== 'ok' && (onlyHealthy || f.status !== 'cached')) ||
+      !validDate(f.lastSuccessAt) || !validDate(f.expiresAt)) return []
+  const last = Date.parse(f.lastSuccessAt)
+  if (last > now + 120000 || now >= Math.min(last + 6 * 3600000, Date.parse(f.expiresAt))) return []
+  return m.recent.filter(item => Date.parse(item.publishedAt) <= now && Date.parse(item.publishedAt) > now - 30 * day)
+}
+
+export function pressIndex(edition: Edition, now: number, hidden: string[] = []) {
+  const full = new Map<string, DatedLink[]>()
+  const byId = new Map(edition.media.map(m => [m.id, m]))
+  for (const story of edition.stories) for (const link of story.links) {
+    const m = byId.get(link.sourceId)
+    if (!m || m.type === 'authority' || !validDate(link.expiresAt) || Date.parse(link.expiresAt) <= now ||
+        Date.parse(link.publishedAt) > now || Date.parse(link.publishedAt) <= now - 30 * day) continue
+    const grant = matchingFeed(m, link)
+    if (!grant || !usableFeed(m, grant, edition.manifest, now)) continue
+    const rows = full.get(m.id) || []
+    rows.push(link)
+    full.set(m.id, rows)
+  }
+  return edition.media.filter(m => !hidden.includes(m.id)).map(m => ({
+    m, items: (full.get(m.id) || datedLinks(m, edition.manifest, now))
+      .sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0,3),
+    cached: edition.manifest.feeds.some(f => f.sourceId === m.id && f.status === 'cached'),
+  })).filter(group => group.items.length > 0)
+    .sort((a,b) => Date.parse(b.items[0].publishedAt) - Date.parse(a.items[0].publishedAt) ||
+      a.m.name.localeCompare(b.m.name, 'da'))
+}
+
+export function activeMedia(m: Media, manifest: Manifest, now = Date.now()) {
+  if (m.linkFeed) return datedLinks(m, manifest, now, true).length > 0
   return canDisplay(m, manifest, now) && !!m.feeds?.some((feed) => usableFeed(m, feed, manifest, now, true))
 }
 export function localMedia(m: Media) {

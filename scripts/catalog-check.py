@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from atlas import permitted
+import atlas_links
 from atlas_health import MARKERS
 
 BASE = Path(__file__).resolve().parents[1]
@@ -62,7 +63,11 @@ def check(media, areas):
             if outlet["type"] == "local":
                 enabled.update(codes)
     require(catalog == areas, f"Missing local titles in {sorted(areas - catalog)}")
+    atlas_links.validate(media)
+    links = [m for m in media if m["id"] in atlas_links.SOURCES]
     return {
+        "linkIndexes": len(links),
+        "localLinkIndexes": sum(m["type"]=="local" for m in links),
         "titlesAndEditions": dict(sorted(Counter(m["type"] for m in media).items())),
         "registered": len(media),
         "enabledTitles": len(enabled_titles),
