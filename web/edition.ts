@@ -393,8 +393,14 @@ export const savedStory = (b: NewsArticle): Story => ({
   publishedAt: b.publishedAt,
   firstSeenAt: b.publishedAt,
 })
+const danishDay = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Europe/Copenhagen',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
 export type Selection = {
-  days: number
+  days: number | 'hearings'
   since: string | null
   kind: string
   unread: boolean
@@ -427,19 +433,24 @@ export function filterStories(edition: Edition, f: Selection) {
       .map((m) => [m.id, m]),
   )
   const since = f.since ? Date.parse(f.since) : null
+  // Plandata provides a calendar date, with no hour. Include the last Danish day.
+  const hearingDay = f.days === 'hearings' ? danishDay.format(f.now) : null
+  const cutoff = typeof f.days === 'number' && f.days > 0 ? f.now - f.days * day : null
   const result: Story[] = []
   for (const s of edition.stories) {
     if (hidden.has(s.id) || (f.unread && read.has(s.id))) continue
+    if (hearingDay && (!s.until || !validDay(s.until) || s.until < hearingDay)) continue
     // A second source may add a link, but must never restart the "since" clock.
     if (!f.days && since !== null && Date.parse(s.firstSeenAt) <= since) continue
     const links = s.links.filter((link) => {
+      if (hearingDay && link.sourceId !== 'plandata') return false
       const m = byId.get(link.sourceId)
       if (!m || !validDate(link.expiresAt) || Date.parse(link.expiresAt) <= f.now) return false
       const feed = matchingFeed(m, link)
       if (!feed || !usableFeed(m, feed, edition.manifest, f.now)) return false
       const published = Date.parse(link.publishedAt)
-      if (published > f.now || (f.days && published < f.now - f.days * day)) return false
-      if(!term&&!blockedWords.length)return true
+      if (published > f.now || (cutoff !== null && published < cutoff)) return false
+      if (!term && !blockedWords.length) return true
       const haystack = norm(link.title + ' ' + m.name)
       return (!term || haystack.includes(term)) && !blockedWords.some((word) => haystack.includes(word))
     })
@@ -450,7 +461,10 @@ export function filterStories(edition: Edition, f: Selection) {
     const topic = category(item, byId.get(links[0].sourceId))
     if ((!f.topic || topic === f.topic) && pref.topics.includes(topic)) result.push(item)
   }
-  return result.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+  return result.sort((a, b) => {
+    if (hearingDay && a.until && b.until && a.until !== b.until) return a.until < b.until ? -1 : 1
+    return Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
+  })
 }
 export function counts(stories: Story[]) {
   const counts: Record<string, number> = {}

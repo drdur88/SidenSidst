@@ -6,6 +6,8 @@ På GitHub Pages kan du søge efter en kommune, følge den og finde nye historie
 
 **Start med [driftsvejledningen](docs/operations.md)** for den nuværende Pages-udgave. Den tidligere beta nedenfor beskriver den oprindelige Site, dens nyhedsfeed, datalager og formularer. Beskrivelser af togbilledet, det tidligere kildeudvalg og den tidligere forside gælder kun denne version.
 
+[Åbne høringer](https://drdur88.github.io/SidenSidst/?vis=hoeringer) sorteres efter nærmeste frist i dansk tid. Del en bestemt kommune med fx [Tårnby](https://drdur88.github.io/SidenSidst/?kommune=0185&vis=hoeringer). Ved forsinket opdatering kan udløbne medier være skjult, selv om lokalplaner stadig er tilgængelige.
+
 ## Original Site · beta 0.4
 
 Siden sidst is Danish news that remembers and follows up. Readers follow concrete questions, retain their own position in each case, and return to documented developments instead of an endless sequence of disconnected headlines. Pages shares the original case interface and uses a separate map frontend. A Sites-hosted Cloudflare Worker stores the shared case history, source evidence, review records, email waitlist and feedback in D1.
@@ -111,7 +113,7 @@ python3 scripts/check-cases.py
 npm run build:pages
 ```
 
-The static build is written to `dist-pages/`. It requires no API keys. `VITE_API_ORIGIN` is a public service URL; it defaults to `https://siden-sidst-beta.doriansorian.chatgpt.site`.
+The static build is written to `dist-pages/`. It requires no API keys. Pages reads its local case archive. The existing Beta service is used only when readers explicitly refresh from Beta or submit forms.
 
 For a local frontend preview:
 

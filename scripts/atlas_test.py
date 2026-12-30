@@ -229,5 +229,47 @@ class Tests(unittest.TestCase):
                     assemble([OUTLET], MUNICIPALITIES, {}, NOW, valid, after)
 
 
+    def test_11_wfs_backoff_and_recovery(self):
+        source = next(m for m in MEDIA if m["id"] == "plandata")
+        feed = next(f for f in source["feeds"] if f["url"].endswith("_forslag"))
+
+        def good(url, headers):
+            props = dict(status="F", datostart=20261223, datoslut=20270110, planid=9,
+                         plannavn="Testplan", doklink="https://dokument.plandata.dk/20_9_123.pdf", komnr=185)
+            return json.dumps(dict(type="FeatureCollection", features=[dict(properties=props)])), {}
+
+        def timeout(url, headers):
+            raise TimeoutError()
+
+        def early(url, headers):
+            self.fail("WFS requested before nextAt")
+
+        def check(state, minutes, fetcher):
+            return check_one("plandata", feed, state, PLACES, NOW + timedelta(minutes=minutes), fetcher)
+
+        first, report, rows = check({}, 0, good)
+        self.assertEqual(report["nextAt"], iso(NOW + timedelta(minutes=180)))
+        failed, report, cached = check(first, 180, timeout)
+        self.assertEqual((report["status"], cached), ("cached", rows))
+        self.assertEqual(report["nextAt"], iso(NOW + timedelta(minutes=195)))
+        # The previous release would have waited 180 minutes even for a timeout.
+        legacy = dict(failed, nextAt=iso(NOW + timedelta(minutes=360)))
+        check(legacy, 194, early)
+        second, report, _ = check(legacy, 195, timeout)
+        self.assertEqual(report["nextAt"], iso(NOW + timedelta(minutes=225)))
+        third, report, _ = check(second, 225, timeout)
+        self.assertEqual(report["nextAt"], iso(NOW + timedelta(minutes=285)))
+        _, report, fresh = check(third, 285, good)
+        self.assertEqual((report["status"], report["failures"]), ("ok", 0))
+        self.assertEqual(report["nextAt"], iso(NOW + timedelta(minutes=465)))
+        self.assertEqual(fresh[0]["firstSeenAt"], rows[0]["firstSeenAt"])
+        limited, report, _ = check(first, 180, fail)
+        self.assertEqual(report["nextAt"], iso(NOW + timedelta(minutes=220)))
+        check(limited, 219, early)
+        self.assertEqual(check(limited, 220, good)[1]["status"], "ok")
+        _, rss_report, _ = check_one(OUTLET["id"], FEED, {}, PLACES, NOW, timeout)
+        self.assertEqual(rss_report["nextAt"], iso(NOW + timedelta(minutes=FEED["intervalMinutes"])))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

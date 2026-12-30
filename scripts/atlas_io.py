@@ -96,9 +96,11 @@ def fetch(url, validators=None, previous=False, terms=False):
             headers[name] = val
     opener = urllib.request.build_opener(NoRedirect())
     limit = MAX_SNAPSHOT if previous else MAX_BODY
+    # WFS can spend longer than the small RSS feeds building the filtered result.
+    plan_service = urlsplit(url).netloc == "geoserver.plandata.dk"
     started = time.monotonic()
     try:
-        with opener.open(urllib.request.Request(url, headers=headers), timeout=12) as res:
+        with opener.open(urllib.request.Request(url, headers=headers), timeout=25 if plan_service else 12) as res:
             if res.status != 200 or int(res.getheader("Content-Length", "0")) > limit:
                 raise ValueError("size or status")
             body = bytearray()
@@ -106,7 +108,7 @@ def fetch(url, validators=None, previous=False, terms=False):
                 chunk = res.read1(65536)
                 if not chunk:
                     break
-                if time.monotonic() - started > 20:
+                if time.monotonic() - started > (35 if plan_service else 20):
                     raise TimeoutError("feed deadline")
                 body.extend(chunk)
             if not body or len(body) > limit:

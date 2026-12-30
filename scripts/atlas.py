@@ -87,6 +87,13 @@ def clean_rows(rows, host, now, places):
     return cleaned
 
 
+def retry_delay(feed, host, failures):
+    # WFS snapshots are normally three hours apart. A failed transfer should
+    # retry sooner, then back off separately for each map layer.
+    minutes = 15 if host == "geoserver.plandata.dk" else feed["intervalMinutes"]
+    return min(86400, minutes * 60 * 2 ** min(8, failures - 1))
+
+
 def old_result(state, feed, host, now, places):
     """Rebuild from a fixed whitelist. Discard cached rows immediately on any rights change."""
     try:
@@ -98,6 +105,9 @@ def old_result(state, feed, host, now, places):
         if checked > now or previous and previous > checked:
             return {}
         fail = min(100, max(0, int(state["failures"])))
+        # Migrate old WFS timeouts without shortening an HTTP Retry-After.
+        if host == "geoserver.plandata.dk" and fail and state["issue"] == "timeout":
+            due = min(due, checked + timedelta(seconds=retry_delay(feed, host, fail)))
         validators = {k: v for k, v in state["validators"].items()
                       if k in ("ETag", "Last-Modified") and isinstance(v, str) and re.fullmatch(r"[ -~]{1,256}", v)}
         counts = [n for n in state["counts"] if type(n) is int and 0 <= n < 100000][-30:]
@@ -151,7 +161,7 @@ def check_one(sid, feed, old, places, now, download):
             current["failures"] = min(current["failures"] + 1, 100)
             current["issue"] = ("http" if isinstance(exc, RetryLater) else
                                 "timeout" if isinstance(exc, OSError) else "data")
-            seconds = max(min(86400, seconds * 2 ** min(8, current["failures"] - 1)),
+            seconds = max(retry_delay(feed, host, current["failures"]),
                           exc.delay if isinstance(exc, RetryLater) else 0)
             print("Isolated feed:", sid, current["issue"])
         current.update(checkedAt=iso(now), nextAt=iso(now + timedelta(seconds=seconds)),

@@ -3,7 +3,7 @@
 Run after a Pages build: python scripts/qa-browser.py
 Requires Playwright for Python plus Chromium. Optional environment variables:
 QA_URL points to an existing Pages deployment. Otherwise serve dist-pages locally.
-QA_CASES points to a public GET /api/cases response for fully offline runs.
+The case catalog is served directly from the Pages build. External requests fail the test.
 QA_CHROMIUM overrides the browser executable, QA_AXE loads an optional local
 axe.min.js. QA_STRICT_AXE=1 fails on any automated WCAG AA finding.
 No subscribers are created. Only GET and HEAD requests are allowed.
@@ -24,7 +24,6 @@ from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = os.getenv('QA_CASES')
 ONLINE = os.getenv('QA_URL')
 AXE = os.getenv('QA_AXE')
 TIMEOUT = int(os.getenv('QA_TIMEOUT', '20000' if ONLINE else '7000'))
@@ -70,10 +69,8 @@ def page(browser, url, width, height):
         if req.method not in ('GET', 'HEAD'):
             errors.append('Blocked unexpected ' + req.method)
             return route.abort()
-        if urlsplit(req.url).path.endswith('/api/cases') and CASES:
-            return route.fulfill(path=CASES, content_type='application/json',
-                                 headers={'Access-Control-Allow-Origin': '*'})
-        if not ONLINE and not req.url.startswith(url):
+        if not req.url.startswith(url):
+            errors.append('Unexpected external request')
             return route.abort()
         return route.continue_()
     p.route('**/*', network)
@@ -195,6 +192,17 @@ def filters(p):
         assert bool(p.locator('.map-bubble').count()) == bool(mapped)
         totals.append(total)
     assert totals == sorted(totals)
+    button(p, 'Åbne høringer').click()
+    expect(p.locator('.headline h1')).to_have_text('Åbne høringer')
+    assert parse_qs(urlsplit(p.url).query) == {'vis': ['hoeringer']}
+    count = amount('span')
+    assert p.locator('time.hearing-date').count() == min(count, 9)
+    dates = p.locator('time.hearing-date').evaluate_all("els => els.map(el => el.dateTime)")
+    assert dates == sorted(dates)
+    check_axe(p, 'hearings')
+    button(p, '30 dage').click()
+    assert 'vis' not in parse_qs(urlsplit(p.url).query)
+    print('PASS hearings, sorted deadlines and share URL', count, flush=True)
     p.locator('.filters').click()
     p.locator('dialog .fields select').first.select_option('press')
     p.locator('dialog .primary').click()
@@ -248,11 +256,9 @@ def bookmarks(p):
 
 
 def cases(p):
-    if not (CASES or ONLINE):
-        print('SKIP cases: set QA_CASES for offline coverage')
-        return
     p.locator('.mast nav').get_by_role('button', name=re.compile('^Mine sager')).click()
     p.locator('.c-read-case').first.wait_for()
+    expect(button(p, 'Hent fra Siden sidst Beta').first).to_be_visible()
     check_axe(p, 'cases')
     p.locator('.c-read-case').first.click()
     panel = p.locator('.c-case-detail')

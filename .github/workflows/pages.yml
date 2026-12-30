@@ -24,6 +24,7 @@ jobs:
       pages: read
     outputs:
       publish: ${{ steps.decision.outputs.publish }}
+      artifact: ${{ steps.decision.outputs.artifact }}
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -44,6 +45,8 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" != schedule ] || [ "$CHANGED" = true ]; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
+            # GitHub keeps older uploads across retries of the same run.
+            echo "artifact=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
           fi
       - name: Check due milestones without editing cases
         if: steps.decision.outputs.publish == 'true'
@@ -74,7 +77,6 @@ jobs:
           npm run build:pages
           python3 scripts/check-pages.py
         env:
-          VITE_API_ORIGIN: https://siden-sidst-beta.doriansorian.chatgpt.site
           PAGES_BASE_PATH: ${{ vars.PAGES_BASE_PATH }}
       - name: Configure Pages
         if: steps.decision.outputs.publish == 'true'
@@ -83,6 +85,7 @@ jobs:
         if: steps.decision.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
+          name: ${{ steps.decision.outputs.artifact }}
           path: dist-pages
           retention-days: 1
 
@@ -101,3 +104,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact }}

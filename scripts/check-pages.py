@@ -12,6 +12,8 @@ assert len(edition['regions']) == 98 and edition['count'] > 0
 assert all((root / 'atlas' / (key + '.json')).exists() for key in edition['regions'])
 assert (root / 'index.html').is_file() and (root / 'dk.json').is_file()
 assert (root / 'atlas/case-checks.json').is_file()
+cases = json.loads((root / 'atlas/cases.json').read_text())
+assert cases['storage'] == 'catalog' and len(cases['cases']) > 0
 assert (root / 'atlas/health.json').is_file()
 # Only inject the validated version key and ISO time, never publisher text.
 assert re.fullmatch('[a-f0-9]{24}', edition['version'])

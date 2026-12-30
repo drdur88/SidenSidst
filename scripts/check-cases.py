@@ -1,5 +1,6 @@
-"""Read-only, daily availability check for passed milestones. No D1/editor writes."""
+"""Publish the reviewed catalog and check due evidence without accessing readers or the live database."""
 import json
+from atlas import digest
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -8,8 +9,12 @@ from atlas_io import COPENHAGEN, NoRedirect, SITE, iso
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public/atlas/case-checks.json'
-API = 'https://siden-sidst-beta.doriansorian.chatgpt.site/api/cases'
 SOURCES = json.loads((ROOT / 'data/case-links.json').read_text())
+
+
+# A review reminder from the previously published Pages case-checks.json on 2026-12-30.
+# Keep it separate from the archive and never infer an editorial outcome from it.
+PRIOR_REMINDERS = {'hera-dimorphos': '2026-11-25'}
 
 
 def read(url):
@@ -32,25 +37,37 @@ def check(url):
 def main():
     now = datetime.now(timezone.utc)
     today = now.astimezone(COPENHAGEN).date().isoformat()
-    result = dict(day=today, checkedAt=iso(now), status='unavailable', pending=[])
+    # Only the version-controlled JSON literal is published, never browser inputs
+    # or unreviewed output from the editorial service. Reject nonliteral changes.
+    source = (ROOT / 'app/lib/case-catalog.ts').read_text(encoding='utf-8')
+    literal = source.split('export const CASE_CATALOG: TrackedCase[] = ', 1)[1]
+    cases = json.loads(literal.strip().removesuffix(';'))
+    if not cases or len({c['id'] for c in cases}) != len(cases):
+        raise ValueError("Invalid reviewed case catalog")
+    snapshot = dict(cases=cases, storage='catalog', generatedAt=iso(now), monitoring=dict(
+        state='manual', label='Sagerne er fra det redaktionelle arkiv. Se den seneste kildekontrol i hver sag.'))
+    OUT.parent.mkdir(exist_ok=True, parents=True)
+    (OUT.parent / 'cases.json').write_text(json.dumps(snapshot, ensure_ascii=False) + '\n', encoding='utf-8')
+    version = digest([cases, SOURCES, PRIOR_REMINDERS])
+    result = dict(day=today, version=version, checkedAt=iso(now), status='unavailable', pending=[])
     try:
         previous = read(SITE + 'atlas/case-checks.json')
-        if (previous.get('day') == today and previous.get('status') == 'checked'
+        if (previous.get('version') == version and previous.get('day') == today and previous.get('status') == 'checked'
             and all(i.get('id') in SOURCES for i in previous.get('pending', []))):
             fields = ('id', 'due', 'reachable', 'total')
             rows = [{key:r[key] for key in fields} for r in previous['pending']]
             if all(isinstance(r['reachable'], int) and isinstance(r['total'], int)
                    and datetime.strptime(r['due'], '%Y-%m-%d') for r in rows):
-                OUT.write_text(json.dumps(dict(day=today, checkedAt=iso(datetime.fromisoformat(previous['checkedAt'])),
+                OUT.write_text(json.dumps(dict(day=today, version=version, checkedAt=iso(datetime.fromisoformat(previous['checkedAt'])),
                                                status='checked', pending=rows))+'\n')
                 return
     except Exception:
         pass
     try:
-        for case in read(API)['cases']:
+        for case in cases:
             latest=case['updates'][-1]['snapshot']
-            due=latest['nextStep']['expectedAt']
             key=case['id']
+            due=latest['nextStep']['expectedAt'] or PRIOR_REMINDERS.get(key)
             if not due or latest['status']=='resolved' or due>=today or key not in SOURCES:
                 continue
             datetime.strptime(due, '%Y-%m-%d')

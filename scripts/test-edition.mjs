@@ -216,6 +216,45 @@ test('cached links can remain temporarily visible while active coverage stops', 
     Date.now = old
   }
 })
+test('open hearings include older plans, in deadline order, until Danish midnight', async () => {
+  const m = { ...source(0), id: 'plandata', type: 'authority' }
+  const feed = m.feeds[0]
+  feed.url = 'https://geoserver.plandata.dk/geoserver/wfs?typeNames=pdk:theme_pdk_lokalplan_forslag'
+  feed.rights.storageHours = 24
+  const expiresAt = stamp(24 * 60)
+  const hearing = (id, age, until) => {
+    const publishedAt = stamp(-age * 24 * 60)
+    const item = {
+      ...link(0),
+      sourceId: m.id,
+      url: 'https://dokument.plandata.dk/20_' + id + '_1.pdf',
+      feedUrl: feed.url,
+      publishedAt,
+      expiresAt,
+    }
+    return { id, title: item.title, firstSeenAt: publishedAt, publishedAt, places: ['0185'], links: [item], until }
+  }
+  const stories = [
+    hearing('1', 1, '2027-01-03'),
+    hearing('2', 75, '2026-12-29'),
+    hearing('3', 10, '2026-12-28'),
+    hearing('4', 10, undefined),
+    hearing('5', -1, '2027-01-05'),
+  ]
+  const manifest = edition().manifest
+  manifest.feeds = [{ ...manifest.feeds[0], url: feed.url, sourceId: m.id, expiresAt, count: stories.length }]
+  manifest.count = stories.length
+  const e = await load({ media: [m], stories, manifest })
+  const hearings = (options = {}) => select(e, { days: 'hearings', since: stamp(-1), ...options })
+  assert.deepEqual(hearings().map((s) => s.id), ['2', '1'])
+  assert.equal(api.counts(hearings())['0185'], 2)
+  assert.equal(select(e, { days: 30 }).some((s) => s.id === '2'), false)
+  assert.equal(hearings({ now: Date.parse('2026-12-29T22:59:59Z') }).length, 2)
+  assert.equal(hearings({ now: Date.parse('2026-12-29T23:00:00Z') }).length, 1)
+  assert.equal(hearings({ now: Date.parse(expiresAt) }).length, 0)
+  assert.equal(hearings({ kind: 'press' }).length, 0)
+  assert.equal(hearings({ profile: api.normalizeReader({ preferences: { hiddenSources: [m.id] } }) }).length, 0)
+})
 test('delays, missing successes, bad dates and clock skew are visible', () => {
   const m = edition().manifest
   assert.equal(api.stale(m, now), false)

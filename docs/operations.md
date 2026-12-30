@@ -37,7 +37,17 @@ GITHUB_REPOSITORY=drdur88/SidenSidst npm run build:pages
 python3 scripts/check-pages.py
 ```
 
-Til browserprøven bruges Playwright for Python og Chromium. Sæt evt. `QA_CHROMIUM` til et lokalt program og `QA_AXE` til en lokal axe-core-fil samt `QA_STRICT_AXE=1`. Ved lokal test kan `QA_CASES` pege på en gemt kopi af det offentlige svar fra GET /api/cases. Kør `python3 scripts/qa-browser.py`. Med `QA_URL=https://drdur88.github.io/SidenSidst/` testes en offentlig udgave. Der må kun læses under testen. Sammenlign 320, 390, 768 og 1440 px, tastatur og berøring, Kastrup/Tårnby, Hvidovre, Aarhus og Bornholm. Tjek også tomme steder, filtrering, gamle sagslinks, rettelser og eksport/import. Undlad at oprette tilmeldinger eller sende feedback.
+Til browserprøven bruges Playwright for Python og Chromium. Sæt evt. `QA_CHROMIUM` til et lokalt program og `QA_AXE` til en lokal axe-core-fil samt `QA_STRICT_AXE=1`. Sagsarkivet hentes fra samme Pages-udgave. Browserprøven stopper eksterne forespørgsler og afviser indsendelser. Kør `python3 scripts/qa-browser.py`. Med `QA_URL=https://drdur88.github.io/SidenSidst/` testes en offentlig udgave. Der må kun læses under testen. Sammenlign 320, 390, 768 og 1440 px, tastatur og berøring, Kastrup/Tårnby, Hvidovre, Aarhus og Bornholm. Tjek også tomme steder, filtrering, gamle sagslinks, rettelser og eksport/import. Undlad at oprette tilmeldinger eller sende feedback.
+
+## Privatliv og sager
+
+Den almindelige Pages-visning henter kun filer fra Pages, også når en læser allerede følger sager. Ved bygning læser `scripts/check-cases.py` det redaktionelle katalog fra repoet og skriver `atlas/cases.json`. Udgivelsestidspunktet ændrer ingen kildedatoer. De daglige linkkontroller anvender et versionsmærke for katalog, påmindelser og kildeliste. Datoen 25. november for Hera stammer fra den tidligere offentlige driftsrapport. Den opretholder alene en påmindelse om kildetjek.
+
+På siden Mine sager kan læseren aktivt vælge en enkelt opdatering fra Siden sidst Beta. Den anmodning sker uden cookies og uden personlige læsevalg. Den lokale udgave kan være ældre end beta-arkivet. Venteliste, afmelding og feedback kræver, at læseren selv indsender formularen. Den oprindelige Site og dens database opdateres ikke af denne udgivelse.
+
+## Ved ny kørsel af et build
+
+Brug **Run workflow** fra den aktuelle main. GitHub bevarer tidligere pakker, hvis man gentager et build i samme kørsel. Hvert build giver derfor sin Pages-pakke et navn med både kørselsnummer og forsøgsnummer. Deploy læser navnet fra buildets output, også hvis kun deploy genstartes. En kørsel fra før ændringen kan have to pakker med samme navn. Start i så fald en ny kørsel på den nyeste main.
 
 ## Fejl og gendannelse
 

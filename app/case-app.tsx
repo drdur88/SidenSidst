@@ -105,20 +105,41 @@ export default function CaseApp({ basePath, apiOrigin, onNewsFeed, embedded = fa
   useEffect(() => { if (ready) try { localStorage.setItem(CASE_READER_KEY, JSON.stringify(reader)); } catch { setStorageBlocked(true); } }, [ready, reader]);
   useEffect(() => { if (!toast) return; const timer = setTimeout(() => setToast(""), 5500); return () => clearTimeout(timer); }, [toast]);
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (requestedByReader = false) => {
     request.current?.abort(); const controller = new AbortController(); request.current = controller;
     setRefreshing(true); setError("");
     try {
-      const response = await fetch(`${api}/api/cases`, { credentials: "omit", signal: controller.signal });
+      const local = embedded && !requestedByReader;
+      const response = await fetch(local ? assets + "atlas/cases.json" : `${api}/api/cases`, {
+        credentials: "omit", signal: controller.signal, referrerPolicy: "no-referrer",
+        mode: local ? "same-origin" : "cors", redirect: "error"
+      });
       if (!response.ok) throw new Error("Sagsoversigten kunne ikke opdateres lige nu.");
       const parsed = parseCasesResponse(await response.json());
       if (!parsed) throw new Error("Sagsoversigten kunne ikke læses. Prøv igen om lidt.");
+      // A newer manually retrieved revision must never be replaced by an older local copy.
+      if (local) {
+        try {
+          const raw = localStorage.getItem(CASE_CACHE_KEY);
+          const saved = raw && raw.length < 4_000_000 ? parseCasesResponse(JSON.parse(raw)) : null;
+          if (saved && saved.cases.some(item => {
+            const next = parsed.cases.find(entry => entry.id === item.id);
+            return !next || latestCaseUpdate(next).revision < latestCaseUpdate(item).revision;
+          })) {
+            setData(saved); setFromCache(true); return;
+          }
+        } catch { /* The local catalog still works with storage disabled. */ }
+      }
       setData(parsed); setFromCache(false);
       try { localStorage.setItem(CASE_CACHE_KEY, JSON.stringify(parsed)); } catch {}
     } catch (failure) { if (!controller.signal.aborted) { setError(failure instanceof Error ? failure.message : "Forbindelsen blev afbrudt."); setFromCache(true); } }
     finally { if (!controller.signal.aborted) { setLoading(false); setRefreshing(false); } }
-  }, [api]);
-  useEffect(() => { void refresh(); const interval = setInterval(() => { if (document.visibilityState === "visible") void refresh(); }, 10 * 60 * 1000); return () => { request.current?.abort(); clearInterval(interval); }; }, [refresh]);
+  }, [api, assets, embedded]);
+  useEffect(() => {
+    void refresh();
+    if (embedded) return () => request.current?.abort();
+    const interval = setInterval(() => { if (document.visibilityState === "visible") void refresh(); }, 10 * 60 * 1000); return () => { request.current?.abort(); clearInterval(interval); };
+  }, [refresh, embedded]);
 
   const shown = useCallback((item: TrackedCase, revision: number) => setReader(previous => markCaseShown(previous, item, revision)), []);
   function openCase(item: TrackedCase) {
@@ -245,9 +266,9 @@ export default function CaseApp({ basePath, apiOrigin, onNewsFeed, embedded = fa
         </>}</div>
       </section>}
 
-      <section id="sager" className="c-cases-section"><div className="c-section-heading"><div><span className="c-eyebrow">{view === "discover" ? "FRA DIN BY TIL RESTEN AF VERDEN" : view === "mine" ? "DET, DU HAR VALGT AT FØLGE" : "VI FORTSÆTTER, HVOR DU SLAP"}</span><h2>{view === "discover" ? "Hvilket spørgsmål vil du følge?" : view === "mine" ? "Mine sager." : "Dit overblik siden sidst."}</h2><p>{view === "discover" ? "Virkelige sager. Dokumenterede forløb. Vælg dem, du vil have fortsættelsen på." : view === "mine" ? "Prioritér, sæt på pause og find tilbage til hele forløbet." : "Nye udviklinger og sager, du endnu ikke har gennemgået."}</p></div><button className="c-refresh" onClick={() => void refresh()} disabled={refreshing}><RefreshCw size={14} className={refreshing ? "c-spinning" : ""}/>{refreshing ? "Henter…" : "Opdatér overblik"}</button></div>
+      <section id="sager" className="c-cases-section"><div className="c-section-heading"><div><span className="c-eyebrow">{view === "discover" ? "FRA DIN BY TIL RESTEN AF VERDEN" : view === "mine" ? "DET, DU HAR VALGT AT FØLGE" : "VI FORTSÆTTER, HVOR DU SLAP"}</span><h2>{view === "discover" ? "Hvilket spørgsmål vil du følge?" : view === "mine" ? "Mine sager." : "Dit overblik siden sidst."}</h2><p>{view === "discover" ? "Virkelige sager. Dokumenterede forløb. Vælg dem, du vil have fortsættelsen på." : view === "mine" ? "Prioritér, sæt på pause og find tilbage til hele forløbet." : "Nye udviklinger og sager, du endnu ikke har gennemgået."}</p></div><button className="c-refresh" onClick={() => void refresh(embedded)} disabled={refreshing}><RefreshCw size={14} className={refreshing ? "c-spinning" : ""}/>{refreshing ? "Henter…" : embedded ? "Hent fra Siden sidst Beta" : "Opdatér overblik"}</button></div>
 
-        {(error || storageBlocked || fromCache || data?.storage === "catalog" || missingLink) && <div className="c-notices" role="status">{error && <p><Info size={16}/><span>{error} {data ? "Du ser det senest gemte overblik med de oprindelige datoer." : "Prøv at opdatere igen."}</span></p>}{fromCache && !error && <p><Clock3 size={16}/><span>Et tidligere gemt overblik vises, mens vi henter sagerne.</span></p>}{data?.storage === "catalog" && !fromCache && <p><Info size={16}/><span>Viser det kontrollerede startkatalog. Den løbende historik er ikke tilgængelig lige nu.</span></p>}{storageBlocked && <p><ShieldCheck size={16}/><span>Browseren tillader ikke lokal lagring. Eksportér dine valg for at gemme dem.</span></p>}{missingLink && <p><Info size={16}/><span>Sagen i linket kunne ikke findes i kataloget. Du kan vælge en sag herunder.</span></p>}</div>}
+        {(error || storageBlocked || fromCache || data?.storage === "catalog" || missingLink) && <div className="c-notices" role="status">{error && <p><Info size={16}/><span>{error} {data ? "Du ser det senest gemte overblik med de oprindelige datoer." : "Prøv at opdatere igen."}</span></p>}{fromCache && !error && <p><Clock3 size={16}/><span>{embedded ? "Du ser et tidligere gemt overblik." : "Et tidligere gemt overblik vises, mens vi henter sagerne."}</span></p>}{data?.storage === "catalog" && !fromCache && <p><Info size={16}/><span>{embedded ? "Du ser det lokale arkiv. Vælg “Hent fra Siden sidst Beta” for at bede om nyere sager. Din læsehistorik bliver på enheden." : "Viser det kontrollerede startkatalog. Den løbende historik er ikke tilgængelig lige nu."}</span></p>}{storageBlocked && <p><ShieldCheck size={16}/><span>Browseren tillader ikke lokal lagring. Eksportér dine valg for at gemme dem.</span></p>}{missingLink && <p><Info size={16}/><span>Sagen i linket kunne ikke findes i kataloget. Du kan vælge en sag herunder.</span></p>}</div>}
 
         <div className="c-workspace"><div className="c-cases-main"><div className="c-toolbar"><label className="c-search"><Search size={18}/><input aria-label="Søg i sagerne" placeholder="Hvilken sag er du nysgerrig på?" value={query} onChange={event => setQuery(event.target.value)}/>{query && <button aria-label="Ryd søgning" onClick={() => setQuery("")}><X size={15}/></button>}</label><label className="c-topic-filter"><span className="n-sr">Filtrér efter emne</span><select aria-label="Filtrér efter emne" value={topic} onChange={event => setTopic(event.target.value)}><option value="all">Alle emner</option>{TOPICS.map(entry => <option value={entry.id} key={entry.id}>{entry.label}</option>)}</select></label></div><div className="c-filter-row"><div className="c-segmented" aria-label="Geografisk filter">{[["all", "Alle"], ["local", "Tæt på dig"], ["global", "Ude i verden"]].map(([key, label]) => <button key={key} aria-pressed={scope === key} onClick={() => setScope(key)}>{key === "local" ? <MapPin size={13}/> : key === "global" ? <Globe2 size={13}/> : null}{label}</button>)}</div>{view === "mine" && <label className="c-status-filter"><span className="n-sr">Filtrér mine sager</span><select aria-label="Filtrér mine sager" value={status} onChange={event => setStatus(event.target.value)}><option value="all">Alle statusser</option><option value="active">Aktive</option><option value="paused">På pause</option><option value="resolved">Afklarede</option></select></label>}</div>
           <div className="c-results" aria-live="polite"><span>{loading && !data ? "Henter sagerne…" : `${visible.length} ${visible.length === 1 ? "sag" : "sager"}`}{view === "updates" && !loading ? " at følge op på" : ""}</span><span><ShieldCheck size={12}/> Din hukommelse gemmes på denne enhed</span></div>
@@ -257,7 +278,7 @@ export default function CaseApp({ basePath, apiOrigin, onNewsFeed, embedded = fa
             {caughtUp && <span className="c-complete-note">Du vælger selv, hvornår du vender tilbage.</span>}
             <button className={caughtUp ? "n-text-button c-quiet-action" : "n-button"} disabled={emptyAction === "retry" && refreshing} onClick={() => {
               if (emptyAction === "filters") { setQuery(""); setScope("all"); setTopic("all"); setStatus("all"); }
-              else if (emptyAction === "retry") void refresh();
+              else if (emptyAction === "retry") void refresh(embedded);
               else navigate(emptyAction);
             }}>{emptyAction === "filters" ? "Nulstil filtrene" : emptyAction === "retry" ? refreshing ? "Henter overblik…" : "Prøv igen" : emptyAction === "mine" ? "Mine sager og historik" : "Find din første sag"}{!caughtUp && <ArrowRight size={16}/>}</button>
           </div>}
@@ -317,8 +338,8 @@ export default function CaseApp({ basePath, apiOrigin, onNewsFeed, embedded = fa
         <button className="n-button n-outline" onClick={() => setModal(null)}>Tilbage til mit overblik <ArrowRight size={16}/></button>
       </div>
     </Dialog>
-    <Dialog open={modal === "signup"} title="Følg projektets udvikling" close={() => setModal(null)}><span className="c-eyebrow">PROJEKTETS VENTELISTE</span><h2>Vær med i næste kapitel.</h2><Membership apiOrigin={api} notify={setToast}/></Dialog>
-    <Dialog open={modal === "feedback"} title="Hjælp os med opfølgningen" close={() => setModal(null)}><span className="c-eyebrow">DIT PERSPEKTIV</span><h2>Hvad mangler svar?</h2><Feedback apiOrigin={api} notify={setToast}/></Dialog>
+    <Dialog open={modal === "signup"} title="Følg projektets udvikling" close={() => setModal(null)}><span className="c-eyebrow">PROJEKTETS VENTELISTE</span><h2>Vær med i næste kapitel.</h2>{embedded && <p>Ved tilmelding eller afmelding sendes oplysningerne til Siden sidst Beta på {new URL(api).hostname}.</p>}<Membership apiOrigin={api} notify={setToast}/></Dialog>
+    <Dialog open={modal === "feedback"} title="Hjælp os med opfølgningen" close={() => setModal(null)}><span className="c-eyebrow">DIT PERSPEKTIV</span><h2>Hvad mangler svar?</h2>{embedded && <p>Ved indsendelse går svaret til Siden sidst Beta på {new URL(api).hostname}.</p>}<Feedback apiOrigin={api} notify={setToast}/></Dialog>
     {toast && <div className="c-toast" role="status"><Check size={16}/><span>{toast}</span><button aria-label="Luk besked" onClick={() => setToast("")}><X size={16}/></button></div>}
   </div>;
 }
