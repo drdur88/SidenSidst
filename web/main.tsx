@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import '../app/news.css'
+import './base.css'
 
 import React from 'react'
 import { createRoot } from 'react-dom/client'

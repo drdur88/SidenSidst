@@ -2,8 +2,9 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 
-const source = new URL('../data/dk-2014.geojson', import.meta.url)
+const source = new URL('../data/dk-2026.geojson', import.meta.url)
 const target = new URL('../public/dk.json', import.meta.url)
+const gridTarget = new URL('../web/geography.json', import.meta.url)
 const { features } = JSON.parse(readFileSync(source, 'utf8'))
 const bornholm = '0400'
 
@@ -63,6 +64,33 @@ const island = bounds(shapes.find(s => s.inset).rings.flat())
 const scale = Math.min(536 / main.width, 636 / main.height)
 const round = value => Math.round(value * 100) / 100
 
+// Use common line segments, never a shared corner or mere proximity. The
+// import simplifies adjacent municipalities together, keeping vertices equal.
+const edges = new Map()
+const adjacent = new Map(shapes.map(s => [s.id, new Set()]))
+for (const { id, rings } of shapes) {
+  for (const ring of rings) {
+    for (let i = 1; i < ring.length; i++) {
+      const key = [ring[i - 1].join(','), ring[i].join(',')].sort().join('|')
+      const other = edges.get(key)
+      if (other && other !== id) {
+        adjacent.get(other).add(id)
+        adjacent.get(id).add(other)
+      }
+      edges.set(key, id)
+    }
+  }
+}
+assert.deepEqual([...adjacent.get('0147')], ['0101'], 'Frederiksberg enclave')
+assert(adjacent.get('0185').has('0155'), 'Tårnby and Dragør')
+assert.equal(adjacent.get('0400').size, 0)
+const grid = {
+  scale,
+  main: [280 - scale * main.x, 330 + scale * main.y],
+  island: [583 - scale * island.x, 583 + scale * island.y],
+  borders: Object.fromEntries([...adjacent].map(([id, ids]) => [id, [...ids].sort()])),
+}
+
 const layer = shapes.map(({ id, name, towns, rings, inset, point }) => {
   const origin = inset ? island : main
   function screen([east, north]) {
@@ -97,10 +125,27 @@ for (const [id, name, examples] of [
   assert.equal(municipality.name, name)
   assert(examples.every(alias => municipality.towns.includes(alias)), name)
 }
-const encoded = JSON.stringify(layer) + '\n'
-if (process.argv.includes('--check')) {
-  assert.equal(readFileSync(target, 'utf8') === encoded, true, 'Run node scripts/build-map.mjs')
-} else {
-  writeFileSync(target, encoded)
+for (const [file, value] of [[target, layer], [gridTarget, grid]]) {
+  const encoded = JSON.stringify(value) + '\n'
+  if (process.argv.includes('--check')) {
+    assert.equal(readFileSync(file, 'utf8').replace(/\r\n/g, '\n') === encoded, true, 'Run node scripts/build-map.mjs')
+  } else {
+    writeFileSync(file, encoded)
+  }
 }
+const { locate, neighbors } = await import('../web/geography.ts')
+for (const { properties: { id, anchor: [lon, lat] } } of features) {
+  assert.equal(locate(layer, lat, lon)?.id, id, 'Invalid reverse lookup for ' + id)
+  assert.deepEqual(neighbors(id), grid.borders[id])
+}
+for (const [lat, lon, id] of [
+  [55.6761, 12.5683, '0101'], // København
+  [55.6794, 12.5315, '0147'], // Frederiksberg
+  [55.635, 12.646, '0185'], // Kastrup
+  [55.1, 14.705, '0400'], // Rønne
+  [55.379, 10.434, '0461'], // Odense
+  [56.14, 11.6, undefined], // open water
+  [55.32, 15.186, undefined], // Christiansø
+  [0, 0, undefined],
+]) assert.equal(locate(layer, lat, lon)?.id, id, 'Check position ' + [lat, lon])
 console.log('Verified ' + layer.length + ' municipality paths, codes, anchors and example searches.')

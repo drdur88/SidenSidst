@@ -439,6 +439,7 @@ export function filterStories(edition: Edition, f: Selection) {
       if (!feed || !usableFeed(m, feed, edition.manifest, f.now)) return false
       const published = Date.parse(link.publishedAt)
       if (published > f.now || (f.days && published < f.now - f.days * day)) return false
+      if(!term&&!blockedWords.length)return true
       const haystack = norm(link.title + ' ' + m.name)
       return (!term || haystack.includes(term)) && !blockedWords.some((word) => haystack.includes(word))
     })

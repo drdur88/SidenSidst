@@ -74,5 +74,5 @@ def check(media, areas):
 
 if __name__ == "__main__":
     register = json.loads((BASE / "data/media.json").read_text(encoding="utf-8"))
-    features = json.loads((BASE / "data/dk-2014.geojson").read_text(encoding="utf-8"))["features"]
+    features = json.loads((BASE / "data/dk-2026.geojson").read_text(encoding="utf-8"))["features"]
     print(json.dumps(check(register, {f["properties"]["id"] for f in features}), indent=2))

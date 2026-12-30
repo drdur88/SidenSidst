@@ -251,7 +251,7 @@ def cases(p):
     if not (CASES or ONLINE):
         print('SKIP cases: set QA_CASES for offline coverage')
         return
-    p.locator('.mast nav button').nth(1).click()
+    p.locator('.mast nav').get_by_role('button', name=re.compile('^Mine sager')).click()
     p.locator('.c-read-case').first.wait_for()
     check_axe(p, 'cases')
     p.locator('.c-read-case').first.click()
@@ -330,7 +330,36 @@ def failures(p):
     print('PASS simulated outage, retained edition, stale warning, recovery',flush=True)
 
 
+def atlas_controls(p):
+    p.locator('.layer-switch').click()
+    p.get_by_role('button', name=re.compile('^Fordeling')).click()
+    expect(p.locator('.map-key.layer-heat')).to_be_visible()
+    p.locator('.layer-switch').click()
+    p.get_by_role('button', name=re.compile('^Historier')).click()
+    button(p, 'Udforsk tidslinje').click()
+    button(p, 'Dagen før').click()
+    expect(p.locator('.time-strip output')).to_contain_text('opslag')
+    button(p, 'Alle dage').click()
+    button(p, 'Udforsk tidslinje').click()
+    p.locator('.news-row .article-open').first.click()
+    button(p, 'Følg historie').click()
+    close_dialog(p)
+    button(p, 'Mit Danmark').click()
+    expect(p.locator('.headline h1')).to_have_text('Mit Danmark')
+    expect(p.locator('.news-row').first).to_be_visible()
+    assert len(stored(p, 'ss-tracked')) == 1
+    button(p, 'Danmark').click()
+    choose(p, 'Læsø', 'Læsø', '0825')
+    button(p, 'Hele Danmark').click()
+    print('PASS layers, timeline, followed stories and island selection', flush=True)
+
+
 def mobile(p):
+    assert p.locator('.mast nav').evaluate('(n) => n.getBoundingClientRect().bottom <= innerHeight+1')
+    p.locator('.sheet-handle').tap()
+    expect(p.locator('.ss')).to_have_attribute('data-sheet', 'high')
+    p.locator('.sheet-handle').tap()
+    expect(p.locator('.ss')).to_have_attribute('data-sheet', 'mid')
     button(p,'Vis kort i fuld skærm').tap()
     expect(button(p,'Luk fuld skærm')).to_be_visible()
     choose(p,'2770 Kastrup','Tårnby','0185',touch=True)
@@ -361,6 +390,7 @@ def run():
                 forms(p)
                 cases(p)
                 failures(p)
+                atlas_controls(p)
             if width in (320,390):
                 mobile(p)
             p.close()

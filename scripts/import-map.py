@@ -1,13 +1,12 @@
 """Rebuild the pinned GeoJSON from reviewed local extracts. See docs/map.md."""
 import argparse
-import collections
 import json
 import zipfile
 from pathlib import Path
 
 import pyproj
 import shapely
-from shapely.geometry import Point, shape
+from shapely.geometry import MultiPolygon, Point, Polygon, shape
 
 ROOT = Path(__file__).resolve().parents[1]
 # Other searchable variants and neighbourhoods, not evidence of an event location.
@@ -67,32 +66,45 @@ def read_towns(args, municipalities):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ['dagi', 'statbank', 'postal', 'towns']:
-        parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--dagi', type=Path, required=True)
+    for name in ['statbank', 'postal', 'towns']:
+        parser.add_argument('--' + name, type=Path)
     args = parser.parse_args()
-    areas = json.loads(args.statbank.read_text(encoding='utf-8'))['variables'][0]['values']
-    names = {area['id'].zfill(4): area['text'] for area in areas
-             if int(area['id']) >= 100 and area['id'] != '411'}
-    polygons = collections.defaultdict(list)
+    # Keep the existing reviewed search terms when only refreshing geometry.
+    # No geometry from the historical file is used in the map.
+    original = json.loads((ROOT / 'data/dk-2014.geojson').read_bytes())['features']
+    names = {f['properties']['id']: f['properties']['name'] for f in original}
+    towns = {f['properties']['id']: set(f['properties']['towns']) for f in original}
+    if args.statbank:
+        areas = json.loads(args.statbank.read_text(encoding='utf-8'))['variables'][0]['values']
+        names = {area['id'].zfill(4): area['text'] for area in areas
+                 if int(area['id']) >= 100 and area['id'] != '411'}
+    if bool(args.postal) != bool(args.towns):
+        parser.error('Refresh --postal and --towns together')
+    polygons = {}
     for feature in json.loads(args.dagi.read_text(encoding='utf-8'))['features']:
-        key = feature['properties']['KOMKODE']
-        if key == '0411':  # Christiansø is outside the municipal structure.
-            continue
-        if feature['properties']['KOMNAVN'].replace(' ', '-') != names[key]:
-            raise ValueError(f'Check name for {key}')
-        polygons[key].append(shape(feature['geometry']))
+        key = str(feature['properties']['KommuneKode']).zfill(4)
+        if key in polygons or feature['properties']['Navn'].replace(' ', '-') != names[key]:
+            raise ValueError(f'Check name and validity for {key}')
+        polygons[key] = shape(feature['geometry'])
     if set(polygons) != set(names) or len(names) != 98:
         raise ValueError('Check official municipality codes')
     ids = sorted(names)
-    municipalities = {key: shapely.union_all(polygons[key]) for key in ids}
-    towns = read_towns(args, municipalities)
+    municipalities = {key: polygons[key] for key in ids}
+    if args.postal:
+        towns = read_towns(args, municipalities)
     projection = pyproj.Transformer.from_crs(4326, 25832, always_xy=True)
     projected = shapely.transform(list(municipalities.values()), projection.transform,
                                   interleaved=False)
-    if not shapely.coverage_is_valid(projected):
-        raise ValueError('Check shared boundaries')
-    # Simplify shared edges once in metres. Preserve the island components.
-    simplified = shapely.coverage_simplify(projected, 145)
+    projected = shapely.set_precision(projected, 0.1)
+    # Generalise shared edges together, then omit only sub-pixel patches
+    # smaller than a 50 m square at the resulting national overview scale.
+    generalized = shapely.coverage_simplify(projected, 175)
+    simplified = [
+        MultiPolygon([Polygon(part.exterior, [h for h in part.interiors if Polygon(h).area > 2500])
+                      for part in shapely.get_parts(area) if part.area >= 2500])
+        for area in generalized
+    ]
     inverse = pyproj.Transformer.from_crs(25832, 4326, always_xy=True)
     geographic = shapely.transform(simplified, inverse.transform, interleaved=False)
     geographic = shapely.set_precision(geographic, grid_size=0.00001)
@@ -100,8 +112,8 @@ def main():
         raise ValueError('Invalid simplified geometry')
     features = []
     for key, polygon, geom in zip(ids, simplified, geographic, strict=True):
-        if shapely.get_num_geometries(geom) != len(polygons[key]):
-            raise ValueError(f'Missing island in {key}')
+        if geom.is_empty or shapely.get_num_geometries(geom) < shapely.get_num_geometries(polygon):
+            raise ValueError(f'Missing geography in {key}')
         centre = shapely.maximum_inscribed_circle(polygon, tolerance=20).coords[0]
         anchor = [round(v, 5) for v in inverse.transform(*centre)]
         if not geom.contains(Point(*anchor)):
@@ -111,7 +123,7 @@ def main():
         features.append({'type': 'Feature', 'properties': props,
                          'geometry': json.loads(shapely.to_geojson(shapely.orient_polygons(geom)))})
     out = {'type': 'FeatureCollection', 'features': features}
-    target = ROOT / 'data' / 'dk-2014.geojson'
+    target = ROOT / 'data' / 'dk-2026.geojson'
     target.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n',
                       encoding='utf-8')
     print(f'{len(ids)} municipalities, {shapely.get_num_geometries(geographic).sum()} polygons')

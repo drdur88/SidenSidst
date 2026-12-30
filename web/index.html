@@ -3,12 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e423d" />
-    <meta name="description" content="Følg de sager, der betyder noget for dig. Siden sidst samler historien, følger udviklingen og viser, hvad der har ændret sig siden sidst." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Følg de sager, der betyder noget for dig. Siden sidst samler historien, følger udviklingen og viser, hvad der har ændret sig siden sidst."
+    />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <link rel="preload" href="../public/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="../public/fonts/open-sans-regular.woff" as="font" type="font/woff" crossorigin />
-    <link rel="preload" href="../public/fonts/open-sans-semibold.woff" as="font" type="font/woff" crossorigin />
+    <link
+      rel="preload"
+      href="../public/fonts/source-serif-4-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../public/fonts/open-sans-regular.woff"
+      as="font"
+      type="font/woff"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../public/fonts/open-sans-semibold.woff"
+      as="font"
+      type="font/woff"
+      crossorigin
+    />
     <script>
       // Start same-origin data requests alongside the application bundle. Only
       // the release builder can supply the suffix for the two versioned files.
@@ -20,8 +41,14 @@
         const pending = new Map()
         window.sidenSidstStart = pending
         for (const name of names) {
-          const request = fetch(name, { credentials: 'omit', cache: 'no-cache', mode: 'same-origin', signal: controller.signal })
-            .then((response) => response.ok ? response.json() : null)
+          const request = fetch(name, {
+            credentials: 'omit',
+            cache: 'no-cache',
+            mode: 'same-origin',
+            priority: name === 'dk.json' ? 'low' : 'auto',
+            signal: controller.signal,
+          })
+            .then((response) => (response.ok ? response.json() : null))
             .catch(() => null)
           pending.set(name, request)
         }
@@ -32,10 +59,24 @@
         }, 15000)
       })()
     </script>
+    <script>
+      try {
+        const theme = JSON.parse(localStorage.getItem('ss-theme') || 'null')
+        document.documentElement.dataset.theme =
+          theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+            ? 'dark'
+            : 'light'
+      } catch {}
+    </script>
     <title>Siden sidst · Nyheder på Danmarkskortet</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div role="status" class="boot">
+        <img width="32" height="32" alt="" src="%BASE_URL%favicon.svg" />Siden sidst
+      </div>
+      <noscript>Slå JavaScript til for at se Danmarkskortet og nyhederne.</noscript>
+    </div>
     <script type="module" src="/main.tsx"></script>
   </body>
 </html>

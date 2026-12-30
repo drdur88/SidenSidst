@@ -3,7 +3,6 @@ import {
   Bookmark,
   MapPin,
   BookOpen,
-  ArrowUpRight,
   ArrowRight,
   ArrowLeft,
   ChevronDown,
@@ -21,6 +20,20 @@ import {
   Newspaper,
   ChevronLeft,
 } from 'lucide-react'
+import {
+  CalendarDays,
+  CircleCheck,
+  Bell,
+  BellOff,
+  MapPinned,
+  ChevronUp,
+  Star,
+  Settings2,
+  Layers,
+  MapPinOff,
+} from 'lucide-react'
+import { ThemeSwitch, Resizer, Timeline, dateKey, subject, localList, matchesLayer, planTopics } from './Desk'
+import { neighbors } from './geography'
 import { normalizeReader } from '../app/lib/feed'
 import { TOPICS } from '../app/lib/news-types'
 import {
@@ -29,8 +42,9 @@ import {
   normalizeCaseReader,
   parseCasesResponse,
 } from '../app/lib/case-reader'
-import { Feedback, Membership } from '../app/news-membership'
+
 import {
+  category,
   areaKey,
   asBookmark,
   canDisplay,
@@ -55,10 +69,13 @@ import {
 } from './edition'
 import Denmark, { home, type Camera } from './Denmark'
 import Directory, { Credit, Out } from './Directory'
-import '../app/cases.css'
+
 import './atlas.css'
 
-const CaseApp = lazy(() => import('../app/case-app'))
+const secondary = () => import('./Secondary')
+const CaseApp = lazy(secondary)
+const Feedback = lazy(() => secondary().then((m) => ({ default: m.Feedback })))
+const Membership = lazy(() => secondary().then((m) => ({ default: m.Membership })))
 type Screen = 'home' | 'cases' | 'saved'
 type Dialog =
   'menu' | 'about' | 'sources' | 'membership' | 'feedback' | 'filters' | 'settings' | 'story' | 'share'
@@ -87,16 +104,52 @@ const timeOptions = [
   [7, '7 dage'],
   [30, '30 dage'],
 ] as const
-const blank = { days: 30, kind: '', term: '', source: '', unread: false, topic: '' }
+const blank = { specific: '', date: '', days: 30, kind: '', term: '', source: '', unread: false, topic: '' }
 const label = (s: Story, places: Place[]) =>
   s.places
     .map((id) => places.find((p) => p.id === id)?.name)
     .filter(Boolean)
     .join(' · ')
-const frame = (p?: Place) => (p ? { k: p.id === '0400' ? 4 : p.x > 470 ? 5 : 3.1, x: p.x, y: p.y } : home)
+const frame = (p?: Place) =>
+  p ? { k: (innerWidth < 550 ? 1.8 : 1) * (p.id === '0400' ? 4 : p.x > 470 ? 7 : 3.1), x: p.x, y: p.y } : home
 const toBrief = (iso: string, dateOnly = false) => {
   const s = dktime(iso, dateOnly)
   return dateOnly ? s : s.replace(' kl. ', ' · ')
+}
+function isTracked(v: unknown): v is Record<string, string[]> {
+  return (
+    typeof v === 'object' &&
+    !!v &&
+    !Array.isArray(v) &&
+    Object.keys(v).length <= 300 &&
+    Object.entries(v).every(
+      ([k, l]) =>
+        /^[a-z0-9_-]{1,128}$/i.test(k) &&
+        Array.isArray(l) &&
+        l.length <= 100 &&
+        l.every((x) => typeof x === 'string' && x.length < 2100),
+    )
+  )
+}
+function memoryCamera(): Camera {
+  return getStored(
+    'ss-danmark-view',
+    (v) => {
+      const c = v as Camera
+      return c &&
+        Number.isFinite(c.x) &&
+        Number.isFinite(c.y) &&
+        c.x >= 0 &&
+        c.x <= 640 &&
+        c.y >= 0 &&
+        c.y <= 660 &&
+        c.k >= 1 &&
+        c.k <= 24
+        ? c
+        : home
+    },
+    home,
+  )
 }
 function store(key: string, value: unknown) {
   try {
@@ -142,6 +195,14 @@ function Modal({ type, close, children }: { type: Dialog; close: () => void; chi
 }
 
 export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; basePath: string }) {
+  const [personal, setPersonal] = useState(() => new URLSearchParams(location.search).has('mit'))
+  const [tracking, setTracking] = useState<Record<string, string[]>>(() =>
+    getStored('ss-tracked', (v) => (isTracked(v) ? v : {}), {}),
+  )
+  const [highlight, setHighlight] = useState<string[]>([])
+  const [timeline, setTimeline] = useState(() => !!history.state?.filters?.date)
+  const [sheet, setSheet] = useState<'low' | 'mid' | 'high'>('mid')
+  const scrollBox = useRef<HTMLElement>(null)
   const [nav, setNav] = useState(route),
     [places, setPlaces] = useState<Place[]>([]),
     [edition, setEdition] = useState<Edition>(),
@@ -188,10 +249,11 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
     [toast, tell] = useState(''),
     [blocked, setBlocked] = useState(false),
     [refresh, setRefresh] = useState(0)
+  const [mapIssue, setMapIssue] = useState(false)
   const [unreadCases, setUnreadCases] = useState(0),
     [hideId, setHideId] = useState(''),
     [mute, setMute] = useState(''),
-    [busy, setBusy] = useState(false)
+    [busy, setBusy] = useState(true)
   const last = useRef<{ id: string; cam: Camera } | undefined>(undefined),
     visited = useRef(false),
     linkHandled = useRef(''),
@@ -201,20 +263,60 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
   const follow = areas.includes(nav.area),
     saved = nav.screen === 'saved'
   const media = useMemo(() => new Map(edition?.media.map((m) => [m.id, m])), [edition])
-  const active =
-    edition?.media.filter(
-      (m) => localMedia(m) && activeMedia(m, edition.manifest) && canDisplay(m, edition.manifest, now),
-    ) || []
+  const active = useMemo(
+    () =>
+      edition?.media.filter(
+        (m) => localMedia(m) && activeMedia(m, edition.manifest) && canDisplay(m, edition.manifest, now),
+      ) || [],
+    [edition, now],
+  )
   const localSources = selected ? active.filter((m) => m.areas.includes(selected.id)) : active
   const localCount = localSources.filter((m) => m.type === 'local').length
   const regionalCount = localSources.length - localCount
   const localTitles = selected
     ? (edition?.media.filter((m) => m.type === 'local' && m.areas.includes(selected.id)) ?? [])
     : []
-  const view = useMemo(
-    () => (edition ? filterStories(edition, { ...filters, now, profile, since }) : []),
-    [edition, filters, now, profile, since],
+  const sourceView = useMemo(
+    () => (edition ? filterStories(edition, { ...blank, now, profile, since }) : []),
+    [edition, now, profile, since],
   )
+  const availableLayers = useMemo(
+    () =>
+      [
+        ['mapped', 'Stedfæstede historier'],
+        ['plans', 'Alle lokalplaner'],
+        ['beredskab', 'Beredskab'],
+        ...planTopics.map(([k, n]) => [k, n]),
+      ].filter(([k]) => sourceView.some((s) => matchesLayer(s, k))),
+    [sourceView],
+  )
+  const narrowed = useMemo(() => {
+    if (!edition) return []
+    if (
+      filters.days === 30 &&
+      !filters.topic &&
+      !filters.term &&
+      !filters.kind &&
+      !filters.unread &&
+      !filters.source
+    )
+      return sourceView
+    return filterStories(edition, { ...filters, now, profile, since })
+  }, [edition, sourceView, filters, now, profile, since])
+  const baseView = useMemo(
+    () =>
+      narrowed.filter(
+        (s) =>
+          (!personal || !!tracking[s.id] || s.places.some((id) => areas.includes(id))) &&
+          matchesLayer(s, filters.specific),
+      ),
+    [narrowed, personal, areas, tracking, filters.specific],
+  )
+  const view = useMemo(
+    () => (filters.date ? baseView.filter((s) => dateKey(s.publishedAt) === filters.date) : baseView),
+    [baseView, filters.date],
+  )
+  const nearby = selected ? localList(places, neighbors(selected.id)) : []
   const all = useMemo(
     () =>
       saved
@@ -237,11 +339,21 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
     mapCount > 0 && view.every((s) => !s.places.length || s.links.every((l) => l.sourceId === 'plandata'))
   const start = page * 9
   const shown = all.slice(start, start + 9)
-  const filtered = !!(filters.kind || filters.term || filters.topic || filters.unread || filters.source)
+  const filtered = !!(
+    filters.specific ||
+    filters.date ||
+    filters.kind ||
+    filters.term ||
+    filters.topic ||
+    filters.unread ||
+    filters.source
+  )
 
   const old = !!edition && stale(edition.manifest, now)
-  const title = saved ? 'Gemt' : selected ? selected.name : 'Seneste nyt'
+  const followedOnly = personal && !areas.length && !Object.keys(tracking).length
+  const title = saved ? 'Gemt' : selected ? selected.name : personal ? 'Mit Danmark' : 'Seneste nyt'
   const details = (s: Story) => {
+    setHighlight(s.places)
     setArticle(s)
     open('story')
     const url = new URL(location.href)
@@ -251,6 +363,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
     setNav(route())
   }
   function close() {
+    setHighlight([])
     open(undefined)
     if (nav.article) {
       const url = new URL(location.href)
@@ -259,9 +372,13 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
       setNav(route())
     }
   }
-  function go(screen: Screen, p?: Place, discover = false) {
+  function go(screen: Screen, p?: Place, discover = false, mine = false) {
+    setPersonal(mine)
+    setSheet(screen === 'saved' || mine ? 'high' : 'mid')
+    scrollBox.current?.scrollTo(0, 0)
     const next = screen === 'home' ? p : selected
     const url = urlFor(screen === 'cases' ? '' : next?.id || '')
+    if (mine) url.searchParams.set('mit', '1')
     if (screen === 'cases') url.searchParams.set('sager', '1')
     if (screen === 'saved') url.searchParams.set('gemt', '1')
     if (discover) url.hash = 'opdag'
@@ -277,8 +394,10 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
     setCam(newCam)
     open(undefined)
     setPage(0)
+    setHighlight([])
     if (!full || screen !== 'home') window.scrollTo({ top: 0, behavior: 'instant' })
     if (screen !== 'home') setFull(false)
+    if (full && screen === 'home') setDrawer(true)
   }
   function bookmark(s: Story) {
     const has = profile.saved.some((b) => b.id === s.id)
@@ -313,7 +432,15 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
     const a = document.createElement('a')
     const file = URL.createObjectURL(
       new Blob(
-        [JSON.stringify({ product: 'Siden sidst', ...profile, areas, exportedAt: new Date().toISOString() })],
+        [
+          JSON.stringify({
+            product: 'Siden sidst',
+            ...profile,
+            areas,
+            tracking,
+            exportedAt: new Date().toISOString(),
+          }),
+        ],
         { type: 'application/json' },
       ),
     )
@@ -330,6 +457,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
       if (v.product !== 'Siden sidst' || v.version !== 1 || !v.preferences) throw Error()
       setProfile(normalizeReader(v, 5000))
       if (v.areas) setAreas(toAreas(v.areas))
+      if (isTracked(v.tracking)) setTracking(v.tracking)
       close()
       tell('Dine valg er importeret')
     } catch {
@@ -341,11 +469,14 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
     jsonFile<Place[]>('dk.json', ctrl.signal)
       .then((p) => {
         if (p.length !== 98) throw Error()
+        prevMap.current = memoryCamera()
         setPlaces(p)
-        setCam(history.state?.cam || frame(p.find((m) => m.id === route().area)))
+        setCam(
+          history.state?.cam || (route().area ? frame(p.find((m) => m.id === route().area)) : memoryCamera()),
+        )
       })
       .catch(() => {
-        if (!ctrl.signal.aborted) setIssue('Kunne ikke hente kommunekortet. Genindlæs siden.')
+        if (!ctrl.signal.aborted) setMapIssue(true)
       })
     return () => ctrl.abort()
   }, [])
@@ -430,10 +561,13 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
     if (!edition || linkHandled.current === nav.article) return
     linkHandled.current = nav.article
     const b = profile.saved.find((s) => s.id === nav.article)
-    const item = view.find((s) => s.id === nav.article) || (b ? savedStory(b) : undefined)
+    const item =
+      view.find((s) => s.id === nav.article) ||
+      sourceView.find((s) => s.id === nav.article) ||
+      (b ? savedStory(b) : undefined)
     if (item) details(item)
     else tell('Artiklen er ikke længere i den aktuelle udgave.')
-  }, [edition, nav.article, view, profile.saved])
+  }, [edition, nav.article, view, sourceView, profile.saved])
   useEffect(() => {
     if (!store(profileKey, profile) || !store(areaKey, areas)) setBlocked(true)
   }, [profile, areas])
@@ -451,6 +585,10 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
   }, [all.length, page, start])
   useEffect(() => {
     const pop = () => {
+      setPersonal(new URLSearchParams(location.search).has('mit'))
+      setTimeline(!!history.state?.filters?.date)
+      setHighlight([])
+      setSheet(new URLSearchParams(location.search).has('mit') || route().screen === 'saved' ? 'high' : 'mid')
       setNav(route())
       setPage(history.state?.page || 0)
       setCam(history.state?.cam || frame(places.find((m) => m.id === route().area)))
@@ -478,16 +616,49 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
       window.removeEventListener('keydown', esc)
     }
   }, [full, modal])
+  useEffect(() => {
+    if (!store('ss-tracked', tracking)) setBlocked(true)
+  }, [tracking])
+  useEffect(() => {
+    if (!places.length || nav.area || nav.screen !== 'home') return
+    const t = setTimeout(() => store('ss-danmark-view', cam), 320)
+    return () => clearTimeout(t)
+  }, [cam, places, nav.area, nav.screen])
+  function toggleTracking(s: Story) {
+    const next = { ...tracking }
+    if (Object.hasOwn(next, s.id)) delete next[s.id]
+    else if (Object.keys(next).length >= 300) {
+      tell('Du følger allerede 300 historier. Fjern en, før du følger flere.')
+      return
+    } else next[s.id] = s.links.map((l) => l.url)
+    setTracking(next)
+    tell(next[s.id] ? 'Historien følges i Mit Danmark' : 'Du følger ikke længere historien')
+  }
+  function pinpoint(s: Story) {
+    const where = places.find((p) => s.places.includes(p.id))
+    if (!where) return
+    if (saved || personal) {
+      setFilters(blank)
+      setTimeline(false)
+    }
+    go('home', where)
+    setCam(frame(where))
+    setHighlight(s.places)
+    setSheet('mid')
+  }
   const setF = (v: Partial<typeof filters>) => {
+    scrollBox.current?.scrollTo(0, 0)
     setFilters({ ...filters, ...v })
     setPage(0)
   }
-  const mark = (s: Story) =>
+  const mark = (s: Story) => {
+    if (tracking[s.id]) setTracking({ ...tracking, [s.id]: s.links.map((l) => l.url) })
     setProfile({ ...profile, read: [s.id, ...profile.read.filter((id) => id !== s.id)].slice(0, 500) })
+  }
   const savedById = (id: string) => profile.saved.find((b) => b.id === id)
   const changePage = (i: number) => {
     setPage(i)
-    document.querySelector('.edition-head')?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    scrollBox.current?.scrollTo(0, 0)
   }
   const links = (s: Story) =>
     s.links.map((l) => (
@@ -499,36 +670,42 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
         <Out href={l.url}>{l.title || s.title}</Out>
       </div>
     ))
+  const newForReader = (s: Story) => !!since && Date.parse(s.firstSeenAt) > Date.parse(since)
+  const changed = (s: Story) => !!tracking[s.id] && s.links.some((l) => !tracking[s.id].includes(l.url))
+  const newCount = all.filter((s) => (!profile.read.includes(s.id) && newForReader(s)) || changed(s)).length
+  const hasReadAll = all.length > 0 && all.every((s) => profile.read.includes(s.id) && !changed(s))
   const errorLine =
     issue ||
     (blocked && 'Browseren tillader ikke lokal lagring.') ||
     (old && 'Forsinket opdatering. Nogle kilder kan være udløbet.')
   return (
-    <div className={'ss' + (full ? ' fullscreen' : '') + (drawer ? ' with-list' : '')}>
+    <div data-sheet={sheet} className={'ss' + (full ? ' fullscreen' : '') + (drawer ? ' with-list' : '')}>
       <a className="n-skip" href="#nyheder">
         Gå til nyheder
       </a>
       <header className="mast">
         <div className="content">
           <button className="logotype" aria-label="Siden sidst, forside" onClick={() => go('home')}>
-            <svg width="33" height="32" viewBox="0 0 33 32" fill="currentColor" aria-hidden="true">
-              <path d="M1 3h31v5H1zM1 13h20v5H1zM1 23h26v5H1z" />
-              <circle cx="29" cy="15.5" r="3" fill="#14866b" />
-            </svg>
-            Siden sidst<span>.</span>
+            <img width="35" height="35" src={basePath + 'favicon.svg'} alt="" />
+            Siden sidst
           </button>
           <nav aria-label="Hovedmenu">
             {(
               [
                 ['home', 'Danmark', MapIcon],
+                ['personal', 'Mit Danmark', Star],
                 ['cases', 'Mine sager', BookOpen],
                 ['saved', 'Gemt', Bookmark],
               ] as const
             ).map(([v, n, Icon]) => (
               <button
                 key={v}
-                aria-current={nav.screen === v ? 'page' : undefined}
-                onClick={() => go(v, selected)}
+                aria-current={(personal ? 'personal' : nav.screen) === v ? 'page' : undefined}
+                onClick={() =>
+                  v === 'personal'
+                    ? go('home', undefined, false, true)
+                    : go(v, v === 'home' ? undefined : selected)
+                }
               >
                 <Icon size={17} />
                 {n}
@@ -537,10 +714,26 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
             ))}
           </nav>
           <div className="mast-side">
-            <button className="how" onClick={() => open('about')}>
-              <CircleHelp size={17} />
-              Sådan fungerer det
-            </button>
+            <div className="daybar">
+              <button
+                className={'stamp' + (old || issue ? ' warning' : '')}
+                onClick={() => open('sources')}
+                title="Vis kildestatus"
+              >
+                <i />
+                {old || issue
+                  ? 'Forsinket'
+                  : edition?.manifest.lastSuccessAt
+                    ? 'Tjekket ' + dktime(edition.manifest.lastSuccessAt).split(' ').pop()
+                    : busy
+                      ? 'Henter'
+                      : 'Afventer'}
+              </button>
+              <button className="how" onClick={() => open('sources')}>
+                <Newspaper size={16} /> Kilder og dækning
+              </button>
+            </div>
+            <ThemeSwitch />
             <button aria-label="Åbn menu" className="menu" onClick={() => open('menu')}>
               <Menu size={23} />
             </button>
@@ -555,40 +748,12 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
         </div>
       ) : (
         <main className="content paper">
-          <div className="daybar">
-            <div>
-              <span className="dateline">
-                {new Intl.DateTimeFormat('da-DK', {
-                  timeZone: 'Europe/Copenhagen',
-                  weekday: 'long',
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                }).format(now)}
-              </span>
-              <span className="short-name">Danmark</span>
-              <button className={'stamp' + (old || issue ? ' warning' : '')} onClick={() => open('sources')}>
-                <i />
-                {edition?.manifest.lastSuccessAt
-                  ? 'Tjekket ' + dktime(edition.manifest.lastSuccessAt).split(' ').pop()
-                  : busy
-                    ? 'Henter nyheder'
-                    : 'Afventer kontrol'}
-              </button>
-            </div>
-            <button onClick={() => open('sources')}>
-              <Newspaper size={15} /> Kilder og dækning <ChevronRight size={14} />
-            </button>
-          </div>
-          {errorLine && (
-            <div role="status" className="notice">
-              {errorLine} <button onClick={() => setRefresh((r) => r + 1)}>Prøv igen</button>
-            </div>
-          )}
           <div className="split">
             <Denmark
               places={places}
-              items={view}
+              items={saved ? all : view}
+              followed={areas}
+              highlight={highlight}
               edition={edition}
               selected={selected}
               choose={(p) => go('home', p)}
@@ -602,7 +767,32 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
               mediaLayer={layer}
               setMediaLayer={setLayer}
             />
-            <section className="stories" id="nyheder" aria-label="Nyheder">
+            <Resizer />
+            <section ref={scrollBox} tabIndex={-1} className="stories" id="nyheder" aria-label="Nyheder">
+              {!full && (
+                <button
+                  className="sheet-handle"
+                  aria-label={sheet === 'high' ? 'Vis mere af kortet' : 'Vis flere nyheder'}
+                  onClick={() => {
+                    if (touch.current === -1) {
+                      touch.current = 0
+                      return
+                    }
+                    setSheet(sheet === 'high' ? 'mid' : sheet === 'low' ? 'mid' : 'high')
+                  }}
+                  onTouchStart={(e) => (touch.current = e.touches[0].clientY)}
+                  onTouchEnd={(e) => {
+                    const dy = e.changedTouches[0].clientY - touch.current
+                    if (Math.abs(dy) > 18) {
+                      touch.current = -1
+                      setSheet(dy > 0 ? (sheet === 'high' ? 'mid' : 'low') : sheet === 'low' ? 'mid' : 'high')
+                    }
+                  }}
+                >
+                  <span />
+                  {sheet === 'high' ? <ChevronDown size={16} /> : <ChevronUp size={16} />}
+                </button>
+              )}
               {full && (
                 <button
                   className="drawer-pull"
@@ -616,6 +806,32 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                 </button>
               )}
               <div className="edition-head">
+                <button className="mobile-stamp" onClick={() => open('sources')}>
+                  {edition?.manifest.lastSuccessAt
+                    ? 'Tjekket ' + dktime(edition.manifest.lastSuccessAt).split(' ').pop()
+                    : 'Kilder'}
+                </button>
+                {errorLine && (
+                  <div role="status" className="notice">
+                    {errorLine} <button onClick={() => setRefresh((r) => r + 1)}>Prøv igen</button>
+                  </div>
+                )}
+                {mapIssue && (
+                  <div role="status" className="notice">
+                    Kortet kunne ikke hentes. <button onClick={() => location.reload()}>Genindlæs</button>
+                  </div>
+                )}
+                {!saved && !selected && (
+                  <div className="dateline">
+                    {new Intl.DateTimeFormat('da-DK', {
+                      timeZone: 'Europe/Copenhagen',
+                      weekday: 'long',
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    }).format(now)}
+                  </div>
+                )}
                 {(selected || saved) && (
                   <button className="back" onClick={() => go('home')}>
                     <ArrowLeft size={15} /> Hele Danmark
@@ -623,6 +839,20 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                 )}
                 <div className="headline">
                   <h1>{title}</h1>
+                  {!saved && (
+                    <button
+                      aria-label="Udforsk tidslinje"
+                      aria-pressed={timeline}
+                      title="Se udgivelser dag for dag"
+                      className="history-tool"
+                      onClick={() => {
+                        setTimeline(!timeline)
+                        setF({ days: 30, date: '' })
+                      }}
+                    >
+                      <CalendarDays size={18} />
+                    </button>
+                  )}
                   {!saved && (
                     <button className={'filters' + (filtered ? ' on' : '')} onClick={() => open('filters')}>
                       <SlidersHorizontal size={16} />
@@ -636,10 +866,17 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                     {timeOptions.map(([v, n]) => (
                       <button
                         key={v}
-                        disabled={!v && !since}
+                        aria-disabled={!v && !since}
                         title={!v && !since ? 'Tilgængelig fra næste besøg' : undefined}
                         aria-pressed={filters.days === v}
-                        onClick={() => setF({ days: v })}
+                        onClick={() => {
+                          if (!v && !since) {
+                            tell('Fra næste besøg kan du se, hvad der er kommet til.')
+                            return
+                          }
+                          setTimeline(false)
+                          setF({ days: v, date: '' })
+                        }}
                       >
                         {v === 0 && <Clock3 size={15} />}
                         {n}
@@ -655,10 +892,40 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                     </button>
                   </div>
                 )}
-                {!saved && !busy && edition && (
-                  <div className="breakdown">
+                {timeline && !saved && (
+                  <Timeline
+                    items={selected ? baseView.filter((s) => s.places.includes(selected.id)) : baseView}
+                    value={filters.date}
+                    now={now}
+                    change={(date) => setF({ date })}
+                  />
+                )}
+                {personal && (
+                  <div className="personal-intro">
+                    <p>
+                      {areas.length || Object.keys(tracking).length
+                        ? 'Fra dine kommuner og historier, du følger.'
+                        : 'Vælg en kommune på kortet, eller følg en historie fra listen.'}
+                    </p>
+                    <button className="back" onClick={() => open('settings')}>
+                      <Settings2 size={16} /> Mine interesser
+                    </button>
+                  </div>
+                )}
+                {!saved && !edition && busy && (
+                  <div className="breakdown loading-count">Henter dagens overblik…</div>
+                )}
+                {!saved && edition && (
+                  <div className="breakdown" aria-live="polite">
                     <span>
-                      {all.length} {all.length === 1 ? 'historie' : 'historier'} {displayKind}
+                      {all.length} {all.length === 1 ? 'historie' : 'historier'}
+                      {!personal && (
+                        <b className="scope-label" style={{ fontWeight: 400 }}>
+                          {' '}
+                          {displayKind}
+                        </b>
+                      )}
+                      {newCount > 0 && <em> · {newCount} {newCount === 1 ? 'ny' : 'nye'}</em>}
                     </span>
                     {!selected && (
                       <button onClick={() => open('about')}>
@@ -691,6 +958,18 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                     </button>
                   </div>
                 )}
+                {selected && !saved && !!nearby.length && (
+                  <details className="neighbors">
+                    <summary>Nabokommuner · {nearby.length}</summary>
+                    <div className="followed">
+                      {nearby.map((p) => (
+                        <button key={p.id} onClick={() => go('home', p)}>
+                          {p.name}
+                        </button>
+                      ))}
+                    </div>
+                  </details>
+                )}
                 {!selected && !saved && areas.length > 0 && (
                   <div className="followed">
                     {areas.map((id) => (
@@ -721,7 +1000,13 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                   </button>
                 )}
                 {filtered && !saved && (
-                  <button className="back" onClick={() => setF({ ...blank, days: filters.days })}>
+                  <button
+                    className="back"
+                    onClick={() => {
+                      setTimeline(false)
+                      setF({ ...blank, days: filters.days })
+                    }}
+                  >
                     Ryd filtre <X size={15} />
                   </button>
                 )}
@@ -736,28 +1021,100 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                   </p>
                 )}
               </div>
+              {!!filters.specific && (
+                <div className="layer-info">
+                  <Layers size={15} />
+                  {availableLayers.find(([k]) => k === filters.specific)?.[1] || 'Kortlag'} ·{' '}
+                  {filters.specific === 'beredskab'
+                    ? 'BeredskabsInfo'
+                    : filters.specific === 'mapped'
+                      ? 'Alle kilder'
+                      : 'Plandata.dk'}
+                </div>
+              )}
+              {personal && !!Object.keys(tracking).length && (
+                <details className="neighbors">
+                  <summary>Fulgte historier · {Object.keys(tracking).length}</summary>
+                  {Object.keys(tracking).map((id) => {
+                    const item = sourceView.find((s) => s.id === id)
+                    return (
+                      <div key={id} className="track-line">
+                        {item ? (
+                          <button onClick={() => details(item)}>{item.title}</button>
+                        ) : (
+                          <span>Uden for udvalget eller udløbet</span>
+                        )}
+                        <button
+                          aria-label="Fjern fra fulgte historier"
+                          onClick={() => {
+                            const next = { ...tracking }
+                            delete next[id]
+                            setTracking(next)
+                          }}
+                        >
+                          <X size={16} />
+                        </button>
+                      </div>
+                    )
+                  })}
+                </details>
+              )}
+              {hasReadAll && !pending && !errorLine && !saved && (
+                <p className="finish">
+                  <CircleCheck size={18} />
+                  Du er ajour. Resten af dagen er din.
+                </p>
+              )}
               <div className={'rows' + (profile.preferences.compact ? ' compact' : '')}>
                 {shown.map((s) => {
                   const link = s.links[0],
                     source = media.get(link.sourceId),
                     name = source?.name || savedById(s.id)?.sourceName,
                     locationName = label(s, places)
+                  const [tag, Icon] = subject(s, source)
+                  const read = profile.read.includes(s.id)
+                  const state = changed(s) ? 'Opdateret' : read ? 'Læst' : newForReader(s) ? 'Ny' : ''
                   return (
-                    <article className={'news-row' + (profile.read.includes(s.id) ? ' read' : '')} key={s.id}>
-                      <button className="article-open" onClick={() => details(s)}>
-                        <span className="by">
-                          <b>{locationName || types[source?.type || ''] || 'Artikel'}</b>
-                          <span>·</span>
-                          <time dateTime={s.publishedAt}>{toBrief(s.publishedAt, s.dateOnly)}</time>
-                        </span>
-                        <h2>{s.title}</h2>
-                        <span className="publisher">
-                          {name}
-                          {source?.type === 'authority' && ' · Myndighed'}
-                          {s.links.length > 1 && ' + ' + (s.links.length - 1) + ' flere'}
-                          <ArrowUpRight size={13} />
-                        </span>
-                      </button>
+                    <article
+                      onPointerEnter={() => s.places.length && setHighlight(s.places)}
+                      onPointerLeave={() => s.places.length && setHighlight([])}
+                      onFocus={() => s.places.length && setHighlight(s.places)}
+                      onBlur={() => s.places.length && setHighlight([])}
+                      className={'news-row' + (profile.read.includes(s.id) ? ' read' : '')}
+                      key={s.id}
+                    >
+                      <div className="by">
+                        <Icon size={15} />
+                        <b>{locationName || tag}</b>
+                        <span>·</span>
+                        <time dateTime={s.publishedAt}>{toBrief(s.publishedAt, s.dateOnly)}</time>
+                        {state && (
+                          <strong className={read && !changed(s) ? 'was-read' : 'fresh'}>{state}</strong>
+                        )}
+                        {tracking[s.id] && <Bell aria-label="Følges" size={14} />}
+                      </div>
+                      <h2>
+                        <button className="article-open" onClick={() => details(s)}>
+                          {s.title}
+                        </button>
+                      </h2>
+                      <div className="publisher">
+                        <Out href={link.url}>{name || 'Kilde'}</Out>
+                        {source?.type === 'authority' && <span> · Myndighed</span>}
+                        {s.links.length > 1 && (
+                          <button onClick={() => details(s)}>+ {s.links.length - 1} flere</button>
+                        )}
+                        {!!locationName && (
+                          <button
+                            className="pin-story"
+                            aria-label={'Vis på kort · ' + locationName}
+                            onClick={() => pinpoint(s)}
+                          >
+                            <MapPin size={14} />
+                            Vis på kort
+                          </button>
+                        )}
+                      </div>
                       <button
                         className="save"
                         aria-pressed={!!savedById(s.id)}
@@ -769,18 +1126,28 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                     </article>
                   )
                 })}
-                {!shown.length && (
+                {!shown.length && busy && !saved && (
+                  <div className="skeleton" aria-label="Henter nyheder" role="status">
+                    <i />
+                    <i />
+                    <i />
+                  </div>
+                )}
+                {!shown.length && (!busy || saved) && (
                   <div className="empty">
+                    <MapPinOff size={25} />
                     <h2>
                       {busy && !saved
                         ? 'Henter nyheder…'
                         : saved
                           ? 'Du har ingen gemte artikler.'
-                          : !edition
-                            ? 'Udgaven er ikke tilgængelig.'
-                            : filters.days === 0
-                              ? 'Ingen nye historier i det valgte udsnit.'
-                              : 'Ingen historier i denne periode.'}
+                          : followedOnly
+                            ? 'Dit overblik begynder her.'
+                            : !edition
+                              ? 'Udgaven er ikke tilgængelig.'
+                              : filters.days === 0
+                                ? 'Ingen nye historier i det valgte udsnit.'
+                                : 'Ingen historier i denne periode.'}
                     </h2>
                     {saved ? (
                       <p>Brug bogmærket ved en historie for at gemme den her.</p>
@@ -788,13 +1155,16 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                       !busy && (
                         <>
                           <p>
-                            {selected
-                              ? 'Se også kommunens medier i kataloget.'
-                              : 'Prøv et andet tidsrum eller kontrollér dækningen.'}
+                            {followedOnly
+                              ? 'Find en by i søgefeltet og vælg Følg kommune.'
+                              : selected
+                                ? 'Se også kommunens medier i kataloget.'
+                                : 'Prøv et andet tidsrum eller kontrollér dækningen.'}
                           </p>
                           <button
                             className="back"
                             onClick={() => {
+                              setTimeline(false)
                               setF(blank)
                               go('home')
                             }}
@@ -844,15 +1214,15 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                 <ArrowRight size={20} />
               </button>
               <Credit />
+              <footer className="foot">
+                <b>Siden sidst.</b>
+                <button onClick={() => open('about')}>Sådan fungerer det</button>
+                <button onClick={() => open('settings')}>Mine valg og data</button>
+                <button onClick={() => open('sources')}>Kilder og dækning</button>
+                <button onClick={() => open('feedback')}>Feedback</button>
+              </footer>
             </section>
           </div>
-          <footer className="foot">
-            <b>Siden sidst.</b>
-            <button onClick={() => open('about')}>Sådan fungerer det</button>
-            <button onClick={() => open('settings')}>Mine valg og data</button>
-            <button onClick={() => open('sources')}>Kilder og dækning</button>
-            <button onClick={() => open('feedback')}>Feedback</button>
-          </footer>
         </main>
       )}
 
@@ -893,8 +1263,9 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                 sted vises kun i listen. På medielaget tæller vi aktive lokale og regionale titler.
               </p>
               <p>
-                Prikker i et lyst område viser manglende lokal dækning. Lysegrønt uden tal betyder ingen nye
-                historier hos en aktiv kilde. Striber viser kildefejl. Antallet er ikke et mål for risiko.
+                Brug kortets signaturforklaring til at skelne mellem manglende mediedækning og ingen
+                registrerede opslag. Et højt antal kan afspejle forskelle i kildedækning. Det siger ikke noget
+                om risiko.
               </p>
               <h3>Artikler og sager</h3>
               <p>
@@ -941,10 +1312,32 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                 </select>
               </label>
               <label>
+                Kort og nyhedsliste
+                <select value={filters.specific || ''} onChange={(e) => setF({ specific: e.target.value })}>
+                  <option value="">Alle opslag</option>
+                  {availableLayers.map(([k, n]) => (
+                    <option key={k} value={k}>
+                      {n}
+                    </option>
+                  ))}
+                  {filters.specific && !availableLayers.some(([k]) => k === filters.specific) && (
+                    <option value={filters.specific}>Ingen match i dette udvalg</option>
+                  )}
+                </select>
+              </label>
+              <small>
+                Temalag for lokalplaner bygger på ord i titlen. Beredskab viser opslag fra BeredskabsInfo. Kun
+                kendte kommuner vises på kortet.
+              </small>
+              <label>
                 Emne
                 <select value={filters.topic} onChange={(e) => setF({ topic: e.target.value })}>
                   <option value="">Alle emner</option>
-                  {TOPICS.map((t) => (
+                  {TOPICS.filter(
+                    (t) =>
+                      sourceView.some((s) => category(s, media.get(s.links[0].sourceId)) === t.id) ||
+                      filters.topic === t.id,
+                  ).map((t) => (
                     <option value={t.id} key={t.id}>
                       {t.label}
                     </option>
@@ -963,7 +1356,14 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                 <button className="primary" onClick={close}>
                   Vis {all.length} historier
                 </button>
-                <button onClick={() => setF(blank)}>Nulstil filtre</button>
+                <button
+                  onClick={() => {
+                    setTimeline(false)
+                    setF(blank)
+                  }}
+                >
+                  Nulstil filtre
+                </button>
                 <button onClick={() => open('settings')}>Mine fravalg</button>
               </div>
             </div>
@@ -1101,6 +1501,25 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                 {article.until && ' · Høringsfrist ' + dktime(article.until + 'T12:00:00Z', true)}
               </p>
               {!saved && article.firstSeenAt && <p>Først set her {dktime(article.firstSeenAt)}</p>}
+              {changed(article) && <p className="finish">Ny kilde siden din seneste markering.</p>}
+              <div className="act story-actions">
+                {article.places.length > 0 && (
+                  <button onClick={() => pinpoint(article)}>
+                    <MapPinned size={17} />
+                    Vis på kort
+                  </button>
+                )}
+                <button aria-pressed={!!tracking[article.id]} onClick={() => toggleTracking(article)}>
+                  {tracking[article.id] ? <BellOff size={17} /> : <Bell size={17} />}
+                  {tracking[article.id] ? 'Stop med at følge' : 'Følg historie'}
+                </button>
+              </div>
+              {tracking[article.id] && (
+                <p>
+                  Følges i Mit Danmark. Hvis en ny kilde tilføjes i denne udgave, markerer vi historien som
+                  opdateret.
+                </p>
+              )}
               {links(article)}
               {article.links.some((l) => l.sourceId === 'plandata') && <Credit />}
               <div className="act">
@@ -1134,8 +1553,10 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
               </label>
             </div>
           )}
-          {modal === 'membership' && <Membership apiOrigin={apiOrigin} notify={tell} />}
-          {modal === 'feedback' && <Feedback apiOrigin={apiOrigin} notify={tell} />}
+          <Suspense fallback={<p>Henter formular…</p>}>
+            {modal === 'membership' && <Membership apiOrigin={apiOrigin} notify={tell} />}
+            {modal === 'feedback' && <Feedback apiOrigin={apiOrigin} notify={tell} />}
+          </Suspense>
           {toast && <p role="status">{toast}</p>}
         </Modal>
       )}

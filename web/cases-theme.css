@@ -1,0 +1,494 @@
+/* Only the Pages edition shares its palette and masthead with the atlas. */
+.case-frame .c-app,
+.ss .paper-dialog {
+  --action-ink: #fff;
+  --action-bg: #00695e;
+  --control-line: #788998;
+  --warn: #87461f;
+  --warn-bg: #fff4e8;
+}
+
+[data-theme='dark'] .case-frame .c-app,
+[data-theme='dark'] .ss .paper-dialog {
+  --action-ink: #10283f;
+  --action-bg: #83e0cc;
+  --control-line: #8098ab;
+  --warn: #ffd2a8;
+  --warn-bg: #3a2f28;
+}
+
+/* The atlas already has a persistent shortcut to saved items. */
+.case-frame .c-header .c-news-link,
+.case-frame .c-dialog .n-beta-tag {
+  display: none;
+}
+.case-frame .c-header .c-header-row {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.case-frame .c-header .c-nav {
+  order: 0;
+  flex: 0 1 auto;
+  border: none;
+  height: auto;
+  gap: clamp(8px, 2vw, 32px);
+}
+.case-frame .c-nav button {
+  white-space: normal;
+  font-size: 0.875rem;
+}
+.case-frame .c-header-actions {
+  min-height: 0;
+  margin-left: auto;
+}
+.case-frame .c-dialog .n-wordmark {
+  color: var(--ink);
+  font: 760 1.45rem/1.1 var(--serif);
+  letter-spacing: -0.04em;
+}
+.case-frame .c-dialog-top .n-brand-mark {
+  display: none;
+}
+.case-frame .c-dialog .n-wordmark b {
+  color: var(--signal);
+}
+.case-frame .c-dialog {
+  scroll-padding-block: 80px 120px;
+}
+.case-frame .c-toast {
+  bottom: calc(20px + var(--nav));
+}
+
+.case-frame
+  :is(
+    .c-card,
+    .c-dialog,
+    .c-dialog-top,
+    .c-acknowledge,
+    .c-empty,
+    .c-skeleton,
+    .c-sidebar section,
+    .c-refresh,
+    .c-priority,
+    .c-search,
+    .c-topic-filter select,
+    .c-status-filter select,
+    .c-segmented button,
+    .c-source-links a
+  ) {
+  color: var(--ink);
+  background-color: var(--paper);
+  border-color: var(--line);
+}
+.case-frame :is(.c-card, .c-dialog) {
+  border-radius: 12px;
+}
+.case-frame .c-card:hover {
+  border-color: var(--control-line);
+}
+.case-frame :is(.c-skeleton i, .c-skeleton span) {
+  background: var(--line);
+}
+.case-frame .c-card-media {
+  background-color: var(--sea-soft);
+}
+.case-frame .c-illustration,
+.case-frame .c-card-region {
+  background: #10283fe6;
+  color: white;
+  font-size: 0.75rem;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+.case-frame
+  :is(.c-card-before, .c-detail-labels > span, .c-before, .c-open-questions, .c-timeline-entry details > p) {
+  background: var(--soft);
+  border-color: var(--line);
+}
+.case-frame
+  .c-app
+  :is(
+    .c-state,
+    .c-side-monitor,
+    .c-now,
+    .c-next-step,
+    .c-nav > button > span,
+    .c-follow,
+    .c-new-edition,
+    .c-status-pill,
+    .c-empty-complete,
+    .c-method-promise,
+    .c-detail-tool[aria-pressed='true'],
+    .c-segmented button[aria-pressed='true'],
+    .c-delta-section > h3 > span,
+    .c-note-icon,
+    .c-priority.selected
+  ) {
+  background: var(--tint);
+  border-color: var(--line);
+  color: var(--accent);
+}
+.case-frame .c-app :is(.c-follow.following, .c-segmented button[aria-pressed='true']) {
+  border-color: var(--accent);
+}
+.case-frame
+  .c-app
+  :is(
+    .c-source-links a:hover,
+    .c-follow:hover,
+    .c-segmented button:hover,
+    .c-detail-tool:hover,
+    .n-icon-button:hover
+  ) {
+  background: var(--sea-soft);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.case-frame
+  .c-app
+  :is(
+    .c-card h3 button:hover,
+    .c-detail-sources h4 a,
+    .c-source-links a,
+    .c-read-case,
+    .c-new-edition button,
+    .c-next-step time,
+    .c-side-upcoming strong,
+    .c-card-next svg,
+    .c-side-icon,
+    .c-detail-check .c-check-status,
+    .c-status-filter svg,
+    .c-complete-note,
+    .c-quiet-action,
+    .c-timeline-entry summary,
+    .c-side-memory > svg,
+    .c-side-feedback > svg,
+    .c-meaning .c-note-icon
+  ) {
+  color: var(--accent);
+}
+.case-frame
+  .c-app
+  :is(
+    .c-card-answer > p,
+    .c-card-next p,
+    .c-now h3,
+    .c-delta p,
+    .c-latest-development p,
+    .c-detail-grid h3,
+    .c-meaning h3,
+    .c-detail-section-heading h3,
+    .c-settings-section h3,
+    .c-method h3,
+    .c-method-promise strong,
+    .c-timeline-entry h4,
+    .c-empty h3,
+    .c-timeline-entry > p,
+    .c-data-summary strong,
+    .c-acknowledge strong
+  ) {
+  color: var(--ink);
+}
+.case-frame
+  .c-app
+  :is(
+    .c-card-before > *,
+    .c-check-status,
+    .c-card-provenance > span,
+    .c-side-upcoming button span > span,
+    .c-end-note,
+    .c-footer p,
+    .c-footer-invite p,
+    .c-modal-intro,
+    .c-before p,
+    .c-detail-labels,
+    .c-before .c-micro-label,
+    .c-timeline-meta,
+    .c-timeline-meta > span,
+    .c-timeline-entry details,
+    .c-timeline-entry details > p,
+    .c-timeline-entry details > span,
+    .c-timeline-entry time,
+    .c-detail-sources article div > span,
+    .c-detail-sources p,
+    .c-detail-sources small,
+    .c-acknowledge > div,
+    .c-data-summary span,
+    .c-settings-section p,
+    .c-method p,
+    .c-method-promise span,
+    .c-detail-grid p,
+    .c-detail-grid .c-eyebrow,
+    .c-detail-section-heading,
+    .c-detail-section-heading > span,
+    .c-section-explainer,
+    .c-detail-check p,
+    .c-detail-check > span,
+    .c-card .c-micro-label,
+    .c-briefing-heading > span:last-child,
+    .c-now > .c-micro-label
+  ) {
+  color: var(--muted);
+}
+.case-frame
+  .c-app
+  :is(
+    .c-notices,
+    .c-notices p,
+    .c-delta-correction,
+    .c-reset-confirm,
+    .c-state-correction,
+    .status-awaiting,
+    .c-check-incomplete span,
+    .c-form-error,
+    .c-timeline li.correction .c-timeline-meta > span
+  ) {
+  background-color: var(--warn-bg);
+  border-color: var(--line);
+  color: var(--warn);
+}
+.case-frame .c-correction-note {
+  color: var(--warn) !important;
+}
+.case-frame .c-timeline-dot {
+  border-color: var(--paper);
+  background: var(--control-line);
+}
+.case-frame .c-timeline li:first-child .c-timeline-dot {
+  background: var(--accent);
+}
+.case-frame .c-open-questions li::marker {
+  color: var(--accent);
+}
+.case-frame .c-card-topline,
+.case-frame .c-results,
+.case-frame .c-briefing-heading,
+.case-frame .c-card-actions,
+.case-frame .c-detail-section-heading {
+  flex-wrap: wrap;
+}
+.case-frame .c-card-topline > span:first-child {
+  font-size: 0.75rem;
+}
+.case-frame .c-results {
+  padding-block: 8px;
+}
+.case-frame .c-app .c-results > span:last-child {
+  font-size: 0.75rem;
+}
+.case-frame .c-app .c-refresh {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-width: 40px;
+  min-height: 40px;
+  padding-inline: 10px;
+}
+.case-frame .c-app :is(.c-topic-filter, .c-status-filter) select {
+  max-width: 100%;
+}
+.case-frame
+  :is(
+    .c-eyebrow,
+    .c-micro-label,
+    .c-card-topline,
+    .c-state,
+    .c-card-next span,
+    .c-card-next time,
+    .c-card-before span,
+    .c-card-provenance > span,
+    .c-check-status span,
+    .c-check-status time,
+    .c-results,
+    .c-end-note,
+    .c-briefing-heading > span,
+    .c-timeline-meta,
+    .c-timeline-meta span,
+    .c-detail-labels,
+    .c-detail-section-heading > span,
+    .c-source-links a,
+    .c-data-summary span,
+    .c-detail-check p,
+    .c-detail-check > span,
+    .c-detail-sources small,
+    .c-detail-sources article div > span,
+    .c-acknowledge span,
+    .c-footer nav button,
+    .c-section-explainer,
+    .c-sidebar small
+  ) {
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.case-frame
+  :is(
+    .c-read-case,
+    .c-follow,
+    .c-segmented button,
+    .c-detail-tool,
+    .c-card-next p,
+    .c-side-upcoming button span > span,
+    .c-acknowledge strong,
+    .c-acknowledge .n-button,
+    .c-results span,
+    .c-settings-buttons .n-button,
+    .c-card-before p,
+    .c-timeline-entry details,
+    .c-timeline-entry details > span
+  ) {
+  font-size: 0.8125rem;
+}
+.case-frame
+  :is(
+    .c-section-heading p,
+    .c-card-answer p,
+    .c-timeline-entry p,
+    .c-meaning p,
+    .c-open-questions li,
+    .c-next-step p,
+    .c-sidebar p,
+    .c-detail-sources p,
+    .c-settings-section p,
+    .c-method p,
+    .c-detail-description,
+    .c-modal-intro,
+    .c-empty p
+  ) {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.case-frame :is(.c-read-case, .c-follow, .c-segmented button, .c-detail-tool, .n-icon-button) {
+  min-height: 40px;
+}
+.case-frame :is(.c-search, .c-topic-filter select, .c-status-filter select) {
+  border-radius: 7px;
+  border-color: var(--control-line);
+}
+.case-frame .c-search input,
+.case-frame :is(.c-topic-filter, .c-status-filter) select {
+  font-size: 1rem;
+}
+.case-frame .c-search input::placeholder {
+  color: var(--muted);
+}
+.case-frame .c-source-links a {
+  min-height: 32px;
+}
+.case-frame .c-app :is(button, a, summary) {
+  overflow-wrap: anywhere;
+}
+.case-frame .c-app :focus-visible {
+  outline: 3px solid var(--accent);
+}
+
+/* The subscription and feedback forms are used in both dialog types. */
+.ss :is(.case-frame, .paper-dialog) :is(.n-button, .n-rating label.selected) {
+  background-color: var(--action-bg);
+  border-color: var(--action-bg);
+  color: var(--action-ink);
+}
+.ss :is(.case-frame, .paper-dialog) .n-button.n-outline {
+  background-color: var(--paper);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.ss :is(.case-frame, .paper-dialog) .n-button.n-danger {
+  color: #fff;
+  background-color: #9c382b;
+  border-color: #9c382b;
+}
+.ss :is(.case-frame, .paper-dialog) .n-button:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.ss :is(.n-membership, .n-feedback) :is(.n-modal-symbol, .n-success, .n-receipt code) {
+  background: var(--tint);
+  border-color: var(--line);
+  color: var(--accent);
+}
+.ss :is(.n-membership, .n-feedback) :is(.n-input, .n-rating label:not(.selected)) {
+  background-color: var(--paper);
+  border-color: var(--control-line);
+  color: var(--ink);
+  font-size: 1rem;
+}
+.ss :is(.n-membership, .n-feedback) .n-input::placeholder {
+  color: var(--muted);
+}
+.ss :is(.n-membership, .n-feedback) :is(.n-confirm, .n-confirm p, .n-form-error) {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.ss :is(.n-membership, .n-feedback) :is(.n-checkbox, .n-fine, .n-scale) {
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 760px) {
+  .case-frame .c-header .c-nav {
+    width: auto;
+    flex: 1;
+  }
+  .case-frame .c-header .c-nav button {
+    font-size: 0.8125rem;
+    flex: 1;
+  }
+  .case-frame .c-header .c-nav button span {
+    min-width: 16px;
+  }
+  .case-frame .c-header .c-nav {
+    gap: 4px;
+  }
+  .case-frame .c-toolbar {
+    flex-wrap: wrap;
+  }
+  .case-frame .c-toolbar .c-search {
+    flex-basis: 100%;
+  }
+  .case-frame .c-toolbar :is(.c-topic-filter, .c-status-filter) {
+    flex: 1;
+    min-width: 0;
+  }
+  .case-frame :is(.c-toolbar, .c-status-filter) select {
+    width: 100%;
+  }
+  .case-frame .c-results > span:last-child {
+    max-width: 70%;
+  }
+  .case-frame .c-segmented button {
+    padding-inline: 7px;
+  }
+  .case-frame .c-main {
+    padding-top: 21px;
+  }
+  .case-frame .c-acknowledge > .n-button {
+    flex-shrink: 0;
+    padding-inline: 10px;
+  }
+  .case-frame .c-acknowledge > div > svg {
+    display: none;
+  }
+  .case-frame .c-dialog {
+    scroll-padding-block: 70px 154px;
+  }
+}
+@media (min-width: 761px) {
+  .case-frame .c-app .c-refresh {
+    font-size: 0.8125rem;
+  }
+}
+@media (max-height: 520px), (max-width: 359px) {
+  .case-frame .c-acknowledge {
+    position: static;
+    flex-wrap: wrap;
+  }
+  .case-frame .c-acknowledge span {
+    max-width: none;
+  }
+  .case-frame .c-dialog {
+    scroll-padding-block: 70px 25px;
+  }
+}
