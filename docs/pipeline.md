@@ -1,6 +1,6 @@
 # Datadrift på GitHub Pages
 
-Kortet og oversigten over nyheder bruger offentlige, statiske filer fra samme udgivelse. Hverken en besøgendes browser eller en ekstern sprogmodel kontakter medierne. En læsers valg og læsepositioner indgår ikke i datajobbet. Det redaktionelle sagsarkiv på den eksisterende Worker er fortsat et særskilt produkt. Ingen indsamling her kan skrive til arkivet.
+Kortet og oversigten over nyheder bruger offentlige, statiske filer fra samme udgivelse. Kun ved enkeltvalg eller et husket tilvalg i medieoversigten henter browseren direkte fra medierne. En læsers valg og læsepositioner indgår ikke i datajobbet. Det redaktionelle sagsarkiv på den eksisterende Worker er fortsat et særskilt produkt. Ingen indsamling her kan skrive til arkivet.
 
 ## Kør og kontrollér
 
@@ -35,7 +35,11 @@ Indsamlingsprocessen gemmer kun adresse og tid pr. artikellink i sin tilstand. I
 
 For nye links uden emne vælger [kategoriseringen](../scripts/atlas_topics.py) en afgrænset kategori ud fra hele ord i URL-stien. Den gengiver aldrig teksten i stien. Specifikke kategorier har forrang. Kategorier kan tage fejl, især når et ord har flere betydninger. Uden match vises stadig et link. Søgning i oversigten omfatter begge typer emner samt synlige overskrifter.
 
-[Browserlæseren](../web/reader.ts) henter kun ved et aktivt valg og kun fra det valgte medies godkendte HTTPS-adresse. Den læser WordPress-indlæg eller RSS direkte med CORS. Den kan også læse en lokal XML-fil med RSS, Atom eller nyhedssitemap. Kun en overskrift med en adresse, der svarer til et aktuelt link, kan vises. Rækkefølgen betyder intet. Kendte sporingsparametre og fragmenter ses bort fra. Overskriften vises som tekst. Hverken svarets adresser eller billeder benyttes til nye kald. Intet sendes videre til GitHub. Grænserne er 2 MiB og 10 sekunder. Fejl begrænses til det valgte medie.
+[Browserlæseren](../web/reader.ts) henter efter valg fra de godkendte HTTPS-adresser. Den læser WordPress-indlæg eller RSS direkte med CORS. Den kan også læse en lokal XML-fil med RSS, Atom eller nyhedssitemap. Kun en overskrift med en adresse, der svarer til et aktuelt link, kan vises. Rækkefølgen betyder intet. Kendte sporingsparametre og fragmenter ses bort fra. Overskriften vises som tekst. Hverken svarets adresser eller billeder benyttes til nye kald. Intet sendes videre til GitHub. Grænserne er 2 MiB og 10 sekunder for enkeltkald eller 12 sekunder ved automatisk hentning. Fejl begrænses til det valgte medie.
+
+[Den automatiske læser](../web/automatic.ts) bruger samme liste som enkeltkald. Når valget er slået til, arbejder op til fire samtidige kald med højst ét pr. vært. Kilderne vælges fra den gyldige udgave efter geografi og fravalg. Søgning, medietype og listevisning ændrer ikke køen. Når fanen skjules, eller læseren forlader medieoversigten, standser nye kald og igangværende kald afbrydes.
+
+Resultater genbruges i hukommelsen under samme besøg. Ændringer i en kildes artikeladresser eller udgivelsestider udløser en ny hentning for den kilde ved næste opdatering. Ved uændrede links kontrolleres et fuldført svar igen efter mindst én time. Tomme svar og fejl forsøges igen efter mindst 15 minutter ved næste kontrol. Den personlige læser har ingen server, eksterne cachetjenester eller særskilt tidsplan. Automatisk kontrol kræver, at medieoversigten er åben og synlig.
 
 ## Opdatering, fejl og gendannelse
 

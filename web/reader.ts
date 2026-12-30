@@ -1,7 +1,9 @@
 import endpoints from '../data/private-reader.json'
 import type { DatedLink, Media } from './edition'
 
-// This reader is used only after an explicit choice of one publisher. Never
+export const readerCount = Object.keys(endpoints).length
+
+// The reader needs a single publisher choice or a saved opt-in. Never
 // follow links from a response or send the list of articles to a publisher.
 export function endpoint(m: Media): string | undefined {
   if (!m.linkFeed || !Object.hasOwn(endpoints, m.id)) return

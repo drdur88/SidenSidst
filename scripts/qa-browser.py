@@ -401,6 +401,84 @@ def original_reader(p):
     print('PASS private headlines, search, reset, invalid files, RSS, Atom and news sitemaps', flush=True)
 
 
+def automatic_reader(p):
+    # All publisher calls are fulfilled locally. Exercise a first visit,
+    # reopening with a remembered preference, and a subsequent opt-out.
+    endpoints = json.loads((ROOT / 'data/private-reader.json').read_text())
+    target = {v: k for k, v in endpoints.items()}
+    toggle = p.locator('.press-auto input')
+    only = p.locator('.press-only input')
+    expect(toggle).not_to_be_checked()
+    only.check()
+    more = p.locator('.press-index .primary')
+    while more.count():
+        more.click()
+    articles = p.locator('.press-entry').evaluate_all("""rows => Object.fromEntries(rows.map(row =>
+        [row.dataset.source, [...row.querySelectorAll('.press-headlines a')].map(a=>a.href)]))""")
+    wanted = set(articles).intersection(endpoints)
+    assert len(wanted) > 12
+    failed = sorted(wanted)[-1]
+    calls = []
+
+    def fixture(route):
+        req = route.request
+        sid = target[req.url]
+        assert req.method == 'GET' and sid in wanted
+        assert 'referer' not in req.headers and 'cookie' not in req.headers
+        calls.append(sid)
+        headers = {'access-control-allow-origin': '*'}
+        if sid == failed and len(calls) <= len(wanted):
+            return route.fulfill(status=503, headers=headers)
+        return route.fulfill(headers=headers, json=[
+            {'link': url, 'title': {'rendered': 'Automatiskprøve ' + str(i)}}
+            for i, url in enumerate(reversed(articles[sid]))])
+
+    pattern = re.compile('^(?:' + '|'.join(map(re.escape, target)) + ')$')
+    p.route(pattern, fixture)
+    only.uncheck()
+    assert not calls
+    toggle.check()
+    expect(p.locator('.press-index')).to_have_attribute('data-pending', '0')
+    expect(only).to_be_checked()
+    expect(p.locator('.press-entry')).to_have_count(len(articles))
+    expect(more).to_have_count(0)
+    assert sorted(calls) == sorted(wanted)
+    expect(p.locator('.press-progress')).to_contain_text(f'{len(articles)-1} af {len(articles)}')
+    problem = p.locator(f'.press-entry[data-source="{failed}"]')
+    expect(problem).to_contain_text('Midlertidigt utilgængelig')
+    assert problem.locator('.press-headlines a').count() == len(articles[failed])
+    expect(p.locator('.press-headlines a[data-origin=publisher]')).to_have_count(
+        sum(len(a) for sid,a in articles.items() if sid != failed))
+    assert not p.evaluate("JSON.stringify(localStorage).includes('Automatiskprøve')")
+    field = p.get_by_label('Find avis eller kommune')
+    field.fill('Automatiskprøve')
+    expect(p.locator('.press-entry')).to_have_count(len(wanted)-1)
+    first = p.locator('.press-entry').first
+    sid = first.get_attribute('data-source')
+    field.fill('')
+    entry = p.locator(f'.press-entry[data-source="{sid}"]')
+    entry.locator('.press-load').click()
+    expect(entry.locator('a[data-origin=publisher]')).to_have_count(0)
+    entry.locator('.press-load').click()
+    expect(entry.locator('a[data-origin=publisher]')).to_have_count(len(articles[sid]))
+    check_axe(p, 'automatiske overskrifter')
+    assert len(calls) == len(wanted)
+    p.reload(wait_until='domcontentloaded')
+    expect(toggle).to_be_checked()
+    expect(p.locator('.press-index')).to_have_attribute('data-pending', '0')
+    expect(p.locator('.press-progress')).to_contain_text(f'{len(articles)} af {len(articles)}')
+    assert sorted(calls) == sorted(list(wanted)*2)
+    toggle.uncheck()
+    expect(only).not_to_be_checked()
+    expect(p.get_by_text('Automatiskprøve', exact=False)).to_have_count(0)
+    p.unroute(pattern, fixture)
+    p.reload(wait_until='domcontentloaded')
+    expect(toggle).not_to_be_checked()
+    p.wait_for_timeout(250)
+    print('PASS automatic reader, single opt-in, failures, hide, search, persistence, off', len(wanted), flush=True)
+
+
+
 def press_view(p):
     p.locator('.press-open').click()
     expect(p.locator('.headline h1')).to_have_text('Fra medierne')
@@ -409,6 +487,7 @@ def press_view(p):
     assert p.locator('.press-entry').count() > 0
     check_axe(p, 'medier')
     original_reader(p)
+    automatic_reader(p)
     if p.locator('.press-index .primary').count():
         p.locator('.press-index .primary').click()
         assert p.locator('.press-entry').count() > 12
@@ -481,6 +560,63 @@ def mobile(p):
     print('PASS touch, fullscreen, drawer, exit',flush=True)
 
 
+def local_auto_reader(browser, url):
+    # A local view must never start the national queue while dk.json is loading.
+    # This profile blocks saving just the reader preference.
+    p = page(browser, url, 390, 844)
+    p.add_init_script("""(() => {
+        const original = Storage.prototype.setItem
+        Storage.prototype.setItem = function(key, value) {
+            if (key === 'ss-auto-headlines-v1') throw new DOMException('blocked', 'SecurityError')
+            return original.apply(this, arguments)
+        }
+    })()""")
+    p.goto(url + '?kommune=0167&vis=medier', wait_until='domcontentloaded')
+    expect(p.locator('.headline h1')).to_have_text('Hvidovre')
+    toggle = p.locator('.press-auto input')
+    expect(toggle).not_to_be_checked()
+    entry = p.locator('.press-entry[data-source="hvidovrenyt"]')
+    if not entry.count():
+        p.close()
+        return
+    endpoint = json.loads((ROOT / 'data/private-reader.json').read_text())['hvidovrenyt']
+    article = entry.locator('.press-headlines a').first.get_attribute('href')
+    calls = []
+    def fixture(route):
+        calls.append(route.request.url)
+        return route.fulfill(json=[{'link':article, 'title':{'rendered':'Kun i denne fane'}}],
+                             headers={'access-control-allow-origin':'*'})
+    p.route(endpoint, fixture)
+    toggle.check()
+    expect(entry).to_contain_text('Kun i denne fane')
+    expect(p.locator('.press-automation [role=alert]')).to_be_visible()
+    expect(p.locator('.press-index')).to_have_attribute('data-pending', '0')
+    p.reload(wait_until='domcontentloaded')
+    expect(toggle).not_to_be_checked()
+    # Pre-set an explicit preference for a return visit. Other origins
+    # and additional publisher requests are still intercepted by page().
+    p.evaluate("localStorage['ss-auto-headlines-v1']='true'")
+    p.reload(wait_until='domcontentloaded')
+    expect(toggle).to_be_checked()
+    expect(entry).to_contain_text('Kun i denne fane')
+    assert calls == [endpoint, endpoint]
+    p.goto(url + '?kommune=9999&vis=medier', wait_until='domcontentloaded')
+    expect(p.get_by_text('Kommunen kunne ikke indlæses.', exact=False)).to_be_visible()
+    expect(p.locator('.press-index')).to_have_count(0)
+    p.goto(url + '?kommune=0167&vis=medier', wait_until='domcontentloaded')
+    expect(entry).to_contain_text('Kun i denne fane')
+    assert calls == [endpoint, endpoint, endpoint]
+    p.evaluate("""() => {
+        localStorage.removeItem('ss-auto-headlines-v1')
+        window.dispatchEvent(new StorageEvent('storage', {key:'ss-auto-headlines-v1'}))
+    }""")
+    expect(toggle).not_to_be_checked()
+    expect(entry).not_to_contain_text('Kun i denne fane')
+    p.close()
+    print('PASS local automatic headlines, restricted storage, reload and opt-out', flush=True)
+
+
+
 def run():
     expect.set_options(timeout=TIMEOUT)
     with serve() as url, sync_playwright() as pw:
@@ -488,6 +624,7 @@ def run():
         if ONLINE and os.getenv('HTTPS_PROXY'):
             config['proxy']={'server':os.environ['HTTPS_PROXY'],'bypass':'localhost,127.0.0.1'}
         browser = pw.chromium.launch(**config)
+        local_auto_reader(browser, url)
         for width, height in [(1440,1000),(390,844),(320,770),(768,1024)]:
             p = page(browser,url,width,height)
             load(p,url)

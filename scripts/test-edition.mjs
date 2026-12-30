@@ -12,7 +12,7 @@ const require = createRequire(path.join(project, 'package.json'))
 const { build } = require('esbuild')
 const compiled = await build({
   stdin: {
-    contents: "export * from './web/edition.ts'; export * from './web/reader.ts'; export * from './app/lib/feed.ts';",
+    contents: "export * from './web/edition.ts'; export * from './web/reader.ts'; export * from './web/automatic.ts'; export * from './app/lib/feed.ts';",
     resolveDir: project,
     sourcefile: 'edition-test-entry.ts',
     loader: 'ts',
@@ -404,4 +404,68 @@ test('the private reader accepts only the configured publisher and exact known U
   for (const invalid of ['<!DOCTYPE nope>', '<!ENTITY x SYSTEM "x">', 'x'.repeat(2097153)]) {
     assert.throws(() => api.matchHeadlines(invalid, stories), /unsafe XML|size/)
   }
+})
+
+const readerGroups = () => {
+  const endpoints = file('../data/private-reader.json')
+  const feeds = file('../data/link-feeds.json')
+  return Object.entries(endpoints).map(([id, address]) => {
+    const url = new URL(address).origin
+    return {m: {id, url, linkFeed: feeds[id]}, items: [{url:url + '/' + id, publishedAt:stamp()}]}
+  })
+}
+
+test('automatic reading covers the allowlist once, at most four requests, one per host', async () => {
+  const groups = readerGroups()
+  const controller = new AbortController()
+  const active = new Set(), seen = [], completed = new Map()
+  let max = 0, repeated = false
+  async function read(m, items) {
+    const host = new URL(m.url).host
+    if (active.has(host)) repeated = true
+    active.add(host)
+    seen.push(m.id)
+    max = Math.max(max, active.size)
+    await new Promise(resolve => setTimeout(resolve, 3))
+    active.delete(host)
+    if (m === groups[0].m) throw Error('publisher failed')
+    if (m === groups[1].m) return new Map()
+    return new Map([[items[0].url, 'Blå himmel']])
+  }
+  const bad = {m: {...groups[0].m, id:'unknown'}, items: groups[0].items}
+  const run = () => api.collectHeadlines([...groups, groups[0], bad], completed, controller.signal,
+    (id,v) => completed.set(id, v), read)
+  await run()
+  assert.equal(repeated, false)
+  assert.equal(max, 4)
+  assert.deepEqual(seen.sort(), groups.map(g => g.m.id).sort())
+  assert.equal(completed.get(groups[0].m.id).status, 'error')
+  assert.equal(completed.get(groups[1].m.id).status, 'empty')
+  assert.equal(completed.get(groups[2].m.id).status, 'ok')
+  await run()
+  assert.equal(seen.length, groups.length)
+  groups[2].items[0].url += '/new'
+  assert.equal(api.currentResult(groups[2], completed), undefined)
+  await run()
+  assert.equal(seen.length, groups.length + 1)
+  assert.equal(seen.at(-1), groups[2].m.id)
+  completed.get(groups[0].m.id).completed -= 901000
+  await run()
+  assert.equal(seen.length, groups.length + 2)
+  assert.equal(seen.at(-1), groups[0].m.id)
+})
+
+test('turning automation off aborts the queue and discards late answers', async () => {
+  const controller = new AbortController()
+  const requests = [], writes = []
+  const running = api.collectHeadlines(readerGroups(), new Map(), controller.signal, id => writes.push(id),
+    (_m, _items, signal) => new Promise(resolve => {
+      requests.push(signal)
+      signal.addEventListener('abort', () => resolve(new Map([['test', 'late']])))
+    }))
+  controller.abort()
+  await running
+  assert.equal(requests.length, 4)
+  assert(requests.every(signal => signal.aborted))
+  assert.deepEqual(writes, [])
 })

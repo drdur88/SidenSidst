@@ -1406,7 +1406,7 @@ html[data-theme] {
   .edition-head .mobile-stamp {
     display: block;
     float: right;
-    min-height: 24px;
+    min-height: 30px;
     padding-bottom: 5px;
     font-size: 0.73rem;
     color: var(--muted);
@@ -1648,3 +1648,74 @@ p.period-hearings {
 }
 .press-reader .press-load:hover { border-color:currentColor; }
 .press-headlines time { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.press-automation {
+  margin:12px 0 6px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--soft);
+}
+.press-auto {
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:32px;
+  font-size:.94rem;
+  font-weight:700;
+  line-height:1.35;
+}
+.press-auto input {
+  appearance:none;
+  margin:0;
+  border:2px solid var(--muted);
+  border-radius:20px;
+  width:40px;
+  height:24px;
+  padding:3px;
+  flex-shrink:0;
+  cursor:pointer;
+}
+.press-auto input::before {
+  content:"";
+  display:block;
+  width:14px;
+  height:14px;
+  background:var(--muted);
+  border-radius:50%;
+}
+.press-auto input:checked { background:var(--accent); border-color:var(--accent); }
+.press-auto input:checked::before { transform:translateX(16px); background:var(--paper); }
+.press-auto input:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.press-automation p, .press-automation [role=alert] {
+  margin:4px 0 0;
+  font-size:.8rem;
+  line-height:1.4;
+  color:var(--muted);
+}
+.press-progress {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:4px 0;
+  font-size:.85rem;
+  color:var(--accent);
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.press-progress progress { width:20%; height:9px; accent-color:var(--accent); }
+@media (forced-colors:active) {
+  .press-auto input { appearance:auto; }
+  .press-auto input::before { display:none; }
+}
+.press-byline { display:flex; align-items:center; gap:8px; justify-content:space-between; }
+.press-byline button.press-load {
+  font-size:.8rem;
+  color:var(--muted);
+  padding:4px 6px;
+  min-height:32px;
+  margin:-5px 0;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.press-byline button.press-load:hover { color:var(--accent); }

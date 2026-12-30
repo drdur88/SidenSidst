@@ -72,6 +72,7 @@ import Denmark, { home, type Camera } from './Denmark'
 import Directory, { Credit, Out } from './Directory'
 
 import Press from './Press'
+import { useHeadlines } from './useHeadlines'
 import './atlas.css'
 
 const secondary = () => import('./Secondary')
@@ -281,6 +282,9 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
     ? pressIndex(edition, now, profile.preferences.hiddenSources).filter(({m}) =>
         selected ? m.areas.includes(selected.id) : !personal || m.areas.some(id => areas.includes(id)))
     : [], [edition, now, selected, personal, areas, profile.preferences.hiddenSources])
+  // Wait for the selected municipality before contacting any publisher.
+  const waitingForArea = !!nav.area && !selected
+  const headlines = useHeadlines(press && !waitingForArea, groups)
   const localSources = selected ? active.filter((m) => m.areas.includes(selected.id)) : active
   const localCount = localSources.filter((m) => m.type === 'local').length
   const regionalCount = localSources.length - localCount
@@ -1089,7 +1093,11 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                 )}
               </div>
               {press ? (
-                edition ? <Press groups={groups} places={places} selected={selected}
+                waitingForArea ? (
+                  <p className="notice" role="status">{places.length || mapIssue ? <>
+                    Kommunen kunne ikke indlæses. <button onClick={() => go('home')}>Vis hele Danmark</button>
+                  </> : 'Henter kommunen…'}</p>
+                ) : edition ? <Press groups={groups} headlines={headlines} places={places} selected={selected}
                   key={selected?.id || 'dk'} highlight={setHighlight} /> : busy && <p>Henter medier…</p>
               ) : <>
               {!!filters.specific && (

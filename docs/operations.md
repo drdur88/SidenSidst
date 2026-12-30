@@ -41,7 +41,11 @@ Til browserprøven bruges Playwright for Python og Chromium. Sæt evt. `QA_CHROM
 
 ## Privatliv og sager
 
-**Hent overskrifter** i medieoversigten laver ét direkte kald fra browseren til det medie, læseren har valgt. Mediet kan se bl.a. IP-adressen og sidens oprindelsesdomæne. Kaldet sender hverken cookies, henvisningsadresse, søgning eller læsevalg. Der er ingen baggrundshentning fra medierne i browseren. Læseren kan også vælge en fil, som kun behandles lokalt. Luk visningen eller vælg **Skjul overskrifter** for at fjerne disse data. Kontroller mediets vilkår, HTTPS-adresse, CORS og faktiske URL-match før en optagelse i `data/private-reader.json`. Ved ændringer fjernes posten og der genudgives. Browserprøven bruger simulerede svar uden at kontakte medierne.
+Under **Fra medierne** kan læseren vælge **Hent overskrifter** for én udgiver eller **Vis overskrifter automatisk** for hele oversigten. Begge funktioner bruger godkendte adresser. Ved direkte kontakt ser mediet bl.a. IP-adressen og sidens oprindelsesdomæne. Kaldet sender hverken cookies, henvisningsadresse, søgning eller læsevalg. Uden tilvalg er der ingen automatiske kald til medierne.
+
+Kun tilvalget gemmes under `ss-auto-headlines-v1` i browserens lokale lager. Det er adskilt fra profilimport, eksport og delte links. Ved blokeret lager gælder valget i den åbne side. Slå funktionen fra for at afbryde hentning og rydde de automatiske overskrifter fra hukommelsen. Læseren kan også vælge en fil, som kun behandles lokalt.
+
+Kontroller mediets vilkår, HTTPS-adresse, CORS og faktiske URL-match før optagelse i `data/private-reader.json`. Ved tilføjelse af nye udgivere skal nøglen i `web/useHeadlines.ts` versionsskiftes, så læseren aktivt kan vælge den nye liste. Ved indsigelser fjernes posten og der genudgives. Browserprøven bruger simulerede svar uden at kontakte medierne. Se efter, at hele listen indlæses efter ét tilvalg, at en enkelt fejl isoleres, og at genindlæsning husker både tilvalg og fravalg.
 
 Den almindelige Pages-visning henter kun filer fra Pages, også når en læser allerede følger sager. Ved bygning læser `scripts/check-cases.py` det redaktionelle katalog fra repoet og skriver `atlas/cases.json`. Udgivelsestidspunktet ændrer ingen kildedatoer. De daglige linkkontroller anvender et versionsmærke for katalog, påmindelser og kildeliste. Datoen 25. november for Hera stammer fra den tidligere offentlige driftsrapport. Den opretholder alene en påmindelse om kildetjek.
 
