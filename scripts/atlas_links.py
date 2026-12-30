@@ -1,4 +1,5 @@
 """A small index of dates and direct publisher links, separate from licensed headlines."""
+from hashlib import sha256
 import json
 import re
 import time
@@ -9,9 +10,11 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit, urlunsplit
 from urllib.robotparser import RobotFileParser
 
+from atlas_topics import category
 from atlas_io import MAX_BODY, RetryLater, fetch, iso, parse_date, safe_host, source_link
 
 SOURCES = json.loads((Path(__file__).resolve().parents[1] / 'data/link-feeds.json').read_text())
+TOPICS = json.loads((Path(__file__).resolve().parents[1] / 'data/editorial-topics.json').read_text())
 MAX_AGE = timedelta(days=30)
 CACHE = timedelta(hours=6)
 LIMIT = 3
@@ -240,6 +243,17 @@ def update(outlet, url, old, now, download, deadline):
     return sid, current, report
 
 
+def annotate(item):
+    """Add an independent navigation label only to the public view, never the source cache."""
+    url = item['url']
+    key = sha256(url.encode()).hexdigest()[:16]
+    topic = TOPICS.get(key)
+    if topic:
+        return dict(item, topic=topic)
+    label = category(url)
+    return dict(item, category=label) if label else item.copy()
+
+
 def collect(media, state, manifest, old, now, download=None, budget=180):
     by_id = validate(media)
     endpoints = set(SOURCES.values()) | {'https://' + urlsplit(u).netloc + '/robots.txt' for u in SOURCES.values()}
@@ -267,7 +281,7 @@ def collect(media, state, manifest, old, now, download=None, budget=180):
     for sid, saved, report in results:
         state['linkIndex'][sid] = saved
         outlet = by_id[sid]
-        outlet.update(linkFeed=SOURCES[sid], recent=saved['items'], checked='2026-12-30',
-                      reason='Kun dato og direkte artikellinks fra udgiverens offentlige XML. Ingen kopier af overskrifter eller tekst.')
+        outlet.update(linkFeed=SOURCES[sid], recent=[annotate(row) for row in saved['items']], checked='2026-12-30',
+                      reason='Dato og link fra mediet. Emner og kategorier fra Siden sidst.')
         manifest['feeds'].append(report)
     print('Publisher link index:', sum(bool(v['items']) for v in state['linkIndex'].values()), 'of', len(SOURCES))

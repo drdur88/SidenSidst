@@ -336,6 +336,71 @@ def failures(p):
     print('PASS simulated outage, retained edition, stale warning, recovery',flush=True)
 
 
+def original_reader(p):
+    # All publisher calls are fulfilled locally. Only an explicit click may issue a request.
+    box = p.get_by_label('Find avis eller kommune')
+    choice = p.locator('.press-only input')
+    choice.check()
+    group = p.locator('.press-entry').filter(has=p.locator('.press-load')).first
+    if not group.count():
+        choice.uncheck()
+        return
+    outlet = group.locator('h2').inner_text()
+    box.fill(outlet)
+    article = group.locator('.press-headlines a').first
+    url = article.evaluate('a => a.href')
+    original = article.text_content()
+    delivered = []
+    def fixture(route):
+        req = route.request
+        assert req.method == 'GET' and urlsplit(req.url).netloc == urlsplit(url).netloc
+        assert 'referer' not in req.headers and 'cookie' not in req.headers
+        delivered.append(req.url)
+        return route.fulfill(json=[{'link':url,'title':{'rendered':'Overskriftsprøve &amp; byliv'}}],
+                            headers={'access-control-allow-origin':'*'})
+    pattern = 'https://' + urlsplit(url).netloc + '/**'
+    p.route(pattern, fixture)
+    assert not delivered
+    group.locator('.press-load').click()
+    expect(article).to_contain_text('Overskriftsprøve & byliv')
+    assert len(delivered) == 1
+    assert not p.evaluate("JSON.stringify(localStorage).includes('Overskriftsprøve')")
+    box.fill('Overskriftsprøve')
+    expect(p.locator('.press-entry')).to_have_count(1)
+    box.fill(outlet)
+    group.locator('.press-load').click()
+    expect(article).to_have_text(original)
+    p.unroute(pattern, fixture)
+    p.route(pattern, lambda route: route.fulfill(status=503, headers={'access-control-allow-origin':'*'}), times=1)
+    group.locator('.press-load').click()
+    expect(group.get_by_role('status')).to_contain_text('kunne ikke levere')
+    expect(article).to_have_text(original)
+    group.locator('summary').click()
+    check_axe(p, 'privat læser')
+    def send(text):
+        group.locator('input[type=file]').set_input_files({
+            'name':'news.xml', 'mimeType':'application/xml', 'buffer':text.encode()})
+    send('<!DOCTYPE rss><rss/>')
+    expect(group.get_by_role('status')).to_contain_text('kunne ikke læses')
+    send('<rss><channel><item><link>https://andre.dk/post</link><title>Uvedkommende</title></item></channel></rss>')
+    expect(group.get_by_role('status')).to_contain_text('Ingen overskrifter')
+    expect(article).to_have_text(original)
+    for xml in (
+        f'<rss><channel><item><link>{url}</link><title>Test af avis</title></item></channel></rss>',
+        f'<feed xmlns="http://www.w3.org/2005/Atom"><entry><link href="{url}"/><title>Test af avis</title></entry></feed>',
+        f'<urlset xmlns:news="urn:news"><url><loc>{url}</loc><news:news><news:title>Test af avis</news:title></news:news></url></urlset>',
+    ):
+        send(xml)
+        expect(article).to_contain_text('Test af avis')
+        expect(group).to_contain_text('Fra din fil')
+        group.locator('.press-load').click()
+        expect(article).to_have_text(original)
+    assert len(delivered) == 1
+    choice.uncheck()
+    box.fill('')
+    print('PASS private headlines, search, reset, invalid files, RSS, Atom and news sitemaps', flush=True)
+
+
 def press_view(p):
     p.locator('.press-open').click()
     expect(p.locator('.headline h1')).to_have_text('Fra medierne')
@@ -343,6 +408,7 @@ def press_view(p):
     assert parse_qs(urlsplit(p.url).query) == {'vis': ['medier']}
     assert p.locator('.press-entry').count() > 0
     check_axe(p, 'medier')
+    original_reader(p)
     if p.locator('.press-index .primary').count():
         p.locator('.press-index .primary').click()
         assert p.locator('.press-entry').count() > 12

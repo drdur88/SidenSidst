@@ -204,7 +204,8 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
   )
   const [highlight, setHighlight] = useState<string[]>([])
   const [timeline, setTimeline] = useState(() => !!history.state?.filters?.date)
-  const [sheet, setSheet] = useState<'low' | 'mid' | 'high'>('mid')
+  const [sheet, setSheet] = useState<'low' | 'mid' | 'high'>(() =>
+    new URLSearchParams(location.search).get('vis') === 'medier' ? 'high' : 'mid')
   const scrollBox = useRef<HTMLElement>(null)
   const [nav, setNav] = useState(route),
     [places, setPlaces] = useState<Place[]>([]),
@@ -385,7 +386,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
   }
   function go(screen: Screen, p?: Place, discover = false, mine = false) {
     setPersonal(mine)
-    setSheet(screen === 'saved' || mine ? 'high' : 'mid')
+    setSheet(screen === 'saved' || mine || (screen === 'home' && layer) ? 'high' : 'mid')
     scrollBox.current?.scrollTo(0, 0)
     const next = screen === 'home' ? p : selected
     const url = urlFor(screen === 'cases' ? '' : next?.id || '')
@@ -420,6 +421,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
     setHighlight([])
     scrollBox.current?.scrollTo(0, 0)
     if (next && sheet === 'low') setSheet('mid')
+    if (!next && sheet === 'high') setSheet('mid')
   }
   function bookmark(s: Story) {
     const has = profile.saved.some((b) => b.id === s.id)
@@ -616,7 +618,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
       setPersonal(new URLSearchParams(location.search).has('mit'))
       setTimeline(!!history.state?.filters?.date)
       setHighlight([])
-      setSheet(new URLSearchParams(location.search).has('mit') || route().screen === 'saved' ? 'high' : 'mid')
+      setSheet(new URLSearchParams(location.search).has('mit') || route().screen === 'saved' || history.state?.layer ? 'high' : 'mid')
       setNav(route())
       setPage(history.state?.page || 0)
       setCam(history.state?.cam || frame(places.find((m) => m.id === route().area)))
@@ -1018,7 +1020,7 @@ export default function Atlas({ apiOrigin, basePath }: { apiOrigin: string; base
                   </div>
                 )}
                 {!saved && !press && !hearings && edition && (
-                  <button className="press-open" onClick={() => switchPress(true)}>
+                  <button className="press-open" onClick={() => {switchPress(true); setSheet('high')}}>
                     <Newspaper size={17} /> Fra medierne
                     <span>{groups.length} {groups.length === 1 ? 'medie' : 'medier'}</span><ArrowRight size={16} />
                   </button>

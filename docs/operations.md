@@ -41,6 +41,8 @@ Til browserprøven bruges Playwright for Python og Chromium. Sæt evt. `QA_CHROM
 
 ## Privatliv og sager
 
+**Hent overskrifter** i medieoversigten laver ét direkte kald fra browseren til det medie, læseren har valgt. Mediet kan se bl.a. IP-adressen og sidens oprindelsesdomæne. Kaldet sender hverken cookies, henvisningsadresse, søgning eller læsevalg. Der er ingen baggrundshentning fra medierne i browseren. Læseren kan også vælge en fil, som kun behandles lokalt. Luk visningen eller vælg **Skjul overskrifter** for at fjerne disse data. Kontroller mediets vilkår, HTTPS-adresse, CORS og faktiske URL-match før en optagelse i `data/private-reader.json`. Ved ændringer fjernes posten og der genudgives. Browserprøven bruger simulerede svar uden at kontakte medierne.
+
 Den almindelige Pages-visning henter kun filer fra Pages, også når en læser allerede følger sager. Ved bygning læser `scripts/check-cases.py` det redaktionelle katalog fra repoet og skriver `atlas/cases.json`. Udgivelsestidspunktet ændrer ingen kildedatoer. De daglige linkkontroller anvender et versionsmærke for katalog, påmindelser og kildeliste. Datoen 25. november for Hera stammer fra den tidligere offentlige driftsrapport. Den opretholder alene en påmindelse om kildetjek.
 
 På siden Mine sager kan læseren aktivt vælge en enkelt opdatering fra Siden sidst Beta. Den anmodning sker uden cookies og uden personlige læsevalg. Den lokale udgave kan være ældre end beta-arkivet. Venteliste, afmelding og feedback kræver, at læseren selv indsender formularen. Den oprindelige Site og dens database opdateres ikke af denne udgivelse.

@@ -441,6 +441,31 @@ class LinkIndexTests(unittest.TestCase):
             self.assertFalse(state["linkIndex"]["avis"]["items"])
             self.assertIsNone(manifest["feeds"][0]["lastSuccessAt"])
 
+    def test_labels_are_independent_of_feed_content(self):
+        item = dict(url="https://avis.dk/et-skridt-for-haandbold/", publishedAt=iso(NOW))
+        key = links.sha256(item['url'].encode()).hexdigest()[:16]
+        with patch.object(links, "TOPICS", {key: "Støtte til den lokale klub"}):
+            self.assertEqual(links.annotate(item), dict(item, topic="Støtte til den lokale klub"))
+            other = dict(item, url=item['url'].replace("avis.dk", "avis2.dk"))
+            self.assertEqual(links.annotate(other), dict(other, category="Håndbold"))
+            self.assertEqual(links.category("/h%C3%A5ndbold-i-byen"), "Håndbold")
+            self.assertIsNone(links.category("https://fodbold.dk/minfodbold/?tag=skole#kunst"))
+            self.assertIsNone(links.category("/article/1234"))
+            self.assertEqual(set(item), {"url", "publishedAt"})
+
+    def test_topic_and_reader_registries(self):
+        for key, title in links.TOPICS.items():
+            self.assertRegex(key, r'^[0-9a-f]{16}$')
+            self.assertTrue(3 <= len(title) <= 100 and title == title.strip())
+            self.assertNotRegex(title, r'[<>\r\n]|https?://')
+        endpoints = json.loads((ROOT / "data/private-reader.json").read_text())
+        for sid, url in endpoints.items():
+            feed = links.SOURCES[sid]
+            self.assertEqual(urlsplit(url).scheme, 'https')
+            self.assertEqual(urlsplit(url).netloc, urlsplit(feed).netloc)
+            self.assertTrue(url == feed or urlsplit(url).path.endswith('/wp-json/wp/v2/posts'))
+            self.assertFalse(urlsplit(url).fragment)
+
     def test_index_is_separate_and_idempotent(self):
         media = [dict(self.outlet), dict(id="other", type="national", url="https://other.dk/")]
         mapping = {"avis": self.feed, "other": "https://other.dk/rss"}

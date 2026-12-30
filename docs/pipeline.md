@@ -27,7 +27,15 @@ Brug den eksisterende Node-installation og `npm ci` før første build. Testpakk
 
 RSS og Atom leverer højst tre unikke links med tidsstempel pr. medie. For nyhedssitemaps bruges kun loc og publication_date. Almindelig lastmod bliver aldrig til en udgivelsesdato. De seneste 30 dage er den yderste grænse for publiceringstiden. Databudgettet er seks timers midlertidigt genbrug efter seneste vellykkede kontrol. Der hentes normalt hver time for lands- og regionalmedier og hver anden time for øvrige linkkilder. Fire samtidige værter, én anmodning ad gangen på hver, betingede kald, op til 2 MiB pr. svar og et særskilt startbudget på 180 sekunder. Ældste forfaldstid prioriteres ved næste kørsel. Afslag stopper visning fra kilden. Netværksfejl giver gradvis længere pause med respekt for Retry-After.
 
-`media.json` har felterne linkFeed og recent, hvor recent kun har url og publishedAt. De tilsvarende kilder har mode=links i manifestet. De indgår hverken som artikler med overskrifter i index.json eller som nye hændelser i kommunefilerne. Medievisningen kombinerer de to formater ved læsning og kontrollerer kildens udløbstid. Kontrollér for eksempel [Tårnby](https://drdur88.github.io/SidenSidst/?kommune=0185&vis=medier).
+`media.json` har felterne linkFeed og recent, hvor recent har url og publishedAt samt eventuelt topic eller category. De tilsvarende kilder har mode=links i manifestet. De indgår hverken som artikler med overskrifter i index.json eller som nye hændelser i kommunefilerne. Medievisningen kombinerer de to formater ved læsning og kontrollerer kildens udløbstid. Kontrollér for eksempel [Tårnby](https://drdur88.github.io/SidenSidst/?kommune=0185&vis=medier).
+
+### Emner og overskrifter
+
+Indsamlingsprocessen gemmer kun adresse og tid pr. artikellink i sin tilstand. I den offentlige udgave tilføjes en uafhængig emneangivelse fra [redaktionens liste](../data/editorial-topics.json), hvis de første 16 hextegn i SHA-256 af den fulde, rensede URL i UTF-8 matcher. Tilføj kun en selvstændig, kontrolleret emneangivelse på 3 til 100 tegn. Fjern en post ved fejl, indsigelse eller genbrug af adressen. Gamle poster tilføjer ikke links og udgives ikke i browserens programkode.
+
+For nye links uden emne vælger [kategoriseringen](../scripts/atlas_topics.py) en afgrænset kategori ud fra hele ord i URL-stien. Den gengiver aldrig teksten i stien. Specifikke kategorier har forrang. Kategorier kan tage fejl, især når et ord har flere betydninger. Uden match vises stadig et link. Søgning i oversigten omfatter begge typer emner samt synlige overskrifter.
+
+[Browserlæseren](../web/reader.ts) henter kun ved et aktivt valg og kun fra det valgte medies godkendte HTTPS-adresse. Den læser WordPress-indlæg eller RSS direkte med CORS. Den kan også læse en lokal XML-fil med RSS, Atom eller nyhedssitemap. Kun en overskrift med en adresse, der svarer til et aktuelt link, kan vises. Rækkefølgen betyder intet. Kendte sporingsparametre og fragmenter ses bort fra. Overskriften vises som tekst. Hverken svarets adresser eller billeder benyttes til nye kald. Intet sendes videre til GitHub. Grænserne er 2 MiB og 10 sekunder. Fejl begrænses til det valgte medie.
 
 ## Opdatering, fejl og gendannelse
 

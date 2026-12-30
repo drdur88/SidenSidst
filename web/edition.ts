@@ -6,7 +6,7 @@ type SourceFeed = {
   url: string
   rights: { display: boolean; links: boolean; storageHours: number; machine: boolean }
 }
-export type DatedLink = { url: string; publishedAt: string; title?: string; author?: string }
+export type DatedLink = { url: string; publishedAt: string; title?: string; author?: string; topic?: string; category?: string }
 export type Media = {
   linkFeed?: string
   recent?: DatedLink[]
@@ -225,7 +225,10 @@ function validMedia(m: Media) {
         m.recent.every((item) => item && validDate(item.publishedAt) && safeUrl(item.url) &&
           new URL(item.url).origin === new URL(m.url).origin && new URL(item.url).pathname.length > 1 &&
           !new URL(item.url).search && !new URL(item.url).hash && item.url !== m.linkFeed &&
-          Object.keys(item).every(k => k === 'url' || k === 'publishedAt'))) &&
+          !(item.topic && item.category) &&
+          [item.topic, item.category].every(t => t === undefined ||
+            (typeof t === 'string' && t.trim().length >= 3 && t.length <= 100 && !/[<>\r\n]/.test(t))) &&
+          Object.keys(item).every(k => ['url', 'publishedAt', 'topic', 'category'].includes(k)))) &&
     (m.feeds === undefined ||
       (Array.isArray(m.feeds) &&
         m.feeds.every(

@@ -12,7 +12,7 @@ const require = createRequire(path.join(project, 'package.json'))
 const { build } = require('esbuild')
 const compiled = await build({
   stdin: {
-    contents: "export * from './web/edition.ts'; export * from './app/lib/feed.ts';",
+    contents: "export * from './web/edition.ts'; export * from './web/reader.ts'; export * from './app/lib/feed.ts';",
     resolveDir: project,
     sourcefile: 'edition-test-entry.ts',
     loader: 'ts',
@@ -328,6 +328,9 @@ test('links must match the source, format, clock and report in the same edition'
   for (const bad of [
     (m) => m.recent[0].url = 'https://offsite.example/post',
     (m) => m.recent[0].title = 'Not a licensed headline',
+    (m) => m.recent[0].topic = '<a>something</a>',
+    (m) => m.recent[0].category = 'x'.repeat(101),
+    (m) => Object.assign(m.recent[0], {topic:'One', category:'Two'}),
     (m) => m.recent[0].publishedAt = stamp(40),
     (m) => m.recent = [],
     (m) => m.recent[0].url += '?key=value',
@@ -352,7 +355,7 @@ if (process.argv.includes('--snapshot')) {
     for (const {m,items} of groups) {
       assert(items.length > 0 && items.length <= 3)
       if (m.linkFeed) {
-        assert(items.every(row => Object.keys(row).sort().join() === 'publishedAt,url'))
+        assert(items.every(row => ['publishedAt,url', 'publishedAt,topic,url', 'category,publishedAt,url'].includes(Object.keys(row).sort().join())))
         assert(items.every(row => new URL(row.url).origin === new URL(m.url).origin))
       }
     }
@@ -366,3 +369,39 @@ if (process.argv.includes('--snapshot')) {
     }
   })
 }
+
+test('topics and categories are navigational labels, never attributed headlines', async () => {
+  for (const key of ['topic', 'category']) {
+    const e = publisherEdition()
+    e.media.at(-1).recent[0][key] = 'Lokal idræt'
+    const loaded = await load(e)
+    const item = api.pressIndex(loaded, now)[0].items[0]
+    assert.equal(item[key], 'Lokal idræt')
+    assert.equal(item.title, undefined)
+  }
+})
+
+test('the private reader accepts only the configured publisher and exact known URLs', () => {
+  const root = 'https://hvidovrenyt.dk/'
+  const outlet = {id:'hvidovrenyt', linkFeed:root + 'feed/', url:root}
+  assert.equal(new URL(api.endpoint(outlet)).origin, new URL(root).origin)
+  for (const change of [{id:'unknown'}, {id:'__proto__'}, {url:'https://example.dk/'},
+    {linkFeed:'https://example.dk/feed'}, {linkFeed:undefined}]) {
+    assert.equal(api.endpoint({...outlet, ...change}), undefined)
+  }
+  const stories = [{url: root + 'en'}, {url: root + 'to'}]
+  const payload = (link, rendered) => ({link, title:{rendered}})
+  const rows = [
+    payload(root + 'to?utm_source=a#b', '<strong>By</strong> &amp; &#xF8;'),
+    payload(root + 'en?other=1', 'Ugyldig'),
+    payload('https://example.dk/en', 'Andet medie'),
+    payload(root + 'en', '<img src="offsite">'),
+    payload(root + 'en', 'En <span class="lead">&#230;rlig</span> titel'),
+    payload(root + 'to', 'Duplicate'),
+  ]
+  assert.deepEqual([...api.matchHeadlines(JSON.stringify(rows),stories)],
+    [[root + 'to', 'By & ø'],[root + 'en','En ærlig titel']])
+  for (const invalid of ['<!DOCTYPE nope>', '<!ENTITY x SYSTEM "x">', 'x'.repeat(2097153)]) {
+    assert.throws(() => api.matchHeadlines(invalid, stories), /unsafe XML|size/)
+  }
+})

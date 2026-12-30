@@ -1579,7 +1579,6 @@ p.period-hearings {
   overflow-wrap:anywhere;
 }
 .press-type { font-size:.78rem; font-weight:700; color:var(--accent); }
-.press-times { display:flex; flex-wrap:wrap; gap:7px; }
 .press-entry a {
   display:flex;
   align-items:center;
@@ -1590,12 +1589,6 @@ p.period-hearings {
   min-height:38px;
 }
 .press-entry svg {flex-shrink:0}
-.press-times a {
-  background:var(--soft);
-  border-radius:8px;
-  padding:6px 9px;
-  font-variant-numeric:tabular-nums;
-}
 .press-headlines a { padding:8px 0; gap:8px; align-items:baseline; }
 .press-headlines a+a { border-top:1px solid var(--line); }
 .press-headlines span { flex:1; font-size:.97rem; line-height:1.38; color:var(--ink); overflow-wrap:anywhere; }
@@ -1606,6 +1599,52 @@ p.period-hearings {
   .press-headlines a { display:grid; grid-template-columns:1fr auto; gap:4px; }
   .press-headlines span {grid-column:1/-1;}
   .press-search select,.press-search input { font-size:1rem; }
-  .press-times {gap:5px;}
-  .press-times a { font-size:.785rem; padding-inline:6px; }
 }
+.press-credit { display:block; font-size:.78rem; margin-bottom:2px; }
+.press-only {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:32px;
+  font-size:.86rem;
+  font-weight:600;
+  cursor:pointer;
+}
+.press-only input { width:17px; height:17px; accent-color:var(--accent); margin:0; flex-shrink:0; }
+.press-reader {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 15px;
+  color:var(--muted);
+  font-size:.8rem;
+  margin-top:5px;
+  line-height:1.45;
+}
+.press-reader details { min-width:0; }
+.press-reader details[open] { width:100%; }
+.press-reader summary { padding:8px 0; cursor:pointer; }
+.press-reader summary:hover { color:var(--accent); }
+.press-reader input { display:block; max-width:100%; font:inherit; min-height:40px; }
+.press-reader input::file-selector-button {
+  min-height:38px;
+  padding:6px 12px;
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--ink);
+  border-radius:8px;
+  cursor:pointer;
+}
+.press-reader p { margin:2px 0; }
+.press-reader [role=status]:empty { display:none; }
+.press-reader .press-load {
+  font:inherit;
+  font-weight:700;
+  color:var(--accent);
+  background:var(--tint);
+  border:1px solid transparent;
+  border-radius:8px;
+  padding:8px 10px;
+}
+.press-reader .press-load:hover { border-color:currentColor; }
+.press-headlines time { white-space:nowrap; font-variant-numeric:tabular-nums; }
